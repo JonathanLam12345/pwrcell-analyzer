@@ -60,28 +60,28 @@ class TopBar extends StatelessWidget {
             child: SizedBox(
               width: double.infinity,
               child: _EmailSearch(
-              repo: repo,
-              controller: searchController,
-              focusNode: searchFocus,
-              onOpen: onOpenCustomer,
+                repo: repo,
+                controller: searchController,
+                focusNode: searchFocus,
+                onOpen: onOpenCustomer,
               ),
             ),
           ),
-          if (current != null)
-            Wrap(
-              spacing: 10,
-              runSpacing: 8,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                if (errors > 0) CountBubble(errors, isError: true, suffix: 'error'),
-                if (warnings > 0) CountBubble(warnings, isError: false, suffix: 'warning'),
-                Text(
-                  '${current!.customer.fullName} · ${current!.system.name} · ${current!.system.serial} · Sample data',
-                  style: const TextStyle(color: Color(0xFFA9B6C6), fontSize: 13),
-                ),
-              ],
-            ),
-          const _SourceToggle(),
+          if (current != null) Wrap(
+            spacing: 10,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              if (errors > 0) CountBubble(
+                  errors, isError: true, suffix: 'error'),
+              if (warnings> 0) CountBubble(
+                  warnings, isError: false, suffix: 'warning'),
+              Text('${current!.customer.fullName} · ${current!.system
+                  .name} · ${current!.system.serial} · Sample data',
+                style: const TextStyle(
+                    color: Color(0xFFA9B6C6), fontSize: 13),),
+            ],
+          ),
         ],
       ),
     );
@@ -94,7 +94,8 @@ class _EmailSearch extends StatelessWidget {
   final FocusNode focusNode;
   final ValueChanged<CustomerRecord> onOpen;
 
-  const _EmailSearch({required this.repo, required this.controller, required this.focusNode, required this.onOpen});
+  const _EmailSearch(
+      {required this.repo, required this.controller, required this.focusNode, required this.onOpen});
 
   @override
   Widget build(BuildContext context) {
@@ -110,7 +111,9 @@ class _EmailSearch extends StatelessWidget {
           if (hits.length == 1) {
             onOpen(hits.first);
             node.unfocus();
-          } else if (hits.isEmpty && ctrl.text.trim().isNotEmpty) {
+          } else if (hits.isEmpty && ctrl.text
+              .trim()
+              .isNotEmpty) {
             showToast(context, 'No customer found for "${ctrl.text.trim()}"');
           } else {
             onSubmitted();
@@ -120,7 +123,8 @@ class _EmailSearch extends StatelessWidget {
         return Container(
           height: 44,
           padding: const EdgeInsets.only(left: 14, right: 6),
-          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
+          decoration: BoxDecoration(
+              color: Colors.white, borderRadius: BorderRadius.circular(10)),
           child: Row(children: [
             const Icon(Icons.search, size: 20, color: PwrColors.muted),
             const SizedBox(width: 10),
@@ -145,8 +149,10 @@ class _EmailSearch extends StatelessWidget {
                 foregroundColor: PwrColors.navy,
                 minimumSize: const Size(0, 34),
                 padding: const EdgeInsets.symmetric(horizontal: 14),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                textStyle: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8)),
+                textStyle: const TextStyle(
+                    fontWeight: FontWeight.w800, fontSize: 13),
               ),
               child: const Text('Search'),
             ),
@@ -163,7 +169,8 @@ class _EmailSearch extends StatelessWidget {
               elevation: 8,
               borderRadius: BorderRadius.circular(12),
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 520, maxHeight: 320),
+                constraints: const BoxConstraints(
+                    maxWidth: 520, maxHeight: 320),
                 child: ListView(
                   padding: const EdgeInsets.all(6),
                   shrinkWrap: true,
@@ -173,25 +180,34 @@ class _EmailSearch extends StatelessWidget {
                         borderRadius: BorderRadius.circular(8),
                         onTap: () => onSelected(c),
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 10),
                           child: Row(children: [
                             CircleAvatar(
                               radius: 18,
                               backgroundColor: PwrColors.navy,
                               child: Text(c.customer.initials,
-                                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800)),
+                                  style: const TextStyle(color: Colors.white,
+                                      fontWeight: FontWeight.w800)),
                             ),
                             const SizedBox(width: 12),
                             Expanded(
-                              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                Text(c.customer.fullName, style: const TextStyle(fontWeight: FontWeight.w800)),
-                                Text('${c.customer.email} · ${c.customer.city}',
-                                    style: const TextStyle(fontSize: 13, color: PwrColors.muted)),
-                              ]),
+                              child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(c.customer.fullName,
+                                        style: const TextStyle(
+                                            fontWeight: FontWeight.w800)),
+                                    Text('${c.customer.email} · ${c.customer
+                                        .city}',
+                                        style: const TextStyle(fontSize: 13,
+                                            color: PwrColors.muted)),
+                                  ]),
                             ),
                             Text('${c.system.name}\n${c.system.serial}',
                                 textAlign: TextAlign.right,
-                                style: const TextStyle(fontSize: 12, color: PwrColors.muted)),
+                                style: const TextStyle(
+                                    fontSize: 12, color: PwrColors.muted)),
                           ]),
                         ),
                       ),
@@ -204,50 +220,4 @@ class _EmailSearch extends StatelessWidget {
       },
     );
   }
-}
-
-/// "Live from PWRtools" / "Manual entry". Visual only for now.
-class _SourceToggle extends StatefulWidget {
-  const _SourceToggle();
-
-  @override
-  State<_SourceToggle> createState() => _SourceToggleState();
-}
-
-class _SourceToggleState extends State<_SourceToggle> {
-  bool _live = true;
-
-  Widget _btn(String text, bool selected, VoidCallback onTap) => InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(8),
-        child: Container(
-          height: 36,
-          padding: const EdgeInsets.symmetric(horizontal: 14),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: selected ? Colors.white : Colors.transparent,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Text(text,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                color: selected ? PwrColors.navy : PwrColors.onNavyMuted,
-              )),
-        ),
-      );
-
-  @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.all(4),
-        decoration: BoxDecoration(color: PwrColors.navy2, borderRadius: BorderRadius.circular(10)),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          _btn('Live from PWRtools', _live, () => setState(() => _live = true)),
-          const SizedBox(width: 4),
-          _btn('Manual entry', !_live, () {
-            setState(() => _live = false);
-            showToast(context, 'Manual entry is coming soon');
-          }),
-        ]),
-      );
 }

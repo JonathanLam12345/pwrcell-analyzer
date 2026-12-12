@@ -1,0 +1,157 @@
+{
+  "customers": [
+    {
+      "customer": {
+        "fullName": "John Doe",
+        "email": "JohnDoe@gmail.com",
+        "location": "111 Kealia Dr, Honolulu, 11111, US",
+        "phone": "(111) 111-1111"
+      },
+      "system": {
+        "name": "PWRcell 1",
+        "serial": "XVT07-24071",
+        "summary": [
+          "Solar is producing about **3.2 kW**, but only from PV Links 1 and 3.",
+          "The inverter is sending **3.0 kW** to the home. Battery is idle at **64%**.",
+          "Grid voltage is **too high** (252.2 V total), which can cause the inverter to trip."
+        ],
+        "events": [
+          "Nov 28, 9:42 AM — PV Link 2 input dropped to 0 V",
+          "Nov 28, 8:57 AM — Last REbus Beacon update received",
+          "Nov 27, 6:10 PM — TOU schedule DUSK-DAWN2 started"
+        ],
+        "beacon": {
+          "lastUpdateHours": 26,
+          "state": "Running",
+          "touStatus": "Enabled",
+          "scheduleName": "DUSK-DAWN2",
+          "updates": [
+            {
+              "time": "2026-11-28 17:58:00",
+              "state": "0x0010 (16)",
+              "name": "disabled",
+              "power": 0,
+              "voltage": "0.0",
+              "temp": "37.5"
+            },
+            {
+              "time": "2026-11-28 16:58:00",
+              "state": "0x0010 (16)",
+              "name": "disabled",
+              "power": 0,
+              "voltage": "0.0",
+              "temp": "41.3"
+            },
+            {
+              "time": "2026-11-28 15:58:00",
+              "state": "0x0010 (16)",
+              "name": "disabled",
+              "power": 0,
+              "voltage": "0.0",
+              "temp": "41.8"
+            },
+            {
+              "time": "2026-11-28 14:57:00",
+              "state": "0x0010 (16)",
+              "name": "disabled",
+              "power": 0,
+              "voltage": "0.0",
+              "temp": "42.9"
+            },
+            {
+              "time": "2026-11-28 13:57:00",
+              "state": "0x0010 (16)",
+              "name": "disabled",
+              "power": 0,
+              "voltage": "0.0",
+              "temp": "42.9"
+            },
+            {
+              "time": "2026-11-28 12:57:00",
+              "state": "0x0010 (16)",
+              "name": "disabled",
+              "power": 0,
+              "voltage": "0.0",
+              "temp": "46.1"
+            },
+            {
+              "time": "2026-11-28 11:57:00",
+              "state": "0x0010 (16)",
+              "name": "disabled",
+              "power": 0,
+              "voltage": "0.0",
+              "temp": "44.0"
+            },
+            {
+              "time": "2026-11-28 10:57:00",
+              "state": "0x0010 (16)",
+              "name": "disabled",
+              "power": 0,
+              "voltage": "0.0",
+              "temp": "40.2"
+            },
+            {
+              "time": "2026-11-28 09:57:00",
+              "state": "0x0010 (16)",
+              "name": "disabled",
+              "power": 0,
+              "voltage": "0.0",
+              "temp": "35.9"
+            },
+            {
+              "time": "2026-11-28 08:57:00",
+              "state": "0x0010 (16)",
+              "name": "disabled",
+              "power": 0,
+              "voltage": "0.0",
+              "temp": "35.4"
+            }
+          ]
+        },
+        "inverter": {
+          "model": "PWRcell XVT076A03",
+          "lastUpdateHours": 26,
+          "state": "Grid connected",
+          "systemMode": "Clean Backup",
+          "gridProfile": "2 - HECO SRD V1.1 [L+M]",
+          "acPowerW": 3023,
+          "ctPowerW": 2537,
+          "dcPowerW": 3162,
+          "enaIslanding": 1,
+          "phVphA": 126,
+          "phVphB": 126.2
+        },
+        "battery": {
+          "state": "Standby",
+          "dcPowerW": 0,
+          "socPct": 64,
+          "moduleCount": 5,
+          "absMinSocPct": 2,
+          "maxReserveSocPct": 30,
+          "tempC": 27
+        },
+        "pvLinks": [
+          {
+            "name": "PV Link 1",
+            "state": "Running",
+            "inputV": 312,
+            "powerW": 1610
+          },
+          {
+            "name": "PV Link 2",
+            "state": "Low voltage",
+            "inputV": 0,
+            "powerW": 0,
+            "since": "Nov 28, 9:42 AM"
+          },
+          {
+            "name": "PV Link 3",
+            "state": "Running",
+            "inputV": 298,
+            "powerW": 1552
+          }
+        ]
+      }
+    }
+  ]
+}

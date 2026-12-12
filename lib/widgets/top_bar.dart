@@ -1,0 +1,253 @@
+import 'package:flutter/material.dart';
+
+import '../data/repository.dart';
+import '../models/models.dart';
+import '../theme.dart';
+import 'common.dart';
+import 'lens_logo.dart';
+
+/// Navy header: logo (goes home), email search, issue chips, data-source toggle.
+class TopBar extends StatelessWidget {
+  final CustomerRepository repo;
+  final TextEditingController searchController;
+  final FocusNode searchFocus;
+  final VoidCallback onHome;
+  final ValueChanged<CustomerRecord> onOpenCustomer;
+  final CustomerRecord? current;
+  final int errors;
+  final int warnings;
+
+  const TopBar({
+    super.key,
+    required this.repo,
+    required this.searchController,
+    required this.searchFocus,
+    required this.onHome,
+    required this.onOpenCustomer,
+    required this.current,
+    required this.errors,
+    required this.warnings,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: PwrColors.navy,
+      padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
+      child: Wrap(
+        spacing: 20,
+        runSpacing: 12,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Semantics(
+            button: true,
+            label: 'PWRlens home',
+            child: InkWell(
+              onTap: onHome,
+              borderRadius: BorderRadius.circular(8),
+              child: const Padding(
+                padding: EdgeInsets.all(4),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  LensMark(size: 30, strokeScale: 1.2),
+                  SizedBox(width: 10),
+                  Wordmark(),
+                ]),
+              ),
+            ),
+          ),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 520),
+            child: SizedBox(
+              width: double.infinity,
+              child: _EmailSearch(
+              repo: repo,
+              controller: searchController,
+              focusNode: searchFocus,
+              onOpen: onOpenCustomer,
+              ),
+            ),
+          ),
+          if (current != null)
+            Wrap(
+              spacing: 10,
+              runSpacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                if (errors > 0) CountBubble(errors, isError: true, suffix: 'error'),
+                if (warnings > 0) CountBubble(warnings, isError: false, suffix: 'warning'),
+                Text(
+                  '${current!.customer.fullName} · ${current!.system.name} · ${current!.system.serial} · Sample data',
+                  style: const TextStyle(color: Color(0xFFA9B6C6), fontSize: 13),
+                ),
+              ],
+            ),
+          const _SourceToggle(),
+        ],
+      ),
+    );
+  }
+}
+
+class _EmailSearch extends StatelessWidget {
+  final CustomerRepository repo;
+  final TextEditingController controller;
+  final FocusNode focusNode;
+  final ValueChanged<CustomerRecord> onOpen;
+
+  const _EmailSearch({required this.repo, required this.controller, required this.focusNode, required this.onOpen});
+
+  @override
+  Widget build(BuildContext context) {
+    return RawAutocomplete<CustomerRecord>(
+      textEditingController: controller,
+      focusNode: focusNode,
+      displayStringForOption: (c) => c.customer.email,
+      optionsBuilder: (value) => repo.searchByEmail(value.text),
+      onSelected: onOpen,
+      fieldViewBuilder: (context, ctrl, node, onSubmitted) {
+        void submit() {
+          final hits = repo.searchByEmail(ctrl.text);
+          if (hits.length == 1) {
+            onOpen(hits.first);
+            node.unfocus();
+          } else if (hits.isEmpty && ctrl.text.trim().isNotEmpty) {
+            showToast(context, 'No customer found for "${ctrl.text.trim()}"');
+          } else {
+            onSubmitted();
+          }
+        }
+
+        return Container(
+          height: 44,
+          padding: const EdgeInsets.only(left: 14, right: 6),
+          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
+          child: Row(children: [
+            const Icon(Icons.search, size: 20, color: PwrColors.muted),
+            const SizedBox(width: 10),
+            Expanded(
+              child: TextField(
+                controller: ctrl,
+                focusNode: node,
+                keyboardType: TextInputType.emailAddress,
+                onSubmitted: (_) => submit(),
+                style: const TextStyle(fontSize: 15, color: PwrColors.ink),
+                decoration: const InputDecoration(
+                  hintText: 'Search by customer email',
+                  border: InputBorder.none,
+                  isDense: true,
+                ),
+              ),
+            ),
+            FilledButton(
+              onPressed: submit,
+              style: FilledButton.styleFrom(
+                backgroundColor: PwrColors.orange,
+                foregroundColor: PwrColors.navy,
+                minimumSize: const Size(0, 34),
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                textStyle: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13),
+              ),
+              child: const Text('Search'),
+            ),
+          ]),
+        );
+      },
+      optionsViewBuilder: (context, onSelected, options) {
+        return Align(
+          alignment: Alignment.topLeft,
+          child: Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Material(
+              color: Colors.white,
+              elevation: 8,
+              borderRadius: BorderRadius.circular(12),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 520, maxHeight: 320),
+                child: ListView(
+                  padding: const EdgeInsets.all(6),
+                  shrinkWrap: true,
+                  children: [
+                    for (final c in options)
+                      InkWell(
+                        borderRadius: BorderRadius.circular(8),
+                        onTap: () => onSelected(c),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                          child: Row(children: [
+                            CircleAvatar(
+                              radius: 18,
+                              backgroundColor: PwrColors.navy,
+                              child: Text(c.customer.initials,
+                                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800)),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                Text(c.customer.fullName, style: const TextStyle(fontWeight: FontWeight.w800)),
+                                Text('${c.customer.email} · ${c.customer.city}',
+                                    style: const TextStyle(fontSize: 13, color: PwrColors.muted)),
+                              ]),
+                            ),
+                            Text('${c.system.name}\n${c.system.serial}',
+                                textAlign: TextAlign.right,
+                                style: const TextStyle(fontSize: 12, color: PwrColors.muted)),
+                          ]),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// "Live from PWRtools" / "Manual entry". Visual only for now.
+class _SourceToggle extends StatefulWidget {
+  const _SourceToggle();
+
+  @override
+  State<_SourceToggle> createState() => _SourceToggleState();
+}
+
+class _SourceToggleState extends State<_SourceToggle> {
+  bool _live = true;
+
+  Widget _btn(String text, bool selected, VoidCallback onTap) => InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(8),
+        child: Container(
+          height: 36,
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: selected ? Colors.white : Colors.transparent,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Text(text,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                color: selected ? PwrColors.navy : PwrColors.onNavyMuted,
+              )),
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.all(4),
+        decoration: BoxDecoration(color: PwrColors.navy2, borderRadius: BorderRadius.circular(10)),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          _btn('Live from PWRtools', _live, () => setState(() => _live = true)),
+          const SizedBox(width: 4),
+          _btn('Manual entry', !_live, () {
+            setState(() => _live = false);
+            showToast(context, 'Manual entry is coming soon');
+          }),
+        ]),
+      );
+}

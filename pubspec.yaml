@@ -1,0 +1,41 @@
+name: pwrlens
+description: PWRlens — turns PWRcell data from PWRtools into plain-language findings for support agents.
+publish_to: "none"
+version: 0.4.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/data/customers.json
+    - assets/images/
+
+  # FONT: PWRfleet uses Nunito Sans.
+  # 1. Download Nunito Sans from Google Fonts, open the zip's static/ folder.
+  # 2. Copy NunitoSans-Regular.ttf, NunitoSans-SemiBold.ttf, NunitoSans-Bold.ttf
+  #    and NunitoSans-ExtraBold.ttf into assets/fonts/
+  # 3. Remove the # from the lines below and run `flutter pub get`.
+  # Until then the app runs with the platform's default font.
+  #
+  # fonts:
+  #   - family: NunitoSans
+  #     fonts:
+  #       - asset: assets/fonts/NunitoSans-Regular.ttf
+  #       - asset: assets/fonts/NunitoSans-SemiBold.ttf
+  #         weight: 600
+  #       - asset: assets/fonts/NunitoSans-Bold.ttf
+  #         weight: 700
+  #       - asset: assets/fonts/NunitoSans-ExtraBold.ttf
+  #         weight: 800

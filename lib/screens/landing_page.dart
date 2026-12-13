@@ -14,7 +14,6 @@ class LandingPage extends StatefulWidget {
 }
 
 class _LandingPageState extends State<LandingPage> {
-  bool _egg = false;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +29,6 @@ class _LandingPageState extends State<LandingPage> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   _hero(wide),
-                  if (_egg) ...[const SizedBox(height: 28), _eggCard()],
                   const SizedBox(height: 28),
                   _twoUp(wide, _howTo(), _whatsNew()),
                   const SizedBox(height: 28),
@@ -90,22 +88,6 @@ class _LandingPageState extends State<LandingPage> {
       ],
     );
 
-    final eggButton = Tooltip(
-      message: _egg ? 'Hide the secret' : 'Something hidden here',
-      child: Material(
-        color: PwrColors.navy2,
-        borderRadius: BorderRadius.circular(40),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(40),
-          onTap: () => setState(() => _egg = !_egg),
-          child: const SizedBox(
-            width: 168,
-            height: 168,
-            child: Center(child: LensMark(size: 120)),
-          ),
-        ),
-      ),
-    );
 
     return Container(
       clipBehavior: Clip.antiAlias,
@@ -123,37 +105,11 @@ class _LandingPageState extends State<LandingPage> {
           ),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: wide ? 48 : 24, vertical: wide ? 56 : 36),
-            child: wide
-                ? Row(children: [Expanded(child: text), const SizedBox(width: 32), eggButton])
-                : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [text, const SizedBox(height: 24), eggButton]),
-          ),
+            child: text),
         ],
       ),
     );
   }
-
-  Widget _eggCard() => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
-        decoration: BoxDecoration(
-          color: PwrColors.orangeSoft,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: PwrColors.orange, width: 2),
-        ),
-        child: const Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('YOU FOUND THE EASTER EGG',
-                style: TextStyle(color: PwrColors.orangeInk, fontSize: 13, fontWeight: FontWeight.w800, letterSpacing: 1.6)),
-            SizedBox(height: 8),
-            Text('Your thermostat and your battery are family.', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
-            SizedBox(height: 8),
-            Text(
-              'ecobee, founded in Toronto in 2007, joined Generac on December 1, 2021. PWRcell’s roots go back to Pika Energy, which Generac bought in 2019. Ever wondered where the “Pika” in SF Pika comes from? Now you know.',
-              style: TextStyle(color: PwrColors.ink2, height: 1.6, fontSize: 15),
-            ),
-          ],
-        ),
-      );
 
   Widget _twoUp(bool wide, Widget a, Widget b) => wide
       ? IntrinsicHeight(
@@ -296,16 +252,15 @@ class _LandingPageState extends State<LandingPage> {
   }
 
   Widget _footer() => const Wrap(
-        alignment: WrapAlignment.spaceBetween,
-        runSpacing: 8,
-        spacing: 24,
-        children: [
-          Row(mainAxisSize: MainAxisSize.min, children: [
-            LensMark(size: 20, lensColor: PwrColors.muted, pulseColor: PwrColors.muted, strokeScale: 1.3),
-            SizedBox(width: 8),
-            Text('PWRlens · Built for Hack the Hive', style: TextStyle(color: PwrColors.muted, fontSize: 13)),
-          ]),
-          Text('Psst… try clicking the lens.', style: TextStyle(color: PwrColors.muted, fontSize: 13)),
-        ],
-      );
+    alignment: WrapAlignment.spaceBetween,
+    runSpacing: 8,
+    spacing: 24,
+    children: [
+      Row(mainAxisSize: MainAxisSize.min, children: [
+        LensMark(size: 20, lensColor: PwrColors.muted, pulseColor: PwrColors.muted, strokeScale: 1.3),
+        SizedBox(width: 8),
+        Text('PWRlens · Built for Hack the Hive', style: TextStyle(color: PwrColors.muted, fontSize: 13)),
+      ]),
+    ],
+  );
 }

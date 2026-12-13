@@ -6,6 +6,7 @@ import '../theme.dart';
 import 'common.dart';
 import 'lens_logo.dart';
 
+
 class TopBar extends StatelessWidget {
   final CustomerRepository repo;
   final TextEditingController searchController;
@@ -19,6 +20,8 @@ class TopBar extends StatelessWidget {
   final String? latestVersion;
   final bool isOutdated;
   final VoidCallback onReloadApp;
+  final bool isAdmin;
+  final ValueChanged<bool> onSetAdmin;
 
   const TopBar({
     super.key,
@@ -34,8 +37,9 @@ class TopBar extends StatelessWidget {
     required this.latestVersion,
     required this.isOutdated,
     required this.onReloadApp,
+    required this.isAdmin,
+    required this.onSetAdmin,
   });
-
 
   Widget _versionBadge() {
     final bool hasRemoteVersion =
@@ -113,6 +117,7 @@ class TopBar extends StatelessWidget {
                     ),
                   ),
                 ),
+
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 520),
                   child: SizedBox(
@@ -122,9 +127,28 @@ class TopBar extends StatelessWidget {
                       controller: searchController,
                       focusNode: searchFocus,
                       onOpen: onOpenCustomer,
+                      onSetAdmin: onSetAdmin,
                     ),
                   ),
                 ),
+                if (isAdmin)
+                  Container(
+                    padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: PwrColors.orange.withValues(alpha: 0.18),
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: PwrColors.orange),
+                    ),
+                    child: const Text(
+                      'Admin Mode',
+                      style: TextStyle(
+                        color: Color(0xFFFF9A55),
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
                 if (current != null)
                   Wrap(
                     spacing: 10,
@@ -134,11 +158,9 @@ class TopBar extends StatelessWidget {
                       if (errors > 0)
                         CountBubble(errors, isError: true, suffix: 'error'),
                       if (warnings > 0)
-                        CountBubble(
-                            warnings, isError: false, suffix: 'warning'),
+                        CountBubble(warnings, isError: false, suffix: 'warning'),
                       Text(
-                        '${current!.customer.fullName} · ${current!.system
-                            .name} · ${current!.system.serial} · Sample data',
+                        '${current!.customer.fullName} · ${current!.system.name} · ${current!.system.serial} · Sample data',
                         style: const TextStyle(
                             color: Color(0xFFA9B6C6), fontSize: 13),
                       ),
@@ -149,6 +171,8 @@ class TopBar extends StatelessWidget {
           ),
           const SizedBox(width: 12),
           _versionBadge(),
+
+
         ],
       ),
     );
@@ -162,9 +186,15 @@ class _EmailSearch extends StatelessWidget {
   final TextEditingController controller;
   final FocusNode focusNode;
   final ValueChanged<CustomerRecord> onOpen;
+  final ValueChanged<bool> onSetAdmin;
 
-  const _EmailSearch(
-      {required this.repo, required this.controller, required this.focusNode, required this.onOpen});
+  const _EmailSearch({
+    required this.repo,
+    required this.controller,
+    required this.focusNode,
+    required this.onOpen,
+    required this.onSetAdmin,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -172,18 +202,30 @@ class _EmailSearch extends StatelessWidget {
       textEditingController: controller,
       focusNode: focusNode,
       displayStringForOption: (c) => c.customer.email,
-      optionsBuilder: (value) => repo.searchByEmail(value.text),
+      optionsBuilder: (value) {
+        if (value.text.trim() == 'admin123') {
+          return const Iterable<CustomerRecord>.empty();
+        }
+        return repo.searchByEmail(value.text);
+      },
       onSelected: onOpen,
       fieldViewBuilder: (context, ctrl, node, onSubmitted) {
         void submit() {
+          final query = ctrl.text.trim();
+          if (query == 'admin123') {
+            onSetAdmin(true);
+            ctrl.clear();
+            node.unfocus();
+            showToast(context, 'Admin mode enabled');
+            return;
+          }
+
           final hits = repo.searchByEmail(ctrl.text);
           if (hits.length == 1) {
             onOpen(hits.first);
             node.unfocus();
-          } else if (hits.isEmpty && ctrl.text
-              .trim()
-              .isNotEmpty) {
-            showToast(context, 'No customer found for "${ctrl.text.trim()}"');
+          } else if (hits.isEmpty && query.isNotEmpty) {
+            showToast(context, 'No customer found for "$query"');
           } else {
             onSubmitted();
           }

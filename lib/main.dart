@@ -5,7 +5,7 @@ import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:web/web.dart' as web;
-
+import 'package:shared_preferences/shared_preferences.dart';
 import 'data/repository.dart';
 import 'models/models.dart';
 import 'rules/rules.dart';
@@ -73,6 +73,10 @@ class _PwrlensShellState extends State<PwrlensShell> {
   String? _latestVersion;
   StreamSubscription<DatabaseEvent>? _versionSubscription;
 
+
+
+
+
   void _listenToVersion() {
     final versionRef = FirebaseDatabase.instanceFor(
       app: Firebase.app(),
@@ -89,7 +93,23 @@ class _PwrlensShellState extends State<PwrlensShell> {
     });
   }
 
+  bool _isAdmin = false;
 
+  Future<void> _loadAdminPreference() async {
+    final prefs = await SharedPreferences.getInstance();
+    final savedAdmin = prefs.getBool('isAdmin') ?? false;
+    if (mounted) {
+      setState(() => _isAdmin = savedAdmin);
+    }
+  }
+
+  Future<void> _setAdminMode(bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('isAdmin', value);
+    if (mounted) {
+      setState(() => _isAdmin = value);
+    }
+  }
 
 
   List<int> _parseVersionParts(String version) {
@@ -127,6 +147,7 @@ class _PwrlensShellState extends State<PwrlensShell> {
   void initState() {
     super.initState();
     _load();
+    _loadAdminPreference();
     _listenToVersion();
   }
 
@@ -210,8 +231,9 @@ class _PwrlensShellState extends State<PwrlensShell> {
                   _latestVersion!.isNotEmpty &&
                   !_isUpToDate(widget.appVersion, _latestVersion!),
               onReloadApp: _reloadWebApp,
+              isAdmin: _isAdmin,
+              onSetAdmin: _setAdminMode,
             ),
-
 
             Expanded(child: body),
           ],

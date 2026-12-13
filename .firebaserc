@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "pwrlens-35ba7"
+  },
+  "targets": {
+    "pwrlens-35ba7": {
+      "hosting": {
+        "pwrlens": [
+          "pwrlens"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

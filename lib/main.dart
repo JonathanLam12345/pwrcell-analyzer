@@ -1,4 +1,10 @@
+import 'dart:async';
+
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:web/web.dart' as web;
 
 import 'data/repository.dart';
 import 'models/models.dart';
@@ -8,23 +14,45 @@ import 'screens/landing_page.dart';
 import 'theme.dart';
 import 'widgets/top_bar.dart';
 
-void main() => runApp(const PwrlensApp());
+const String kVersionDatabaseUrl =
+    'https://pwrlens-35ba7-default-rtdb.firebaseio.com/';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: const FirebaseOptions(
+      apiKey: 'AIzaSyD_wHlv9MeYFmOusMzPFo13oEFIU3GU3uQ',
+      authDomain: 'pwrlens-35ba7.firebaseapp.com',
+      databaseURL: 'https://pwrlens-35ba7-default-rtdb.firebaseio.com',
+      projectId: 'pwrlens-35ba7',
+      storageBucket: 'pwrlens-35ba7.firebasestorage.app',
+      messagingSenderId: '812940582518',
+      appId: '1:812940582518:web:2d85aadb1188f0df19c957',
+    ),
+  );
+  final info = await PackageInfo.fromPlatform();
+  runApp(PwrlensApp(appVersion: info.version));
+}
 
 class PwrlensApp extends StatelessWidget {
-  const PwrlensApp({super.key});
+  final String appVersion;
+
+  const PwrlensApp({super.key, required this.appVersion});
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'PWRlens',
-        debugShowCheckedModeBanner: false,
-        theme: buildTheme(),
-        home: const PwrlensShell(),
-      );
+    title: 'PWRlens',
+    debugShowCheckedModeBanner: false,
+    theme: buildTheme(),
+    home: PwrlensShell(appVersion: appVersion),
+  );
 }
 
 /// Holds app state: loaded customers, selected customer, selected page.
 class PwrlensShell extends StatefulWidget {
-  const PwrlensShell({super.key});
+  final String appVersion;
+
+  const PwrlensShell({super.key, required this.appVersion});
 
   @override
   State<PwrlensShell> createState() => _PwrlensShellState();
@@ -41,10 +69,65 @@ class _PwrlensShellState extends State<PwrlensShell> {
   List<SystemPage> _pages = const [];
   String _pageId = 'overview';
 
+
+  String? _latestVersion;
+  StreamSubscription<DatabaseEvent>? _versionSubscription;
+
+  void _listenToVersion() {
+    final versionRef = FirebaseDatabase.instanceFor(
+      app: Firebase.app(),
+      databaseURL: kVersionDatabaseUrl,
+    ).ref('version');
+
+    _versionSubscription = versionRef.onValue.listen((DatabaseEvent event) {
+      final rawValue = event.snapshot.value;
+      if (rawValue != null && mounted) {
+        setState(() {
+          _latestVersion = rawValue.toString().trim();
+        });
+      }
+    });
+  }
+
+
+
+
+  List<int> _parseVersionParts(String version) {
+    final core = version.trim().split('+').first;
+    return core.split('.').map((e) => int.tryParse(e) ?? 0).toList();
+  }
+
+
+  bool _isUpToDate(String local, String remote) {
+    try {
+      final localParts = _parseVersionParts(local);
+      final remoteParts = _parseVersionParts(remote);
+
+      final maxLen = localParts.length > remoteParts.length
+          ? localParts.length
+          : remoteParts.length;
+
+      for (var i = 0; i < maxLen; i++) {
+        final l = i < localParts.length ? localParts[i] : 0;
+        final r = i < remoteParts.length ? remoteParts[i] : 0;
+        if (l > r) return true;
+        if (l < r) return false;
+      }
+      return true;
+    } catch (_) {
+      return local.trim() == remote.trim();
+    }
+  }
+
+  void _reloadWebApp() {
+    web.window.location.reload();
+  }
+
   @override
   void initState() {
     super.initState();
     _load();
+    _listenToVersion();
   }
 
   Future<void> _load() async {
@@ -58,6 +141,7 @@ class _PwrlensShellState extends State<PwrlensShell> {
 
   @override
   void dispose() {
+    _versionSubscription?.cancel();
     _search.dispose();
     _searchFocus.dispose();
     super.dispose();
@@ -110,6 +194,7 @@ class _PwrlensShellState extends State<PwrlensShell> {
       body: SafeArea(
         child: Column(
           children: [
+
             TopBar(
               repo: _repo,
               searchController: _search,
@@ -119,7 +204,15 @@ class _PwrlensShellState extends State<PwrlensShell> {
               current: _current,
               errors: errors,
               warnings: warnings,
+              currentVersion: widget.appVersion,
+              latestVersion: _latestVersion,
+              isOutdated: _latestVersion != null &&
+                  _latestVersion!.isNotEmpty &&
+                  !_isUpToDate(widget.appVersion, _latestVersion!),
+              onReloadApp: _reloadWebApp,
             ),
+
+
             Expanded(child: body),
           ],
         ),

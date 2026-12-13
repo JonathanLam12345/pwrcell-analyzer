@@ -6,7 +6,6 @@ import '../theme.dart';
 import 'common.dart';
 import 'lens_logo.dart';
 
-/// Navy header: logo (goes home), email search, issue chips, data-source toggle.
 class TopBar extends StatelessWidget {
   final CustomerRepository repo;
   final TextEditingController searchController;
@@ -16,6 +15,10 @@ class TopBar extends StatelessWidget {
   final CustomerRecord? current;
   final int errors;
   final int warnings;
+  final String currentVersion;
+  final String? latestVersion;
+  final bool isOutdated;
+  final VoidCallback onReloadApp;
 
   const TopBar({
     super.key,
@@ -27,66 +30,132 @@ class TopBar extends StatelessWidget {
     required this.current,
     required this.errors,
     required this.warnings,
+    required this.currentVersion,
+    required this.latestVersion,
+    required this.isOutdated,
+    required this.onReloadApp,
   });
+
+
+  Widget _versionBadge() {
+    final bool hasRemoteVersion =
+        latestVersion != null && latestVersion!.isNotEmpty;
+    final String label = !hasRemoteVersion
+        ? 'Version $currentVersion'
+        : isOutdated
+        ? 'Version $currentVersion (Click to update)'
+        : 'Version $currentVersion (latest)';
+
+    final Color color = !hasRemoteVersion
+        ? PwrColors.onNavyMuted
+        : isOutdated
+        ? const Color(0xFFFF5252)
+        : const Color(0xFF4ADE80);
+
+    return MouseRegion(
+      cursor: isOutdated ? SystemMouseCursors.click : SystemMouseCursors.basic,
+      child: GestureDetector(
+        onTap: isOutdated ? onReloadApp : null,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          decoration: BoxDecoration(
+            color: isOutdated
+                ? const Color(0xFFFF5252).withValues(alpha: 0.16)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(8),
+            border: isOutdated
+                ? Border.all(color: const Color(0xFFFF5252))
+                : null,
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              color: color,
+              fontSize: 12.5,
+              fontWeight: isOutdated ? FontWeight.w700 : FontWeight.w500,
+              decoration:
+              isOutdated ? TextDecoration.underline : TextDecoration.none,
+              decorationColor: const Color(0xFFFF5252),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Container(
       color: PwrColors.navy,
       padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
-      child: Wrap(
-        spacing: 20,
-        runSpacing: 12,
-        crossAxisAlignment: WrapCrossAlignment.center,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Semantics(
-            button: true,
-            label: 'PWRlens home',
-            child: InkWell(
-              onTap: onHome,
-              borderRadius: BorderRadius.circular(8),
-              child: const Padding(
-                padding: EdgeInsets.all(4),
-                child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  LensMark(size: 30, strokeScale: 1.2),
-                  SizedBox(width: 10),
-                  Wordmark(),
-                ]),
-              ),
+          Expanded(
+            child: Wrap(
+              spacing: 20,
+              runSpacing: 12,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Semantics(
+                  button: true,
+                  label: 'PWRlens home',
+                  child: InkWell(
+                    onTap: onHome,
+                    borderRadius: BorderRadius.circular(8),
+                    child: const Padding(
+                      padding: EdgeInsets.all(4),
+                      child: Row(mainAxisSize: MainAxisSize.min, children: [
+                        LensMark(size: 30, strokeScale: 1.2),
+                        SizedBox(width: 10),
+                        Wordmark(),
+                      ]),
+                    ),
+                  ),
+                ),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 520),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: _EmailSearch(
+                      repo: repo,
+                      controller: searchController,
+                      focusNode: searchFocus,
+                      onOpen: onOpenCustomer,
+                    ),
+                  ),
+                ),
+                if (current != null)
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      if (errors > 0)
+                        CountBubble(errors, isError: true, suffix: 'error'),
+                      if (warnings > 0)
+                        CountBubble(
+                            warnings, isError: false, suffix: 'warning'),
+                      Text(
+                        '${current!.customer.fullName} · ${current!.system
+                            .name} · ${current!.system.serial} · Sample data',
+                        style: const TextStyle(
+                            color: Color(0xFFA9B6C6), fontSize: 13),
+                      ),
+                    ],
+                  ),
+              ],
             ),
           ),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 520),
-            child: SizedBox(
-              width: double.infinity,
-              child: _EmailSearch(
-                repo: repo,
-                controller: searchController,
-                focusNode: searchFocus,
-                onOpen: onOpenCustomer,
-              ),
-            ),
-          ),
-          if (current != null) Wrap(
-            spacing: 10,
-            runSpacing: 8,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              if (errors > 0) CountBubble(
-                  errors, isError: true, suffix: 'error'),
-              if (warnings> 0) CountBubble(
-                  warnings, isError: false, suffix: 'warning'),
-              Text('${current!.customer.fullName} · ${current!.system
-                  .name} · ${current!.system.serial} · Sample data',
-                style: const TextStyle(
-                    color: Color(0xFFA9B6C6), fontSize: 13),),
-            ],
-          ),
+          const SizedBox(width: 12),
+          _versionBadge(),
         ],
       ),
     );
   }
+
 }
+
 
 class _EmailSearch extends StatelessWidget {
   final CustomerRepository repo;

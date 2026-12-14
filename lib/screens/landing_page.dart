@@ -1,4 +1,6 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../theme.dart';
 import '../widgets/lens_logo.dart';
@@ -13,7 +15,28 @@ class LandingPage extends StatefulWidget {
   State<LandingPage> createState() => _LandingPageState();
 }
 
+/// Chrome Web Store page for the PWRlens Chrome extension.
+final Uri kChromeExtensionUrl = Uri.parse(
+    'https://chromewebstore.google.com/detail/hfkpjnopighnlbaiglfjmhijbpapkjdg?utm_source=item-share-cb');
+
 class _LandingPageState extends State<LandingPage> {
+  /// Makes the word "here" in step 1 open the Chrome extension page.
+  late final TapGestureRecognizer _extensionTap = TapGestureRecognizer()..onTap = _openExtension;
+
+  Future<void> _openExtension() async {
+    final ok = await launchUrl(kChromeExtensionUrl, mode: LaunchMode.externalApplication);
+    if (!ok && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Couldn’t open the Chrome Web Store link.')),
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    _extensionTap.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +59,7 @@ class _LandingPageState extends State<LandingPage> {
                   const SizedBox(height: 28),
                   _makers(wide),
                   const SizedBox(height: 28),
-                  _footer(),
+                  // _footer(),
                 ],
               );
             }),
@@ -130,7 +153,12 @@ class _LandingPageState extends State<LandingPage> {
         ),
       );
 
-  Widget _step(int n, String bold, String rest) => Padding(
+  Widget _step(int n, String bold, String rest) => _stepSpans(n, [
+        TextSpan(text: bold, style: const TextStyle(fontWeight: FontWeight.w800)),
+        TextSpan(text: rest),
+      ]);
+
+  Widget _stepSpans(int n, List<InlineSpan> spans) => Padding(
         padding: const EdgeInsets.only(bottom: 14),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           CircleAvatar(
@@ -142,20 +170,32 @@ class _LandingPageState extends State<LandingPage> {
           Expanded(
             child: Padding(
               padding: const EdgeInsets.only(top: 5),
-              child: Text.rich(TextSpan(children: [
-                TextSpan(text: bold, style: const TextStyle(fontWeight: FontWeight.w800)),
-                TextSpan(text: rest),
-              ]), style: const TextStyle(height: 1.5, fontSize: 14)),
+              child: Text.rich(TextSpan(children: spans), style: const TextStyle(height: 1.5, fontSize: 14)),
             ),
           ),
         ]),
       );
 
   Widget _howTo() => _panel('How to use it', [
-        _step(1, 'Search the customer’s email', ' in the bar at the top.'),
-        _step(2, 'Start on Overview.', ' Every error and warning is listed there, worst first.'),
-        _step(3, 'Open a component', ' from the left menu. Red rows are errors; each one explains what to do.'),
-        _step(4, 'Copy what you need', ' into Salesforce with one click.'),
+        _stepSpans(1, [
+          const TextSpan(text: 'To add the Chrome Extension click '),
+          TextSpan(
+            text: 'here',
+            recognizer: _extensionTap,
+            mouseCursor: SystemMouseCursors.click,
+            semanticsLabel: 'here, opens the PWRlens Chrome extension in the Chrome Web Store',
+            style: const TextStyle(
+              color: PwrColors.orangeInk,
+              fontWeight: FontWeight.w800,
+              decoration: TextDecoration.underline,
+              decorationColor: PwrColors.orangeInk,
+            ),
+          ),
+        ]),
+        _step(2, 'Search the customer’s email', ' in the bar at the top.'),
+        _step(3, 'Start on Overview.', ' Every error and warning is listed there, worst first.'),
+        _step(4, 'Open a component', ' from the left menu. Red rows are errors; each one explains what to do.'),
+        _step(5, 'Copy what you need', ' into Salesforce with one click.'),
       ]);
 
   Widget _news(String ver, bool isNew, String bold, String rest) => Padding(
@@ -251,7 +291,7 @@ class _LandingPageState extends State<LandingPage> {
     );
   }
 
-  Widget _footer() => const Wrap(
+  /*Widget _footer() => const Wrap(
     alignment: WrapAlignment.spaceBetween,
     runSpacing: 8,
     spacing: 24,
@@ -262,5 +302,5 @@ class _LandingPageState extends State<LandingPage> {
         Text('PWRlens · Built for Hack the Hive', style: TextStyle(color: PwrColors.muted, fontSize: 13)),
       ]),
     ],
-  );
+  );*/
 }

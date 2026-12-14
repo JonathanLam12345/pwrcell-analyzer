@@ -13,6 +13,9 @@ class TopBar extends StatelessWidget {
   final FocusNode searchFocus;
   final VoidCallback onHome;
   final ValueChanged<CustomerRecord> onOpenCustomer;
+  /// Search pressed for an email with no single demo match: the data
+  /// source (demo or scraper) decides whether the customer exists.
+  final ValueChanged<String> onSearchEmail;
   final CustomerRecord? current;
   final int errors;
   final int warnings;
@@ -24,6 +27,7 @@ class TopBar extends StatelessWidget {
     required this.searchFocus,
     required this.onHome,
     required this.onOpenCustomer,
+    required this.onSearchEmail,
     required this.current,
     required this.errors,
     required this.warnings,
@@ -64,6 +68,7 @@ class TopBar extends StatelessWidget {
                 controller: searchController,
                 focusNode: searchFocus,
                 onOpen: onOpenCustomer,
+                onSearch: onSearchEmail,
               ),
             ),
           ),
@@ -93,9 +98,10 @@ class _EmailSearch extends StatelessWidget {
   final TextEditingController controller;
   final FocusNode focusNode;
   final ValueChanged<CustomerRecord> onOpen;
+  final ValueChanged<String> onSearch;
 
   const _EmailSearch(
-      {required this.repo, required this.controller, required this.focusNode, required this.onOpen});
+      {required this.repo, required this.controller, required this.focusNode, required this.onOpen, required this.onSearch});
 
   @override
   Widget build(BuildContext context) {
@@ -114,7 +120,9 @@ class _EmailSearch extends StatelessWidget {
           } else if (hits.isEmpty && ctrl.text
               .trim()
               .isNotEmpty) {
-            showToast(context, 'No customer found for "${ctrl.text.trim()}"');
+            // Not in the demo list: let the data source look it up.
+            onSearch(ctrl.text.trim());
+            node.unfocus();
           } else {
             onSubmitted();
           }

@@ -1,5 +1,6 @@
 import 'dart:async';
-
+import 'dart:js_interop';
+import 'dart:js_interop_unsafe';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
@@ -96,18 +97,86 @@ class _PwrlensShellState extends State<PwrlensShell> {
   bool _isAdmin = false;
 
   Future<void> _loadAdminPreference() async {
-    final prefs = await SharedPreferences.getInstance();
-    final savedAdmin = prefs.getBool('isAdmin') ?? false;
-    if (mounted) {
-      setState(() => _isAdmin = savedAdmin);
+    try {
+      final savedAdmin = web.window.localStorage.getItem('isAdmin') == 'true';
+      if (mounted) {
+        setState(() => _isAdmin = savedAdmin);
+      }
+    } catch (e) {
+      debugPrint('[DEBUG] Failed to load isAdmin preference: $e');
     }
   }
 
   Future<void> _setAdminMode(bool value) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool('isAdmin', value);
     if (mounted) {
       setState(() => _isAdmin = value);
+    }
+    debugPrint('[DEBUG] _isAdmin set to $_isAdmin; extensionId=$_extensionId');
+    try {
+      web.window.localStorage.setItem('isAdmin', value.toString());
+    } catch (e) {
+      debugPrint('[DEBUG] Failed to save isAdmin preference: $e');
+    }
+  }
+
+
+  String get _extensionId => _isAdmin
+      ? 'dojgbdnjdnigdmcjllnkihdaldjmoicd'
+      : 'hfkpjnopighnlbaiglfjmhijbpapkjdg';
+
+  Future<void> _searchViaExtension(String query) async {
+    final String extensionId = _extensionId;
+    debugPrint('[DEBUG] Sending search to extension ($extensionId): $query');
+
+    try {
+      final chrome = web.window.getProperty('chrome'.toJS);
+      if (chrome.isUndefinedOrNull) {
+        debugPrint('[DEBUG] Error: chrome object is undefined or null.');
+        return;
+      }
+
+      final runtime = (chrome as JSObject).getProperty('runtime'.toJS);
+      if (runtime.isUndefinedOrNull) {
+        debugPrint('[DEBUG] Error: chrome.runtime is undefined or null.');
+        return;
+      }
+
+      final completer = Completer<dynamic>();
+
+      final callback = ((JSAny? response) {
+        try {
+          final dynamic dartResp = response?.dartify();
+          debugPrint('[DEBUG] Response from extension: $dartResp');
+          if (!completer.isCompleted) {
+            completer.complete(dartResp);
+          }
+        } catch (e) {
+          debugPrint('[DEBUG] Error parsing extension response: $e');
+          if (!completer.isCompleted) {
+            completer.complete(null);
+          }
+        }
+      }).toJS;
+
+      (runtime as JSObject).callMethod(
+        'sendMessage'.toJS,
+        extensionId.toJS,
+        {'action': 'searchByEmail', 'email': query}.jsify()!,
+        callback,
+      );
+
+      final result = await completer.future.timeout(
+        const Duration(seconds: 5),
+        onTimeout: () {
+          debugPrint('[DEBUG] Extension search timed out after 5 seconds.');
+          return null;
+        },
+      );
+
+      if (!mounted) return;
+      debugPrint('[DEBUG] Final extension search result: $result');
+    } catch (e) {
+      debugPrint('[DEBUG] Exception in _searchViaExtension: $e');
     }
   }
 
@@ -233,6 +302,7 @@ class _PwrlensShellState extends State<PwrlensShell> {
               onReloadApp: _reloadWebApp,
               isAdmin: _isAdmin,
               onSetAdmin: _setAdminMode,
+              onSearchEmail: _searchViaExtension,
             ),
 
             Expanded(child: body),

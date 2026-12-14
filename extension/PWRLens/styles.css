@@ -1,0 +1,12 @@
+/* Highlight ONLY the inner title/icon portion of the active main workspace tab */
+[aria-label="Workspace tabs for ecobee Service Console"] .oneConsoleTabItem.slds-is-active .tabHeader {
+  background-color: #e3f2fd !important;
+}
+
+/* Highlight active subtabs */
+[aria-label^="Subtabs for"] .oneConsoleTabItem.slds-active,
+[aria-label^="Subtabs for"] .oneConsoleTabItem.slds-active .tabHeader,
+[aria-label^="Subtabs for"] .oneConsoleTabItem.slds-active .slds-dropdown-trigger {
+  background-color: #e3f2fd !important;
+}
+

@@ -22,6 +22,7 @@ class TopBar extends StatelessWidget {
   final VoidCallback onReloadApp;
   final bool isAdmin;
   final ValueChanged<bool> onSetAdmin;
+  final ValueChanged<String> onSearchEmail;
 
   const TopBar({
     super.key,
@@ -39,6 +40,7 @@ class TopBar extends StatelessWidget {
     required this.onReloadApp,
     required this.isAdmin,
     required this.onSetAdmin,
+    required this.onSearchEmail,
   });
 
   Widget _versionBadge() {
@@ -118,6 +120,7 @@ class TopBar extends StatelessWidget {
                   ),
                 ),
 
+
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 520),
                   child: SizedBox(
@@ -128,9 +131,11 @@ class TopBar extends StatelessWidget {
                       focusNode: searchFocus,
                       onOpen: onOpenCustomer,
                       onSetAdmin: onSetAdmin,
+                      onSearchEmail: onSearchEmail,
                     ),
                   ),
                 ),
+
                 if (isAdmin)
                   Container(
                     padding:
@@ -187,6 +192,7 @@ class _EmailSearch extends StatelessWidget {
   final FocusNode focusNode;
   final ValueChanged<CustomerRecord> onOpen;
   final ValueChanged<bool> onSetAdmin;
+  final ValueChanged<String> onSearchEmail;
 
   const _EmailSearch({
     required this.repo,
@@ -194,6 +200,7 @@ class _EmailSearch extends StatelessWidget {
     required this.focusNode,
     required this.onOpen,
     required this.onSetAdmin,
+    required this.onSearchEmail,
   });
 
   @override
@@ -203,10 +210,12 @@ class _EmailSearch extends StatelessWidget {
       focusNode: focusNode,
       displayStringForOption: (c) => c.customer.email,
       optionsBuilder: (value) {
-        if (value.text.trim() == 'admin123') {
-          return const Iterable<CustomerRecord>.empty();
-        }
-        return repo.searchByEmail(value.text);
+        // Commented out customers.json autocomplete suggestions for now:
+        // if (value.text.trim() == 'admin123') {
+        //   return const Iterable<CustomerRecord>.empty();
+        // }
+        // return repo.searchByEmail(value.text);
+        return const Iterable<CustomerRecord>.empty();
       },
       onSelected: onOpen,
       fieldViewBuilder: (context, ctrl, node, onSubmitted) {
@@ -220,15 +229,21 @@ class _EmailSearch extends StatelessWidget {
             return;
           }
 
-          final hits = repo.searchByEmail(ctrl.text);
-          if (hits.length == 1) {
-            onOpen(hits.first);
-            node.unfocus();
-          } else if (hits.isEmpty && query.isNotEmpty) {
-            showToast(context, 'No customer found for "$query"');
-          } else {
-            onSubmitted();
-          }
+          if (query.isEmpty) return;
+
+          // Commented out customers.json lookup:
+          // final hits = repo.searchByEmail(ctrl.text);
+          // if (hits.length == 1) {
+          //   onOpen(hits.first);
+          //   node.unfocus();
+          // } else if (hits.isEmpty && query.isNotEmpty) {
+          //   showToast(context, 'No customer found for "$query"');
+          // } else {
+          //   onSubmitted();
+          // }
+
+          node.unfocus();
+          onSearchEmail(query);
         }
 
         return Container(

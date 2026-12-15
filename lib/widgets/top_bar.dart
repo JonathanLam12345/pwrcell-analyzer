@@ -13,6 +13,9 @@ class TopBar extends StatelessWidget {
   final FocusNode searchFocus;
   final VoidCallback onHome;
   final ValueChanged<CustomerRecord> onOpenCustomer;
+  /// Search pressed for an email with no single demo match: the data
+  /// source (demo or scraper) decides whether the customer exists.
+  final ValueChanged<String> onSearchEmail;
   final CustomerRecord? current;
   final int errors;
   final int warnings;
@@ -22,7 +25,6 @@ class TopBar extends StatelessWidget {
   final VoidCallback onReloadApp;
   final bool isAdmin;
   final ValueChanged<bool> onSetAdmin;
-  final ValueChanged<String> onSearchEmail;
 
   const TopBar({
     super.key,
@@ -31,6 +33,7 @@ class TopBar extends StatelessWidget {
     required this.searchFocus,
     required this.onHome,
     required this.onOpenCustomer,
+    required this.onSearchEmail,
     required this.current,
     required this.errors,
     required this.warnings,
@@ -40,7 +43,6 @@ class TopBar extends StatelessWidget {
     required this.onReloadApp,
     required this.isAdmin,
     required this.onSetAdmin,
-    required this.onSearchEmail,
   });
 
   Widget _versionBadge() {
@@ -174,10 +176,9 @@ class TopBar extends StatelessWidget {
               ],
             ),
           ),
+
           const SizedBox(width: 12),
           _versionBadge(),
-
-
         ],
       ),
     );
@@ -203,6 +204,7 @@ class _EmailSearch extends StatelessWidget {
     required this.onSearchEmail,
   });
 
+
   @override
   Widget build(BuildContext context) {
     return RawAutocomplete<CustomerRecord>(
@@ -219,6 +221,7 @@ class _EmailSearch extends StatelessWidget {
       },
       onSelected: onOpen,
       fieldViewBuilder: (context, ctrl, node, onSubmitted) {
+
         void submit() {
           final query = ctrl.text.trim();
           if (query == 'admin123') {
@@ -245,7 +248,6 @@ class _EmailSearch extends StatelessWidget {
           node.unfocus();
           onSearchEmail(query);
         }
-
         return Container(
           height: 44,
           padding: const EdgeInsets.only(left: 14, right: 6),

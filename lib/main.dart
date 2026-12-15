@@ -7,11 +7,13 @@ import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:web/web.dart' as web;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'data/customer_source.dart';
 import 'data/repository.dart';
 import 'models/models.dart';
 import 'rules/rules.dart';
 import 'screens/customer_view.dart';
 import 'screens/landing_page.dart';
+import 'screens/loading_screen.dart';
 import 'theme.dart';
 import 'widgets/top_bar.dart';
 
@@ -49,7 +51,8 @@ class PwrlensApp extends StatelessWidget {
   );
 }
 
-/// Holds app state: loaded customers, selected customer, selected page.
+/// Holds app state: loaded customers, the lookup in progress,
+/// the selected customer and the selected page.
 class PwrlensShell extends StatefulWidget {
   final String appVersion;
 
@@ -64,8 +67,20 @@ class _PwrlensShellState extends State<PwrlensShell> {
   final _search = TextEditingController();
   final _searchFocus = FocusNode();
 
-  bool _loading = true;
-  String? _loadError;
+  /// Where customer data comes from after a search.
+  /// SCRAPER: change this to `ScraperCustomerSource()` once it's written
+  /// (see lib/data/customer_source.dart). Nothing else needs to change.
+  late final CustomerSource _source = DemoCustomerSource(_repo);
+
+  bool _starting = true; // loading the demo file at launch
+  String? _startError;
+
+  // A lookup in progress (loading screen) or one that failed (error screen).
+  String? _lookupEmail;
+  String _lookupMessage = '';
+  String? _lookupError;
+  int _lookupId = 0; // ignores results of a lookup that was cancelled or replaced
+
   CustomerRecord? _current;
   List<SystemPage> _pages = const [];
   String _pageId = 'overview';
@@ -224,9 +239,9 @@ class _PwrlensShellState extends State<PwrlensShell> {
     try {
       await _repo.loadDemo();
     } catch (e) {
-      _loadError = 'Could not load customer data: $e';
+      _startError = 'Could not load customer data: $e';
     }
-    if (mounted) setState(() => _loading = false);
+    if (mounted) setState(() => _starting = false);
   }
 
   @override
@@ -237,18 +252,54 @@ class _PwrlensShellState extends State<PwrlensShell> {
     super.dispose();
   }
 
+  bool get _isLoading => _lookupEmail != null && _lookupError == null;
+
   void _goHome() => setState(() {
+        _lookupId++; // cancels any lookup still running
+        _lookupEmail = null;
+        _lookupError = null;
         _current = null;
         _pages = const [];
         _search.clear();
       });
 
-  void _openCustomer(CustomerRecord rec) => setState(() {
+  /// Search pressed: show the loading screen, fetch, then open the customer.
+  Future<void> _lookup(String email) async {
+    final id = ++_lookupId;
+    _searchFocus.unfocus();
+    setState(() {
+      _lookupEmail = email;
+      _lookupError = null;
+      _lookupMessage = 'Starting…';
+      _current = null;
+      _pages = const [];
+    });
+
+    try {
+      final rec = await _source.fetchByEmail(
+        email,
+        onProgress: (msg) {
+          if (mounted && id == _lookupId) setState(() => _lookupMessage = msg);
+        },
+      );
+      if (!mounted || id != _lookupId) return; // cancelled or replaced
+      _showCustomer(rec);
+    } on CustomerNotFound catch (e) {
+      if (!mounted || id != _lookupId) return;
+      setState(() => _lookupError = '$e. Check the spelling, or search by the email on the PWRfleet account.');
+    } catch (e) {
+      if (!mounted || id != _lookupId) return;
+      setState(() => _lookupError = 'Something went wrong while pulling the data: $e');
+    }
+  }
+
+  void _showCustomer(CustomerRecord rec) => setState(() {
+        _lookupEmail = null;
+        _lookupError = null;
         _current = rec;
         _pages = buildPages(rec);
         _pageId = 'overview';
         _search.text = rec.customer.email;
-        _searchFocus.unfocus();
       });
 
   /// "Try the demo customer": fill the search box so the result list opens.
@@ -265,10 +316,19 @@ class _PwrlensShellState extends State<PwrlensShell> {
     final warnings = _pages.fold<int>(0, (a, p) => a + p.count(RowStatus.warn));
 
     Widget body;
-    if (_loading) {
+    if (_starting) {
       body = const Center(child: CircularProgressIndicator());
-    } else if (_loadError != null) {
-      body = Center(child: Text(_loadError!, style: const TextStyle(color: PwrColors.redInk)));
+    } else if (_startError != null) {
+      body = Center(child: Text(_startError!, style: const TextStyle(color: PwrColors.redInk)));
+    } else if (_lookupError != null) {
+      body = LookupErrorScreen(
+        email: _lookupEmail ?? '',
+        message: _lookupError!,
+        onRetry: () => _lookup(_lookupEmail ?? _search.text),
+        onHome: _goHome,
+      );
+    } else if (_isLoading) {
+      body = LoadingScreen(email: _lookupEmail!, message: _lookupMessage, onCancel: _goHome);
     } else if (_current == null) {
       body = LandingPage(onTryDemo: _tryDemo);
     } else {
@@ -284,13 +344,14 @@ class _PwrlensShellState extends State<PwrlensShell> {
       body: SafeArea(
         child: Column(
           children: [
-
             TopBar(
               repo: _repo,
               searchController: _search,
               searchFocus: _searchFocus,
               onHome: _goHome,
-              onOpenCustomer: _openCustomer,
+              // Picking a result or pressing Search both go through the loading screen.
+              onOpenCustomer: (rec) => _lookup(rec.customer.email),
+              onSearchEmail: _lookup,
               current: _current,
               errors: errors,
               warnings: warnings,
@@ -302,10 +363,16 @@ class _PwrlensShellState extends State<PwrlensShell> {
               onReloadApp: _reloadWebApp,
               isAdmin: _isAdmin,
               onSetAdmin: _setAdminMode,
-              onSearchEmail: _searchViaExtension,
             ),
-
-            Expanded(child: body),
+            Expanded(
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 200),
+                child: KeyedSubtree(
+                  key: ValueKey(_isLoading ? 'loading' : (_lookupError != null ? 'error' : (_current == null ? 'home' : 'customer'))),
+                  child: body,
+                ),
+              ),
+            ),
           ],
         ),
       ),

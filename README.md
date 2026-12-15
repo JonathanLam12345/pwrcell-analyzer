@@ -46,6 +46,18 @@ Until then the app uses the platform's default font.
 
 ## Connecting the PWRtools scraper
 
+**Search → loading screen → customer view.** Pressing Search (or picking a
+result) shows the loading screen while `CustomerSource.fetchByEmail` runs, and
+opens the customer when it returns. To connect the scraper:
+
+1. Fill in `ScraperCustomerSource.fetchByEmail` in `lib/data/customer_source.dart`.
+   Call `onProgress('Reading the battery…')` between steps; those lines show under "Loading…".
+2. In `lib/main.dart`, change `DemoCustomerSource(_repo)` to `ScraperCustomerSource()`.
+
+Throw `CustomerNotFound(email)` when there's no system; any other error is shown
+to the agent with Try again / Back to home. Cancel stops waiting for the result.
+
+
 The scraper should produce JSON in the same shape as `assets/data/customers.json`
 (either `{"customers": [...]}` or one customer object). Then:
 

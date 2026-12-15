@@ -8,6 +8,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:web/web.dart' as web;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'data/customer_source.dart';
+import 'data/event_catalog.dart';
 import 'data/repository.dart';
 import 'models/models.dart';
 import 'rules/rules.dart';
@@ -238,6 +239,7 @@ class _PwrlensShellState extends State<PwrlensShell> {
   Future<void> _load() async {
     try {
       await _repo.loadDemo();
+      await EventCatalog.load();
     } catch (e) {
       _startError = 'Could not load customer data: $e';
     }

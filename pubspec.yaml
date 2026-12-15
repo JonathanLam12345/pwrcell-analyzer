@@ -28,6 +28,7 @@ flutter:
 
   assets:
     - assets/data/customers.json
+    - assets/data/event_codes.json
     - assets/images/
 
   # FONT: PWRfleet uses Nunito Sans.

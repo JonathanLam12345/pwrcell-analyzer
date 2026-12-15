@@ -5,7 +5,11 @@
         "fullName": "John Doe",
         "email": "JohnDoe@gmail.com",
         "location": "111 Kealia Dr, Honolulu, 11111, US",
-        "phone": "(111) 111-1111"
+        "phone": "(111) 111-1111",
+        "timeZone": "Pacific/Honolulu",
+        "timeZoneAbbrev": "HST",
+        "utcOffsetHours": -10,
+        "demoLocalTime": "14:00"
       },
       "system": {
         "name": "PWRcell 1",
@@ -16,9 +20,9 @@
           "Grid voltage is **too high** (252.2 V total), which can cause the inverter to trip."
         ],
         "events": [
-          "Nov 28, 9:42 AM — PV Link 2 input dropped to 0 V",
-          "Nov 28, 8:57 AM — Last REbus Beacon update received",
-          "Nov 27, 6:10 PM — TOU schedule DUSK-DAWN2 started"
+          "Today, 9:42 AM HST — PV Link 2 input dropped to 0 V",
+          "Yesterday, 12:00 PM HST — Last REbus Beacon and inverter update received",
+          "Yesterday, 6:00 PM HST — TOU schedule DUSK-DAWN2 started"
         ],
         "beacon": {
           "lastUpdateHours": 26,
@@ -106,6 +110,41 @@
               "voltage": "0.0",
               "temp": "35.4"
             }
+          ],
+          "nextChangeAt": "6:00 PM HST",
+          "firstUpdate": "5 years ago",
+          "softwareVersion": "CES-1.4.8",
+          "events": [
+            {
+              "code": "0x8030",
+              "name": "daily event",
+              "time": "Dec 15, 4:00 AM",
+              "daysAgo": 0.42
+            },
+            {
+              "code": "0x8030",
+              "name": "daily event",
+              "time": "Dec 14, 4:00 AM",
+              "daysAgo": 1.42
+            },
+            {
+              "code": "0x8030",
+              "name": "daily event",
+              "time": "Dec 13, 4:00 AM",
+              "daysAgo": 2.42
+            },
+            {
+              "code": "0x8030",
+              "name": "daily event",
+              "time": "Dec 12, 4:00 AM",
+              "daysAgo": 3.42
+            },
+            {
+              "code": "0x8030",
+              "name": "daily event",
+              "time": "Dec 11, 4:00 AM",
+              "daysAgo": 4.42
+            }
           ]
         },
         "inverter": {
@@ -119,38 +158,594 @@
           "dcPowerW": 3162,
           "enaIslanding": 1,
           "phVphA": 126,
-          "phVphB": 126.2
+          "phVphB": 126.2,
+          "ratedPowerW": 7600,
+          "softwareVersion": "13873",
+          "setpoints": [
+            {
+              "name": "EnaIslanding",
+              "value": 1,
+              "default": 1
+            },
+            {
+              "name": "NumTranSwtchs",
+              "value": 0,
+              "default": 0
+            },
+            {
+              "name": "ExportOverride",
+              "value": 1,
+              "default": 0
+            },
+            {
+              "name": "CTTurnsRatio",
+              "value": 1500,
+              "default": 1500
+            }
+          ],
+          "updates": [
+            {
+              "time": "2026-12-14 12:00",
+              "state": "Grid connected",
+              "power": 3023,
+              "voltage": 252.2,
+              "temp": 41
+            },
+            {
+              "time": "2026-12-14 11:45",
+              "state": "Grid connected",
+              "power": 2980,
+              "voltage": 252.0,
+              "temp": 41
+            },
+            {
+              "time": "2026-12-14 11:30",
+              "state": "Grid connected",
+              "power": 2911,
+              "voltage": 251.8,
+              "temp": 40
+            },
+            {
+              "time": "2026-12-14 11:15",
+              "state": "Grid connected",
+              "power": 2850,
+              "voltage": 251.9,
+              "temp": 40
+            },
+            {
+              "time": "2026-12-14 11:00",
+              "state": "Grid connected",
+              "power": 2702,
+              "voltage": 251.6,
+              "temp": 39
+            },
+            {
+              "time": "2026-12-14 10:45",
+              "state": "Grid connected",
+              "power": 2650,
+              "voltage": 251.5,
+              "temp": 39
+            }
+          ],
+          "events": [
+            {
+              "code": "0x8030",
+              "name": "daily event",
+              "time": "Dec 15, 4:00 AM",
+              "daysAgo": 0.42
+            },
+            {
+              "code": "0x8030",
+              "name": "daily event",
+              "time": "Dec 14, 4:00 AM",
+              "daysAgo": 1.42
+            },
+            {
+              "code": "0x8030",
+              "name": "daily event",
+              "time": "Dec 13, 4:00 AM",
+              "daysAgo": 2.42
+            },
+            {
+              "code": "0x8030",
+              "name": "daily event",
+              "time": "Dec 12, 4:00 AM",
+              "daysAgo": 3.42
+            },
+            {
+              "code": "0x8030",
+              "name": "daily event",
+              "time": "Dec 11, 4:00 AM",
+              "daysAgo": 4.42
+            }
+          ]
         },
         "battery": {
+          "rcpn": "000100086E1",
+          "lastUpdateHours": 0,
           "state": "Standby",
           "dcPowerW": 0,
           "socPct": 64,
           "moduleCount": 5,
-          "absMinSocPct": 2,
-          "maxReserveSocPct": 30,
-          "tempC": 27
+          "ratedEnergyWh": 15000,
+          "tempC": 27,
+          "stackVoltageV": 94,
+          "chargeInAh": 120400,
+          "chargeOutAh": 115900,
+          "chargeUnchangedHours": 0,
+          "softwareVersion": "13138",
+          "setpoints": [
+            {
+              "name": "MinSoCAbs",
+              "value": 20,
+              "default": 20
+            },
+            {
+              "name": "MaxSoCAbs",
+              "value": 1000,
+              "default": 1000
+            },
+            {
+              "name": "MinSoCRsrv",
+              "value": 200,
+              "default": 200
+            },
+            {
+              "name": "MaxSoCRsrv",
+              "value": 1000,
+              "default": 1000
+            },
+            {
+              "name": "ChgCurLim",
+              "value": 3500,
+              "default": 3500
+            }
+          ],
+          "updates": [
+            {
+              "time": "2026-12-15 14:00",
+              "state": "Standby",
+              "power": 0,
+              "voltage": 94,
+              "temp": 27
+            },
+            {
+              "time": "2026-12-15 13:45",
+              "state": "Standby",
+              "power": 0,
+              "voltage": 94,
+              "temp": 27
+            },
+            {
+              "time": "2026-12-15 13:30",
+              "state": "Standby",
+              "power": 0,
+              "voltage": 94,
+              "temp": 27
+            },
+            {
+              "time": "2026-12-15 13:15",
+              "state": "Standby",
+              "power": 0,
+              "voltage": 94,
+              "temp": 27
+            },
+            {
+              "time": "2026-12-15 13:00",
+              "state": "Standby",
+              "power": 0,
+              "voltage": 94,
+              "temp": 27
+            },
+            {
+              "time": "2026-12-15 12:45",
+              "state": "Standby",
+              "power": 0,
+              "voltage": 94,
+              "temp": 27
+            }
+          ],
+          "events": [
+            {
+              "code": "0x8030",
+              "name": "daily event",
+              "time": "Dec 15, 4:00 AM",
+              "daysAgo": 0.42
+            },
+            {
+              "code": "0x8030",
+              "name": "daily event",
+              "time": "Dec 14, 4:00 AM",
+              "daysAgo": 1.42
+            },
+            {
+              "code": "0x8030",
+              "name": "daily event",
+              "time": "Dec 13, 4:00 AM",
+              "daysAgo": 2.42
+            },
+            {
+              "code": "0x8030",
+              "name": "daily event",
+              "time": "Dec 12, 4:00 AM",
+              "daysAgo": 3.42
+            },
+            {
+              "code": "0x8102",
+              "name": "enable",
+              "time": "Dec 9, 7:20 AM",
+              "daysAgo": 6.29
+            },
+            {
+              "code": "0xB821",
+              "name": "battery not ready",
+              "time": "Dec 9, 7:12 AM",
+              "daysAgo": 6.3
+            }
+          ]
         },
         "pvLinks": [
           {
             "name": "PV Link 1",
-            "state": "Running",
+            "state": "Making power",
             "inputV": 312,
-            "powerW": 1610
+            "powerW": 1610,
+            "ratedPowerW": 2500,
+            "softwareVersion": "13778",
+            "rcpn": "[RCPn]",
+            "lastUpdateHours": 0.02,
+            "updates": [
+              {
+                "time": "2026-12-15 14:00",
+                "state": "Making power",
+                "power": 1610,
+                "voltage": 312
+              },
+              {
+                "time": "2026-12-15 13:45",
+                "state": "Making power",
+                "power": 1655,
+                "voltage": 313
+              },
+              {
+                "time": "2026-12-15 13:30",
+                "state": "Making power",
+                "power": 1702,
+                "voltage": 314
+              },
+              {
+                "time": "2026-12-15 13:15",
+                "state": "Making power",
+                "power": 1688,
+                "voltage": 315
+              },
+              {
+                "time": "2026-12-15 13:00",
+                "state": "Making power",
+                "power": 1640,
+                "voltage": 316
+              },
+              {
+                "time": "2026-12-15 12:45",
+                "state": "Making power",
+                "power": 1590,
+                "voltage": 317
+              }
+            ],
+            "events": [
+              {
+                "code": "0x8030",
+                "name": "daily event",
+                "time": "Dec 15, 4:00 AM",
+                "daysAgo": 0.42
+              },
+              {
+                "code": "0x8030",
+                "name": "daily event",
+                "time": "Dec 14, 4:00 AM",
+                "daysAgo": 1.42
+              },
+              {
+                "code": "0x8030",
+                "name": "daily event",
+                "time": "Dec 13, 4:00 AM",
+                "daysAgo": 2.42
+              },
+              {
+                "code": "0x8030",
+                "name": "daily event",
+                "time": "Dec 12, 4:00 AM",
+                "daysAgo": 3.42
+              },
+              {
+                "code": "0x8030",
+                "name": "daily event",
+                "time": "Dec 11, 4:00 AM",
+                "daysAgo": 4.42
+              }
+            ]
           },
           {
             "name": "PV Link 2",
             "state": "Low voltage",
             "inputV": 0,
             "powerW": 0,
-            "since": "Nov 28, 9:42 AM"
+            "since": "9:42 AM",
+            "ratedPowerW": 2500,
+            "softwareVersion": "13778",
+            "rcpn": "[RCPn]",
+            "lastUpdateHours": 0.02,
+            "updates": [
+              {
+                "time": "2026-12-15 14:00",
+                "state": "Low voltage",
+                "power": 0,
+                "voltage": 0
+              },
+              {
+                "time": "2026-12-15 13:45",
+                "state": "Low voltage",
+                "power": 0,
+                "voltage": 0
+              },
+              {
+                "time": "2026-12-15 13:30",
+                "state": "Low voltage",
+                "power": 0,
+                "voltage": 0
+              },
+              {
+                "time": "2026-12-15 13:15",
+                "state": "Low voltage",
+                "power": 0,
+                "voltage": 0
+              },
+              {
+                "time": "2026-12-15 13:00",
+                "state": "Low voltage",
+                "power": 0,
+                "voltage": 0
+              },
+              {
+                "time": "2026-12-15 09:30",
+                "state": "Making power",
+                "power": 702,
+                "voltage": 305
+              }
+            ],
+            "events": [
+              {
+                "code": "0x8030",
+                "name": "daily event",
+                "time": "Dec 15, 4:00 AM",
+                "daysAgo": 0.42
+              },
+              {
+                "code": "0x8030",
+                "name": "daily event",
+                "time": "Dec 14, 4:00 AM",
+                "daysAgo": 1.42
+              },
+              {
+                "code": "0x8030",
+                "name": "daily event",
+                "time": "Dec 13, 4:00 AM",
+                "daysAgo": 2.42
+              },
+              {
+                "code": "0x8030",
+                "name": "daily event",
+                "time": "Dec 12, 4:00 AM",
+                "daysAgo": 3.42
+              },
+              {
+                "code": "0x8030",
+                "name": "daily event",
+                "time": "Dec 11, 4:00 AM",
+                "daysAgo": 4.42
+              }
+            ]
           },
           {
             "name": "PV Link 3",
-            "state": "Running",
+            "state": "Making power",
             "inputV": 298,
-            "powerW": 1552
+            "powerW": 1552,
+            "ratedPowerW": 2500,
+            "softwareVersion": "13778",
+            "rcpn": "[RCPn]",
+            "lastUpdateHours": 0.02,
+            "updates": [
+              {
+                "time": "2026-12-15 14:00",
+                "state": "Making power",
+                "power": 1552,
+                "voltage": 298
+              },
+              {
+                "time": "2026-12-15 13:45",
+                "state": "Making power",
+                "power": 1598,
+                "voltage": 299
+              },
+              {
+                "time": "2026-12-15 13:30",
+                "state": "Making power",
+                "power": 1630,
+                "voltage": 300
+              },
+              {
+                "time": "2026-12-15 13:15",
+                "state": "Making power",
+                "power": 1611,
+                "voltage": 301
+              },
+              {
+                "time": "2026-12-15 13:00",
+                "state": "Making power",
+                "power": 1577,
+                "voltage": 302
+              },
+              {
+                "time": "2026-12-15 12:45",
+                "state": "Making power",
+                "power": 1520,
+                "voltage": 303
+              }
+            ],
+            "events": [
+              {
+                "code": "0x8030",
+                "name": "daily event",
+                "time": "Dec 15, 4:00 AM",
+                "daysAgo": 0.42
+              },
+              {
+                "code": "0x8030",
+                "name": "daily event",
+                "time": "Dec 14, 4:00 AM",
+                "daysAgo": 1.42
+              },
+              {
+                "code": "0x8030",
+                "name": "daily event",
+                "time": "Dec 13, 4:00 AM",
+                "daysAgo": 2.42
+              },
+              {
+                "code": "0x8030",
+                "name": "daily event",
+                "time": "Dec 12, 4:00 AM",
+                "daysAgo": 3.42
+              },
+              {
+                "code": "0x8030",
+                "name": "daily event",
+                "time": "Dec 11, 4:00 AM",
+                "daysAgo": 4.42
+              }
+            ]
           }
-        ]
+        ],
+        "devices": [
+          {
+            "name": "REbus Beacon",
+            "rcpn": "[RCPn]",
+            "state": "Running",
+            "lastUpdateHours": 26
+          },
+          {
+            "name": "PWRcell XVT076A03 Inverter",
+            "rcpn": "[RCPn]",
+            "state": "Grid connected",
+            "lastUpdateHours": 26
+          },
+          {
+            "name": "ICM",
+            "rcpn": "[RCPn]",
+            "state": "Running",
+            "lastUpdateHours": 0,
+            "updates": [
+              {
+                "time": "2026-12-15 14:00",
+                "state": "0x2000 (8192)",
+                "name": "running",
+                "power": 0,
+                "voltage": 0,
+                "temp": 0
+              },
+              {
+                "time": "2026-12-15 13:45",
+                "state": "0x2000 (8192)",
+                "name": "running",
+                "power": 0,
+                "voltage": 0,
+                "temp": 0
+              },
+              {
+                "time": "2026-12-15 13:30",
+                "state": "0x2000 (8192)",
+                "name": "running",
+                "power": 0,
+                "voltage": 0,
+                "temp": 0
+              },
+              {
+                "time": "2026-12-15 13:15",
+                "state": "0x2000 (8192)",
+                "name": "running",
+                "power": 0,
+                "voltage": 0,
+                "temp": 0
+              },
+              {
+                "time": "2026-12-15 13:00",
+                "state": "0x2000 (8192)",
+                "name": "running",
+                "power": 0,
+                "voltage": 0,
+                "temp": 0
+              }
+            ],
+            "events": [
+              {
+                "code": "0x8030",
+                "name": "daily event",
+                "time": "Dec 15, 4:00 AM",
+                "daysAgo": 0.42
+              },
+              {
+                "code": "0x8030",
+                "name": "daily event",
+                "time": "Dec 14, 4:00 AM",
+                "daysAgo": 1.42
+              },
+              {
+                "code": "0x8030",
+                "name": "daily event",
+                "time": "Dec 13, 4:00 AM",
+                "daysAgo": 2.42
+              },
+              {
+                "code": "0x8030",
+                "name": "daily event",
+                "time": "Dec 12, 4:00 AM",
+                "daysAgo": 3.42
+              },
+              {
+                "code": "0x8030",
+                "name": "daily event",
+                "time": "Dec 11, 4:00 AM",
+                "daysAgo": 4.42
+              }
+            ]
+          },
+          {
+            "name": "PWRcell Battery",
+            "rcpn": "000100086E1",
+            "state": "Standby",
+            "lastUpdateHours": 0
+          },
+          {
+            "name": "PV Link 1",
+            "rcpn": "[RCPn]",
+            "state": "Making power",
+            "lastUpdateHours": 0.02
+          },
+          {
+            "name": "PV Link 2",
+            "rcpn": "[RCPn]",
+            "state": "Low voltage",
+            "lastUpdateHours": 0.02
+          },
+          {
+            "name": "PV Link 3",
+            "rcpn": "[RCPn]",
+            "state": "Making power",
+            "lastUpdateHours": 0.02
+          }
+        ],
+        "eventLog": []
       }
     }
   ]

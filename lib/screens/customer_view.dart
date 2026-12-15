@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import '../models/models.dart';
 import '../rules/rules.dart';
 import '../theme.dart';
+import '../widgets/activity_panel.dart';
 import '../widgets/check_table.dart';
 import '../widgets/common.dart';
+import '../widgets/device_card.dart';
 
 /// Left menu (Overview + one page per component) and the selected page.
 class CustomerView extends StatelessWidget {
@@ -38,6 +40,7 @@ class CustomerView extends StatelessWidget {
             ),
             Expanded(
               child: SingleChildScrollView(
+                key: PageStorageKey('page-$pageId'),
                 padding: const EdgeInsets.fromLTRB(24, 24, 28, 32),
                 child: content,
               ),
@@ -46,6 +49,7 @@ class CustomerView extends StatelessWidget {
         );
       }
       return SingleChildScrollView(
+        key: PageStorageKey('page-$pageId'),
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -82,7 +86,34 @@ class CustomerView extends StatelessWidget {
   Widget _content() {
     if (pageId == 'overview') return _overview();
     final page = pages.firstWhere((p) => p.id == pageId, orElse: () => pages.first);
-    return CheckTableCard(page: page);
+
+    // Devices and PV Links: one expandable card per device.
+    final cards = page.cards;
+    if (cards != null) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            decoration: cardDecoration(),
+            child: CardHeader(
+              title: page.title,
+              subtitle: '${page.subtitle} · click one to see its statuses, updates and events',
+              copyAll: () => copyAllText(page.title, page.rows),
+            ),
+          ),
+          for (final v in cards) ...[const SizedBox(height: 14), DeviceCard(key: ValueKey('${page.id}-${v.title}'), view: v)],
+        ],
+      );
+    }
+
+    final activity = page.activity;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        CheckTableCard(page: page),
+        if (activity != null) ...[const SizedBox(height: 20), ActivityPanel(activity: activity, deviceName: page.title)],
+      ],
+    );
   }
 
   Widget _overview() {

@@ -1,0 +1,3844 @@
+{
+ "battery": {
+  "0x0010": {
+   "type": "state",
+   "display": "disabled",
+   "severity": "Normal",
+   "description": "Device is disabled but still powered on either from REbus or the blackstart battery.",
+   "diagnosticNotes": "Will be disconnected from battery modules, so battery module data will be invalid/s tale."
+  },
+  "0x0100": {
+   "type": "state",
+   "display": "initializing",
+   "severity": "Normal",
+   "description": "Microprocessor in initializing phase.",
+   "diagnosticNotes": "If device is stuck in this mode there is likley some sort of configuration error. Try disabling, defaultin g setpoints and process or reset, or better a full REbus power cycle."
+  },
+  "0x0110": {
+   "type": "state",
+   "display": "powering up",
+   "severity": "Normal",
+   "description": "Internal power supply is booting up",
+   "diagnosticNotes": "If device is stuck in this mode, there is likley a power supply related issue and RMA is probably necessary."
+  },
+  "0x0120": {
+   "type": "state",
+   "display": "connecting to REbus",
+   "severity": "Normal",
+   "description": "BMU in the process of connecting to REbus",
+   "diagnosticNotes": "If device is stuck in this mode there is likley some sort of REbus wiring issue preventing connection."
+  },
+  "0x0300": {
+   "type": "state",
+   "display": "standby",
+   "severity": "Normal",
+   "description": "Normal state, BMU is connected to battery modules but not charging or discharg ing.",
+   "diagnosticNotes": "N/A"
+  },
+  "0x0310": {
+   "type": "state",
+   "display": "waiting",
+   "severity": "Fault (Med)",
+   "description": "BMU is being inhibited.",
+   "diagnosticNotes": "Check InhibitBi ts from OtherDa ta3. 0x0001 = Precharge Fail (couldn' t bring up REbus internally) 0x0002 = IbatIntegral (error between target and measured current) 0x0004 = NoREbu sEnable s (insufficient bus voltage) 0x0008 = BatteryB MS (battery module has comms problems, error/fault bits set or temp issues) 0x0010 = Vbus0V (no REbus voltage) 0x0020 = Vdc0V (no internal bus voltage) 0x0040 = Vbat0V (no battery voltage) 0x0080 = IbatOC (battery overcurrent) 0x0100 = NoInput (no battery voltage present - check switch, fuse, connections, contactors) 0x0200 = BatteryVeryLowTimeout (low battery module voltage) 0x0400 = Battery CriticalL ow (low battery module voltage) 0x0800 = Battery CriticalHigh (high battery module voltage) 0x1000 = SupplyVoltageL ow (internal supply voltage low - check black start battery voltage) 0x2000 = XEStop Active (external e-stop switch activated - check e-stop wiring) 0x4000 = UnderTemperatu re (battery module temperature too low) 0x8000 = External stop (battery module error detected"
+  },
+  "0x0311": {
+   "type": "state",
+   "display": "waiting",
+   "severity": "Fault (Med)",
+   "description": "BMU experienced a precharge fail. Should be preceded by 0xB023 precharge fail event.",
+   "diagnosticNotes": "Likely short on REbus or failed power silicon"
+  },
+  "0x0312": {
+   "type": "state",
+   "display": "waiting",
+   "severity": "Fault (Med)",
+   "description": "BMU was unable to connect to battery in time. Should be preceded by a 0x8021 battery not ready event.",
+   "diagnosticNotes": "Check battery fuses, and power/c omms cable connections. If all good, reset process or and try tore- enable. Likely not a BMU hardware issue."
+  },
+  "0x0313": {
+   "type": "state",
+   "display": "waiting",
+   "severity": "Fault (Med)",
+   "description": "Battery was not ready while BMU in standby.",
+   "diagnosticNotes": "Check preceding events for more info. Likely battery module error or configuration problem."
+  },
+  "0x031A": {
+   "type": "state",
+   "display": "waiting",
+   "severity": "Fault (Med)",
+   "description": "BMU has found heartbeat but is is waiting to connect input.",
+   "diagnosticNotes": "Shouldn 't linger in this state. If it is persistent, try resetting setpoints and resetting process or. Check inhibit bits from O3 (see 0x031B)"
+  },
+  "0x031B": {
+   "type": "state",
+   "display": "waiting",
+   "severity": "Fault (Med)",
+   "description": "BMU is being inhibited.",
+   "diagnosticNotes": "Check InhibitBi ts from OtherDa ta3. 0x0001 = Precharge Fail (couldn' t bring up REbus internally) 0x0002 = IbatIntegral (error between target and measured current) 0x0004 = NoREbu sEnable s (insufficient bus voltage) 0x0008 = BatteryB MS (battery module has comms problems, error/fault bits set or temp issues) 0x0010 = Vbus0V (no REbus voltage) 0x0020 = Vdc0V (no internal bus voltage) 0x0040 = Vbat0V (on battery voltage) 0x0080 = IbatOC (battery overcurrent) 0x0100 = NoInput (no battery voltage present - check switch, fuse, connections, contactors) 0x0200 = BatteryVeryLowTimeout (low battery module voltage) 0x0400 = Battery CriticalL ow (low battery module voltage) 0x0800 = Battery CriticalHigh (high battery module voltage) 0x1000 = SupplyVoltageL ow (internal supply voltage low - check black start battery voltage) 0x2000 = XEStop Active (external e-stop switch activated - check e-stop wiring) 0x4000 = UnderTemperatu re (battery module temperature too low) 0x8000 = External stop (battery module error detected"
+  },
+  "0x033A": {
+   "type": "state",
+   "display": "waiting: no heartbeat",
+   "severity": "Fault (Med)",
+   "description": "Waiting for heartbeat (communications from inverter) during initialization. These states will likley not show up PWRtools, but only on the device as shown in REx.",
+   "diagnosticNotes": "BMU is not communicating with inverter at all - check PLM channel of inverter and good ground to battery cabinet. Default ICM and Beacon setpoints. Heartbeat should be disabled for >=1300 0 Hardware. Can be disabled by setting SPT 4.36 (Disable HeartbeatSafety) to 1."
+  },
+  "0x033B": {
+   "type": "state",
+   "display": "waiting: no heartbeat",
+   "severity": "Fault (Med)",
+   "description": "Heartbeat (communications from inverter) lost after devicehas already entered normal operation. These states will likley not show up PWRtools, but only on the device as shown in REx. May manifest as mysterious battery disconnection events on BMU.",
+   "diagnosticNotes": "BMU lost communication to inverter. Confirm nothing changed about inverter operation, and grounding to inverter. Heartbeat should be disabled for >=1300 0 Hardware. Can be disabled by setting SPT 4.36 (Disable HeartbeatSafety) to 1."
+  },
+  "0x1100": {
+   "type": "state",
+   "display": "connecting input",
+   "severity": "Normal",
+   "description": "BMU is not inhibited and ready trying to connect to the battery modules.",
+   "diagnosticNotes": "Should not get stuck in this state but instead cycle through one of the battery not ready or waiting states. If it does get stuck in this state, try to disable, reset process or and default setpoints. Check for events which will be more descriptive."
+  },
+  "0x6000": {
+   "type": "state",
+   "display": "charging",
+   "severity": "Normal",
+   "description": "Normal state, BMU is connected to battery modules and charging the batteries.",
+   "diagnosticNotes": "N/A"
+  },
+  "0x6040": {
+   "type": "state",
+   "display": "discharg ing",
+   "severity": "Normal",
+   "description": "Normal state, BMU is connected to battery modules and discharg ing the batteries.",
+   "diagnosticNotes": "N/A"
+  },
+  "0x6300": {
+   "type": "state",
+   "display": "cell imbalance",
+   "severity": "Fault (High)",
+   "description": "Cell voltage imbalance of greater than 300mV is present across the battery stack (could be within one module or between modules). Device may continue charing and discharg ing properly, but with limited capacity. Service action required to eliminate imbalance",
+   "diagnosticNotes": ""
+  },
+  "0x6310": {
+   "type": "state",
+   "display": "cell balancing",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x7000": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "Device in general error state due to 16 potential causes. Details of error flavor are found in \"ErrorW ord\" of OtherDa ta4 [O4] in PWRtools State details",
+   "diagnosticNotes": "Check Error word in OtherDa ta4 ([04]), then decode: 0x0001 - CSzeroError - Current sensor calibration failed - Likely false positive, disable and power cycle BMU 0x0002 - RefFail - Internal voltage reference failed - Try to power cycle BMU, if issue persists, RMA BMU 0x0004 - ThermF ail - Intenalthermist or failed - Try to power cycle BMU, if issue persists, RMA BMU 0x0008 - Module MisConfig - Battery Modules not configured - Likely mismatched battery module types 0x0010 - EEprom Fail - Internal Memory Failure - Try to power cycle BMU, if issue persists, RMA BMU 0x0020 - SPT Error - Error saving setpoints to process ort - Try to power cycle BMU and default setpoints, if issue persists, RMA BMU 0x0040 - hardware version mismatch - incorrect firmware version loaded for hardware version - try tore- bootload firmware or check HWver in Table7 setpoints 0x0080 - Blackstart discharg e - Blackstart battery detected as drained - Power cycle REbus, disconnectblacksta rt battery, if device functions, plug blackstart battery back in, if not RMA 0x0100 - Battery over temp - Battery module temp too high - Check module temps in PWRtools, try to reset BMU and then assess whether the module seems to have a permanent issue 0x0200 - Repeated Overcur rent - multiple over currents detected - confirm no system wide REbus issues, then likely RMA of BMU 0x0400 - Fan Fail - internal BMU fan failure - confirm issue occurs during high temp operation, try to enable fan by changing table 4 setpoints and confirm error re- appears, then RMA BMU 0x0800 - Current Control Fail - deviceunable to provide desired current - either false positive, indicitiv e of REbus short or indicates BMU HW failure, try to disable and reset process or then retry; also check for simultateous events on inverter, if multiple false positives try lowering charge/ discharg e curent to 30A 0x1000 - BMS error - error reported from battery module - check battery module data in PWRtools, likley will need to RMA module 0x2000 - repeated contact or closing - multiple unsuccessful attempts to connect to modules - likley blown fuse, could be power/c omms issue with battery modules, almost never a BMU hardware issue. Check surrounding events which will be more descriptive. If there are no surrounding events in PWRtools there may be a heartbeat issue or battery module issue, see Events 0x8330 and 0xB931. 0x4000 - External stop - hardware error reported from battery module - check battery module lights and PWRtools data, likley will need to RMA module 0x8000 - Ground fault - REbus ground fault detected - check REbus wiring and connection of current sensor to BMU"
+  },
+  "0x7001": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "Likely a false- positive caused by out of date inverter and ICM firmware.",
+   "diagnosticNotes": "Ensure inverter, ICM, and BMU firmware are all up-to- date. If issue persists on newestfirmwar e, RMA BMU."
+  },
+  "0x7002": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "Repeated Contact or Closing",
+   "diagnosticNotes": "Ensure neutral links are installed. Verify battery stack and communication wiring. Verify battery disconnect switch connections. Refer to Knowledge article."
+  },
+  "0x7003": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "BMS Error",
+   "diagnosticNotes": "Check DCB data for module ErrorFlags. RMA any modules that have thrown ErrorFlags."
+  },
+  "0x7004": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "Bad Module",
+   "diagnosticNotes": "Likely a battery module communication issue. Ensure all installed modules are compatible. Triple check module comm wiring. Use process of elimination to rule out bad Cat 5 cables."
+  },
+  "0x7005": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "Supply Undervoltage",
+   "diagnosticNotes": "Check REbus wiring and battery stack wiring. Check blackstart battery for signs of corrosion. RMA blackstart battery if corroded. With REbus energized and battery disconnect switch turned on, disconnectblacksta rt battery and measure DC voltage on BMU spade connectors. Voltage from the BMU power supply should measure >11VDC on those terminals, if supply voltage is low RMA BMU. If supply voltage is 0V, ensure proper measurement, check inline fuse, check battery disconnect switch connections, ensure REbus voltage is measured at the BMU terminals, andre-test."
+  },
+  "0x7006": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "Current Control Failure",
+   "diagnosticNotes": "Check REbus wiring and battery stack wiring. If issue persists, RMA BMU."
+  },
+  "0x7007": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "Ground Fault (Battery Stack)",
+   "diagnosticNotes": "Check REbus wiring and battery stack wiring. If issue persists, RMA BMU."
+  },
+  "0x7008": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "External Fan Fault",
+   "diagnosticNotes": "Check external fan wiring, ensure there are no physical obstruct ions. Refer to SIB22- 13-CE to ensure proper fans are installed.If issue persists, RMA fan assembly and BMU."
+  },
+  "0x700C": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "More than a 1V difference between min and max cells within the stack. Should be preceded by a 0xB934 event.",
+   "diagnosticNotes": ""
+  },
+  "0x700D": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "More than a 25C difference between min and max module temperatures. Should be preceded by a 0xB935 event.",
+   "diagnosticNotes": "Confirm temperature imbalance in PWRtools. You may need to check DCB data if problem is intermittent. If temperature varies wildly from ambient module may need to be RMAd."
+  },
+  "0x700E": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "BMS Error",
+   "diagnosticNotes": "Check DCB data for module ErrorFlags. RMA any modules that have thrown ErrorFlags."
+  },
+  "0x7060": {
+   "type": "state",
+   "display": "service lockout",
+   "severity": "Error",
+   "description": "Service lockout has been triggered via Setpoint 7.16",
+   "diagnosticNotes": "If there is Salesforce case history explaining why the battery was locked out, pass the information onto the installer. Otherwise, reach out to the Helpdes k for assistance determining why the battery was locked out."
+  },
+  "0x7E00": {
+   "type": "state",
+   "display": "calibration mode",
+   "severity": "Fault (Med)",
+   "description": "Developer/Calibration Mode",
+   "diagnosticNotes": "Should never happen at a customer site without consolecomman d being entered. Indicates some sort of corrupt command being sent to device. Disable device then process or reset should resolve. If resetdoesn't resolve or site hasexhibite d multiple instances of entering one of these modes, escalete to Product Engineering"
+  },
+  "0x7E10": {
+   "type": "state",
+   "display": "calibration mode",
+   "severity": "Fault (Med)",
+   "description": "Developer/Calibration Mode, control to fix duty cycle",
+   "diagnosticNotes": "Should never happen at a customer site without consolecomman d being entered. Indicates some sort of corrupt command being sent to device. Disable device then process or reset should resolve. If resetdoesn't resolve or site hasexhibite d multiple instances of entering one of these modes, escalete to Product Engineering"
+  },
+  "0x7E20": {
+   "type": "state",
+   "display": "calibration mode",
+   "severity": "Fault (Med)",
+   "description": "Developer/Calibration Mode, control to fix current",
+   "diagnosticNotes": "Should never happen at a customer site without consolecomman d being entered. Indicates some sort of corrupt command being sent to device. Disable device then process or reset should resolve. If resetdoesn't resolve or site hasexhibite d multiple instances of entering one of these modes, escalete to Product Engineering"
+  },
+  "0x7E30": {
+   "type": "state",
+   "display": "calibration mode",
+   "severity": "Fault (Med)",
+   "description": "Developer/Calibration Mode, control to fix BHMconsolecomman d being entered. Indicates some sort of corrupt command being sent to device. Disable device then process or reset should resolve. If resetdoesn't resolve or site hasexhibite d multiple instances of entering one of these modes, escalete to Product Engineering",
+   "diagnosticNotes": "Should never happen at a customer site without undefin ed."
+  },
+  "0x8011": {
+   "type": "event",
+   "display": "power up",
+   "severity": "Normal",
+   "description": "Immediate event on BMU power up",
+   "diagnosticNotes": "Repeated events before becoming non- responsive is often a sign of power supply failure."
+  },
+  "0x8012": {
+   "type": "event",
+   "display": "power up",
+   "severity": "Normal",
+   "description": "Delayed power up event to count for 3- click blackstart",
+   "diagnosticNotes": "Should only happen if user is trying to blackstart from the switch."
+  },
+  "0x8021": {
+   "type": "event",
+   "display": "supply undervoltage",
+   "severity": "Fault (Med)",
+   "description": "The 5V voltage reference or Vcc is out of range",
+   "diagnosticNotes": "Vcc and the voltage reference are out of proportion, so one or both are incorrect. If persistent, likely indicates a hardware failure and will require RMA."
+  },
+  "0x8022": {
+   "type": "event",
+   "display": "supply undervoltage",
+   "severity": "Fault (Med)",
+   "description": "BMU power supply voltage went undervoltage while connected to REbus",
+   "diagnosticNotes": "Normal event expected when device is powered off by bringing down REbus. If BMU is stuck cycling in and out of this event with power up events, likely indicates a hardware failure and needed RMA."
+  },
+  "0x8023": {
+   "type": "event",
+   "display": "supply undervoltage",
+   "severity": "Fault (Med)",
+   "description": "BMU power supply voltage went undervoltage while connected to the battery",
+   "diagnosticNotes": "Normal event expected when device is powered off by switching off battery switch while Islanding. If BMU is stuck cycling in and out of this event with power up events, likely indicates a hardware failure and needed RMA."
+  },
+  "0x802C": {
+   "type": "event",
+   "display": "supply undervoltage",
+   "severity": "Fault (Med)",
+   "description": "Blackstart battery discharg ing while REbus is up.",
+   "diagnosticNotes": "Check for REbus faults. Disconnect leads from Blackstart battery, and try to Enable from REbus. If BMU is unresponsive, reconne ct Blackstart battery and lower Setpoint 3.25 from '130' to '100' for a potential temporary fix, but RMA BMU for long term fix."
+  },
+  "0x8030": {
+   "type": "event",
+   "display": "daily event",
+   "severity": "Normal",
+   "description": "Daily event code, to show the battery is still talking.",
+   "diagnosticNotes": "This event occurs 5 minutes after a full power up, and every day after that."
+  },
+  "0x8040": {
+   "type": "event",
+   "display": "firmware received",
+   "severity": "Normal",
+   "description": "BMU received firmware update.",
+   "diagnosticNotes": "During a bootload process, the battery must initially download the entire new firmware release. This event is the indication that a complete firmware update file was received, and is ready to be installed. Installation will occur automatically once the battery is disabled (the battery will reset and write the received firmware to memory)"
+  },
+  "0x804": {
+   "type": "state",
+   "display": "firmware received",
+   "severity": "Normal",
+   "description": "Battery Module received firmware update",
+   "diagnosticNotes": "SIMI 2026 | X Stroke Sum mit to above, module recievedfirmwar e file and is ready to install. All modules will receive the update, when battery is disabled the modules will all install the update."
+  },
+  "0x8090": {
+   "type": "event",
+   "display": "firmware rejected",
+   "severity": "Fault (Low)",
+   "description": "Incompatiblefirmwar e file and module types on module number [0-6]. The update process did not go through for this particular module.",
+   "diagnosticNotes": "Typically indicates an incompatiblefirmwar e version. Check firmware version in PWRtools relative to progver of installed modules. Contact Product Engineering if issue persists."
+  },
+  "0x809F": {
+   "type": "event",
+   "display": "firmware rejected",
+   "severity": "Fault (Low)",
+   "description": "No modules in the stack were updated as their cell type did not match the firmware type",
+   "diagnosticNotes": "Check firmware version in PWRtools relative to progver of installed modules. Contact Product Engineering if issue persists."
+  },
+  "0x809E": {
+   "type": "event",
+   "display": "firmware rejected",
+   "severity": "Fault (Low)",
+   "description": "The firmware file uploaded is not valid for modules",
+   "diagnosticNotes": "Check firmware version in PWRtools relative to progver of installed modules. Contact Product Engineering if issue persists."
+  },
+  "0x8101": {
+   "type": "event",
+   "display": "enable",
+   "severity": "Normal",
+   "description": "BMU was enabled through developer options on the console.",
+   "diagnosticNotes": "The battery was enabled either from a direct USB connection or remotely through the Sunspec protocol."
+  },
+  "0x8102": {
+   "type": "event",
+   "display": "enable",
+   "severity": "Normal",
+   "description": "BMU was enabled through sunspec or RCP.",
+   "diagnosticNotes": "BMU was enabled through sunspec or RCP."
+  },
+  "0x8103": {
+   "type": "event",
+   "display": "enable",
+   "severity": "Normal",
+   "description": "BMU was enabled through installer options on the console.",
+   "diagnosticNotes": "The battery received \"ENA\" through locked console."
+  },
+  "0x810A": {
+   "type": "event",
+   "display": "enable",
+   "severity": "Normal",
+   "description": "BMU was enabled through blackstart.",
+   "diagnosticNotes": "The battery was manually started by flipping the battery from off to on three times."
+  },
+  "0x8201": {
+   "type": "event",
+   "display": "disable",
+   "severity": "Normal",
+   "description": "BMU was disabled from the devconsole",
+   "diagnosticNotes": "The battery was disabled either from a direct USB connection or remotely through the Sunspec protocol."
+  },
+  "0x8202": {
+   "type": "event",
+   "display": "disable",
+   "severity": "Normal",
+   "description": "BMU was disabled through RCP.",
+   "diagnosticNotes": "BMU was disabled through sunspec or RCP."
+  },
+  "0x8203": {
+   "type": "event",
+   "display": "disable",
+   "severity": "Normal",
+   "description": "BMU was disabled from the installer console.",
+   "diagnosticNotes": "The battery received \"DIS\" through locked console."
+  },
+  "0x8207": {
+   "type": "event",
+   "display": "disable",
+   "severity": "Normal",
+   "description": "BMU was disabled because of module vset.",
+   "diagnosticNotes": "Module Vset was called, so the inverter had to be disabled to be safe!"
+  },
+  "0x8221": {
+   "type": "event",
+   "display": "external estop",
+   "severity": "Normal",
+   "description": "BMU external switch \"E-stop\" was activated (should only be valid on 13000+ HW).",
+   "diagnosticNotes": "External \"E- Stop\" line was open and triggered the battery to disable."
+  },
+  "0x8222": {
+   "type": "event",
+   "display": "external estop",
+   "severity": "Normal",
+   "description": "BMU battery module stop line was activated.",
+   "diagnosticNotes": "Battery module is likley in error - check battery module status lights and error/fault codes in module data. Likely at least one module needs to be RMAed."
+  },
+  "0x8300": {
+   "type": "event",
+   "display": "sysmode change",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x8301": {
+   "type": "event",
+   "display": "sysmode change",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x8302": {
+   "type": "event",
+   "display": "sysmode change",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x8303": {
+   "type": "event",
+   "display": "sysmode change",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x8304": {
+   "type": "event",
+   "display": "sysmode change",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x8305": {
+   "type": "event",
+   "display": "sysmode change",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x8306": {
+   "type": "event",
+   "display": "sysmode change",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x8330": {
+   "type": "event",
+   "display": "heartbeat lost",
+   "severity": "Fault (Med)",
+   "description": "BMU lost the RCPheartbe at (comms from inverter)",
+   "diagnosticNotes": "BMU is not communicating with inverter at all - check PLM channel of inverter and good ground to battery cabinet. Default ICM and Beacon setpoints. Heartbeat should be disabled for >=1300 0 Hardware. Can be disabled by setting SPT 4.36 (Disable HeartbeatSafety) to 1."
+  },
+  "0x8400": {
+   "type": "event",
+   "display": "unauthorized sysmode",
+   "severity": "Fault (Med)",
+   "description": "BMU current sysmode is invalid.",
+   "diagnosticNotes": "External control is asking the BMU to go to an invalid system mode. Check ICM for \"enabled sysmodes.\""
+  },
+  "0x840*": {
+   "type": "event",
+   "display": "unauthorized sysmode",
+   "severity": "Fault (Med)",
+   "description": "The BMU was asked to change to a non existent sysmode.",
+   "diagnosticNotes": "Bad packet sent to BMU asking for an invalid sysmode change. If repeats, try set sysmode on inverter and then to do a full power cycle of inverter and BMU. If issue persists, contact Product Engineering."
+  },
+  "0x8FE0": {
+   "type": "event",
+   "display": "SPT error",
+   "severity": "Fault (Med)",
+   "description": "BMU hasmismatched setpoint versions.",
+   "diagnosticNotes": "The battery was enabled while having the input setpoint version different than what's in the actual setpoint table. Indicates internal corruption. Try to default setpoints and do a process or reset."
+  },
+  "0x8FF0": {
+   "type": "event",
+   "display": "hardware version mismatch",
+   "severity": "Error",
+   "description": "The hardware version entered in the setpoint table 7 does not match with the BMU hardware version of the installed firmware",
+   "diagnosticNotes": "Should only happen if trying to bootload with an incorrect file or if table 7 setpoints were changed/corrupted. Confirm valid hardware version in table 7 and check file last bootlad ed with"
+  },
+  "0x9001": {
+   "type": "event",
+   "display": "interrupt fault",
+   "severity": "Fault (Med)",
+   "description": "The error between the measured and commanded current hasexceede d its positive limit for the battery.",
+   "diagnosticNotes": "Means that the BMU is unable to drive the desired current. Try to disable and re- enable. Check REbus wiring and battery stack wiring. Can occur if the switch is opened or a fuse blows during operation, can also falsely occur on Teton BMU when trying to drive max current, and can be mitigated by adjusting the max charge/ discharg e current setpoints down by a few Amps. If continually happening after reset, likely indicates an internal short and will require RMA."
+  },
+  "0x9002": {
+   "type": "event",
+   "display": "interrupt fault",
+   "severity": "Fault (Med)",
+   "description": "The error between the measured and commanded current hasexceede d its positive limit for the battery.",
+   "diagnosticNotes": "Means that the BMU is unable to drive the desired current. Try to disable and re- enable. Check REbus wiring and battery stack wiring. Can occur if the switch is opened or a fuse blows during operation, can also falsely occur on Teton BMU when trying to drive max current, and can be mitigated by adjusting the max charge/ discharg e current setpoints down by a few Amps. If continually happening after reset, likely indicates an internal short and will require RMA."
+  },
+  "0xA106": {
+   "type": "event",
+   "display": "over temp shutdown",
+   "severity": "Fault (High)",
+   "description": "The heatsink in temperature is measuring 20°C above backoff temp all of a sudden",
+   "diagnosticNotes": "This likely means that a there is a bad thermistor inside the BMU. Try power cycling, and if error persists, RMA BMU."
+  },
+  "0xA108": {
+   "type": "event",
+   "display": "over temp shutdown",
+   "severity": "Fault (High)",
+   "description": "The heatsink out temperature is measuring 20°C above backoff temp all of a sudden",
+   "diagnosticNotes": "This likely means that a there is a bad thermistor inside the BMU. Try power cycling, and if error persists, RMA BMU."
+  },
+  "0xA10F": {
+   "type": "event",
+   "display": "over temp shutdown",
+   "severity": "Fault (High)",
+   "description": "A heatsink temperatures is measuring 15°C over backoff temp",
+   "diagnosticNotes": "This likley means there is some internal BMU failure causing it to run too hot. Disable BMU for a 5-10 minutes to let it cool off, then try to re- enable. If event persists, RMA BMU."
+  },
+  "0xA110": {
+   "type": "event",
+   "display": "fan failure",
+   "severity": "Fault (Med)",
+   "description": "The internal BMU fan hasn't been running for at least 10s when it should be.",
+   "diagnosticNotes": "Check if system is affected by SIB22- 13-CE. If event repeats whenever BMU operates at high power (high temp), then there is likely a hardware issue with the BMU and it should be RMAed."
+  },
+  "0xA2**": {
+   "type": "event",
+   "display": "miswirin g",
+   "severity": "Fault (Med)",
+   "description": "The battery modules were wired incorrectly.",
+   "diagnosticNotes": "This event can indicate three things: 1. a battery module is miswi red or failed (com munication/ power) 2. the contactors are not in the state they are expected to be 3. there is a non desirable current path some where in the stack How to read this code: 0xA2 [X] [Y] where X = 1 if the contactors were believed to be closed, 0 if they were believed to be open at the time of the event Y = number of battery modules detected in the stack."
+  },
+  "0xB022": {
+   "type": "event",
+   "display": "precharge fail",
+   "severity": "Fault (Med)",
+   "description": "Pre- charge failed by timing out.",
+   "diagnosticNotes": "Indicates that BMU was unable to bring up internal voltage to REbus level. Could indicate a short on REbus externally, otherwise is likely an internal hardware failure of BMU"
+  },
+  "0xB023": {
+   "type": "event",
+   "display": "precharge fail",
+   "severity": "Fault (Med)",
+   "description": "Pre- charge failed and we were unable to connect REbus in time.",
+   "diagnosticNotes": "Indicates that BMU was unable to bring up internal voltage to REbus level. Could indicate a short on REbus externally, otherwise is likely an internal hardware failure of BMU"
+  },
+  "0xB103": {
+   "type": "event",
+   "display": "REbus over voltage",
+   "severity": "Fault (Med)",
+   "description": "BMU measured too high of a REbus voltage and went to waiting.",
+   "diagnosticNotes": "Check for other events that might have caused over voltage. Check for faults on REbus, miswirin g."
+  },
+  "0xB111": {
+   "type": "event",
+   "display": "REbus u nder voltage",
+   "severity": "Fault (Med)",
+   "description": "BMU is unable to enable because it lacks sufficient bus voltage or blackstart isn't working.",
+   "diagnosticNotes": "This is called at 100Hz and checks if for inhibits. If not, we throw this event."
+  },
+  "0xB302": {
+   "type": "event",
+   "display": "internal over voltage",
+   "severity": "Fault (Med)",
+   "description": "We're trying to connect the battery, and got an internal bus voltage spike.",
+   "diagnosticNotes": "Could be false positive due to internal measurement noise. Try disable/re- enable, if event persists, RMA device."
+  },
+  "0xB303": {
+   "type": "event",
+   "display": "internal over voltage",
+   "severity": "Fault (Med)",
+   "description": "Connect FET voltage exceeds the limit. Connect FETs are essentially internal switched connecting internal to external REbus. When the device is connected they should be at the same voltage level.",
+   "diagnosticNotes": "Sometimes a false positive error due to measurement noise, especially on 14000H W. Check if it only happens at high power and possibly reduce charge/ discharg e current setpoint by a few amps. If repeats, RMA device."
+  },
+  "0xB821": {
+   "type": "event",
+   "display": "battery not ready",
+   "severity": "Fault (Med)",
+   "description": "Unable to connect to battery modules. Measured voltage at BMU does not match expected voltage based on sum of reported voltage from battery modules",
+   "diagnosticNotes": ""
+  },
+  "0xB822": {
+   "type": "event",
+   "display": "battery not ready",
+   "severity": "Fault (Low)",
+   "description": "Unknown battery type. The battery doesn't know what kind of battery modules it has.",
+   "diagnosticNotes": "Usually indicates a faulty comm cable corrupting data from the battery stack. Confirm updated BMU firmware and then check comms cables to modules, then default setpoints and reset process or."
+  },
+  "0xB823": {
+   "type": "event",
+   "display": "battery not ready",
+   "severity": "Fault (Low)",
+   "description": "No battery modules detected",
+   "diagnosticNotes": "Usually indicates a faulty comm cable blocking data from the battery stack. Confirm updated BMU firmware and then check comms cables to modules, then default setpoints and reset process or."
+  },
+  "0xB824": {
+   "type": "event",
+   "display": "battery not ready",
+   "severity": "Fault (Med)",
+   "description": "Battery comms are down. Repeated unsuccessful packets to modules",
+   "diagnosticNotes": "Check comms cables and lights on modules. May need to try to segment or jumper out modules individually to find if there is a specific bad module."
+  },
+  "0xB825": {
+   "type": "event",
+   "display": "battery not ready",
+   "severity": "Fault (Med)",
+   "description": "Battery type not defined",
+   "diagnosticNotes": "Usually indicates a faulty comm cable corrupting data from the battery stack. Confirm updated BMU firmware and then check comms cables to modules, then default setpoints and reset process or."
+  },
+  "0xB826": {
+   "type": "event",
+   "display": "battery not ready",
+   "severity": "Fault (Med)",
+   "description": "BMU cannot charge or discharg e.",
+   "diagnosticNotes": "Check module temperatures. Check inhibit bits, OtherDa ta3. See state Waiting 0x031B for breakdown"
+  },
+  "0xB827": {
+   "type": "event",
+   "display": "battery not ready",
+   "severity": "Fault (Med)",
+   "description": "Battery temperature too low to operate.",
+   "diagnosticNotes": "Check cabinet temperature and install location. Will be active if battery module is below 10C."
+  },
+  "0xB82F": {
+   "type": "event",
+   "display": "battery not ready",
+   "severity": "Fault (Med)",
+   "description": "Battery was ready but isn't anymore.",
+   "diagnosticNotes": "Check battery stack wiring, especially for intermittent issues with comm cables. Default setpoints and reset"
+  },
+  "0xB83*": {
+   "type": "event",
+   "display": "battery connected",
+   "severity": "Normal",
+   "description": "BMU contactors success fully closed and battery is connected.",
+   "diagnosticNotes": "Check for surrounding events (mayonly be visible in REx).Last nibble is XXYY where XX is the supposed contact or position before the event and YY is the supposed contact or position after the event. In general these don't provide much additional information into what is going on as they often get mixed up if multiple events are happening nearly simultaneously."
+  },
+  "0xB840": {
+   "type": "event",
+   "display": "battery disconnected",
+   "severity": "Normal",
+   "description": "BMU contactors are open and the battery is disconnected.",
+   "diagnosticNotes": "Check for surrounding events (mayonly be visible in REx).Last nibble is XXYY where XX is the supposed contact or position before the event and YY is the supposed contact or position after the event. In general these don't provide much additional information into what is going on as they often get mixed up if multiple events are happening nearly simultaneously."
+  },
+  "0xB851": {
+   "type": "event",
+   "display": "battery undercharge",
+   "severity": "Fault (Med)",
+   "description": "Batteries were in standby and hit critically low SoC (2.1V on DCB or 2.6V on EX) or a module fault that prevents discharg e for 30 seconds. BMU will disconnect converter and battery and inhibit until able to charge.",
+   "diagnosticNotes": "Should be rare and indicates potential module issue. Check cell voltages and fault bits on battery module and see if they make sense with operating conditions (i.e. temperature). If persistent, may indicate need for a module RMA."
+  },
+  "0xB852": {
+   "type": "event",
+   "display": "battery undercharge",
+   "severity": "Fault (Low)",
+   "description": "Batteries were in not running and hit critically low cell voltage (2.1V on DCB or 2.6V on EX) or a module fault that prevents discharg e for 30 seconds. BMU will inhibit until able to charge.",
+   "diagnosticNotes": "Should be rare and indicates potential module issue, likely would only occur when power searching with module in fault condition. Check cell voltages and fault bits on battery module and see if they make sense with operating conditions (i.e. temperature). If persistent, may indicate need for a module RMA."
+  },
+  "0xB853": {
+   "type": "event",
+   "display": "battery undercharge",
+   "severity": "Normal",
+   "description": "Batteries were at very low SoC (below MinSOC abs setpoint) for 60 seconds while running. BMU will disconnect converter and battery and inhibit until able to charge.",
+   "diagnosticNotes": "Normal event indicating the battery was discharged to min SOC and then disconnected. To resolve, ensure module temperature and available power on REbus is sufficient to charge the battery before re- enabling."
+  },
+  "0xB854": {
+   "type": "event",
+   "display": "battery undercharge",
+   "severity": "Fault (Low)",
+   "description": "Batteries below critical low cell voltage (2.1V on DCB or 2.6V on EX) or fault condition preventing discharg e - BMU will disconnect converter and inhibit until able to charge.",
+   "diagnosticNotes": "Should be rare and indicates potential module issue. Check cell voltages and fault bits on battery module and see if they make sense with operating conditions (i.e. temperature). If persistent, may indicate need for a module RMA."
+  },
+  "0xB855": {
+   "type": "event",
+   "display": "battery undercharge",
+   "severity": "Normal",
+   "description": "Batteries remained at very Low SoC (below MinSOC abs setpoint) for 60 seconds while not running. BMU will remain inhibited.",
+   "diagnosticNotes": "Normal event indicating the battery was discharged to min SOC and then disconnected. To resolve, ensure module temperature and available power on REbus is sufficient to charge the battery before re- enabling."
+  },
+  "0xB856": {
+   "type": "event",
+   "display": "battery undercharge",
+   "severity": "Fault (Low)",
+   "description": "Batteries discharg ing and hit critically low SoC (2.1V on DCB or 2.6V on EX) or a module fault that prevents discharg e for 30 seconds. BMU will disconnect converter and battery and inhibit until able to charge.",
+   "diagnosticNotes": "Likely will only happen during power search with module fault or low SOC"
+  },
+  "0xB861": {
+   "type": "event",
+   "display": "battery over charge",
+   "severity": "Fault (Low)",
+   "description": "Batteries in standby and hit critical high cell voltage (4.15V on DCB or 4.19V on EX) or fault condition preventing discharg e - BMU will disconnect converter and inhibit until able to discharg e.",
+   "diagnosticNotes": "Check cell voltages and fault bits on battery module and see if they make sense with operating conditions (i.e. temperature). Try to put system in a state where the battery should be discharg ing andre- enable. If it persists try a full power down of the BMU (REbus down and switch off)."
+  },
+  "0xB862": {
+   "type": "event",
+   "display": "battery over charge",
+   "severity": "Fault (Low)",
+   "description": "Batteries not running and hit critical high cell voltage (4.15V on DCB or 4.19V on EX) or fault condition preventing discharg e - BMU will disconnect converter and inhibit until able to discharg e.",
+   "diagnosticNotes": "Check cell voltages and fault bits on battery module and see if they make sense with operating conditions (i.e. temperature). Try to put system in a state where the battery should be discharg ing andre- enable. If it persists try a full power down of the BMU (REbus down and switch off)."
+  },
+  "0xB863": {
+   "type": "event",
+   "display": "battery over charge",
+   "severity": "Fault (Low)",
+   "description": "Batteries charging and hit critical high cell voltage (4.15V on DCB or 4.19V on EX) or fault condition preventing discharg e - BMU will disconnect converter and inhibit until able to discharg e.",
+   "diagnosticNotes": "Check cell voltages and fault bits on battery module and see if they make sense with operating conditions (i.e. temperature). Try to put system in a state where the battery should be discharg ing andre- enable. If it persists try a full power down of the BMU (REbus down and switch off)."
+  },
+  "0xB864": {
+   "type": "event",
+   "display": "battery over charge",
+   "severity": "Normal",
+   "description": "Batteries above critical high cell voltage (4.15V on DCB or 4.19V on EX) or fault condition preventing discharg e - BMU will disconnect converter and inhibit until able to discharg e.",
+   "diagnosticNotes": "Check cell voltages and fault bits on battery module and see if they make sense with operating conditions (i.e. temperature). Try to put system in a state where the battery should be discharg ing andre- enable. If it persists try a full power down of the BMU (REbus down and switch off)."
+  },
+  "0xB871": {
+   "type": "event",
+   "display": "bad module",
+   "severity": "Fault (Med)",
+   "description": "BMU was unable to determine the module type",
+   "diagnosticNotes": "Possible module communication issue. Check/r eplace Cat 5 com cables."
+  },
+  "0xB872": {
+   "type": "event",
+   "display": "bad module",
+   "severity": "Fault (Med)",
+   "description": "Incompatible modules were mixed, one or more modules were invalid.",
+   "diagnosticNotes": "Check module types and comms cables. If modules are different models, see SIB22- 06-CE."
+  },
+  "0xB873": {
+   "type": "event",
+   "display": "bad module",
+   "severity": "Fault (Med)",
+   "description": "Incompatible modules were mixed, one module was invalid.",
+   "diagnosticNotes": "Check module types and comms cables. If modules are different models, see SIB22- 06-CE."
+  },
+  "0xB901": {
+   "type": "event",
+   "display": "BMS generic",
+   "severity": "Fault (High)",
+   "description": "After repeated unsuccessful contact or closing events, BMU is going in to error state. Should be followed by 0x7000 error state with repeated contact or closing bit set.",
+   "diagnosticNotes": "Check for preceding events which will be more descriptive."
+  },
+  "0xB931": {
+   "type": "event",
+   "display": "BMS error",
+   "severity": "Fault (High)",
+   "description": "Batteries were enabled and charging or discharg ing when an error occurs.",
+   "diagnosticNotes": "Battery module reporting an error. Check battery module data to confirm; likley need to RMA at least one module. (Download the XLSX file from the DCB tab in PWRtools)"
+  },
+  "0xB932": {
+   "type": "event",
+   "display": "BMS error",
+   "severity": "Fault (High)",
+   "description": "Battery modules either at critically high SoC or a fault was thrown.",
+   "diagnosticNotes": "The \"alarms are errors\" bit was set, causing an error when a battery module AlarmFl ag was set. Shouldn 't happen unless control bits is corrupted. Try defaultin g setpoints."
+  },
+  "0xB933": {
+   "type": "event",
+   "display": "BMS error",
+   "severity": "Fault (High)",
+   "description": "A fault occurred or there are battery cells at critically low voltage.",
+   "diagnosticNotes": "The \"alarms are errors\" bit was set, along with a fault prohibiting discharg e. Shouldn 't happen unless control bits is corrupted. Try defaultin g setpoints."
+  },
+  "0xB934": {
+   "type": "event",
+   "display": "BMS error",
+   "severity": "Fault (High)",
+   "description": "Cell voltages in the stack have >1V cell voltage imbalance between one another. This can be caused by modules at wildly different SoCs or failed cells in the module. Should go to 0x700C error state.",
+   "diagnosticNotes": "Confirm cell voltage differnc e in PWRtools. If difference is within one module, then it will likely need to be RMAed. If difference is between modules, but they are internally balanced, Vset will need to be performed."
+  },
+  "0xB935": {
+   "type": "event",
+   "display": "BMS error",
+   "severity": "Fault (High)",
+   "description": "Cell temperatures in the stack have greater than 25C temperature difference. Should go to 0x700D error state.",
+   "diagnosticNotes": "Confirm temperature imbalance in PWRtools. You may need to check DCB data if problem is intermittent. If temperature varies wildly from ambient module may need to be RMAd."
+  },
+  "0xC001": {
+   "type": "event",
+   "display": "ground fault",
+   "severity": "Fault (High)",
+   "description": "Ground fault hasoccurre d.",
+   "diagnosticNotes": "Battery' s ground fault current exceeded the maximum value. Power down battery and check for potential shorts."
+  },
+  "0xC003": {
+   "type": "event",
+   "display": "ground fault",
+   "severity": "Fault (High)",
+   "description": "Battery is connected, but ground fault detection is not ready.",
+   "diagnosticNotes": "Indicates a state machine failure. Try to reset process or or re- program firmware."
+  },
+  "0xC201": {
+   "type": "event",
+   "display": "input sensor fault",
+   "severity": "Fault (Med)",
+   "description": "Current sensor zero is out of range. This means the blue donut GFD sensor is reading current to without moving power.",
+   "diagnosticNotes": "Check wiring to blue donut GFD board. Then try a full reset (bring down REbus and shut off switch), if error persists RMA."
+  },
+  "0xC301": {
+   "type": "event",
+   "display": "input over current",
+   "severity": "Fault (Med)",
+   "description": "Current input or output for the battery hasexceede d limit for too long.",
+   "diagnosticNotes": "Can be a false positive. Try resetting process or, if issue continues check for shorts on battery and REbus wiring as well as BMU being internally shorted."
+  },
+  "0xC302": {
+   "type": "event",
+   "display": "input over current",
+   "severity": "Fault (Med)",
+   "description": "Power generation from battery hasexceede d limit for too long. Current ControlF ail bit of errorwor d (04) should also be set.",
+   "diagnosticNotes": "Can be a false positive. Try resetting process or, if issue continues check for shorts on battery and REbus wiring as well as BMU being internally shorted."
+  },
+  "0xC303": {
+   "type": "event",
+   "display": "input over current",
+   "severity": "Fault (Med)",
+   "description": "Power generation from battery has been too low for too long. Current ControlF ail bit of errorwor d (04) should also be set.",
+   "diagnosticNotes": "Can be a false positive. Try resetting process or, if issue continues check for shorts on battery and REbus wiring as well as BMU being internally shorted."
+  },
+  "0xC304": {
+   "type": "event",
+   "display": "input over current",
+   "severity": "Fault (Med)",
+   "description": "The commanded current of the battery doesn't match the current being output.",
+   "diagnosticNotes": "Can be a false positive. Try resetting process or, if issue continues check for shorts on battery and REbus wiring as well as BMU being internally shorted."
+  },
+  "0xC502": {
+   "type": "event",
+   "display": "input high",
+   "severity": "Fault (Med)",
+   "description": "Measured battery stack voltage hasexceede d 440V limit.",
+   "diagnosticNotes": "Check battery stack wiring and voltage. If battery voltage at fuses measures good and error persists, RMA BMU."
+  },
+  "0xE000": {
+   "type": "event",
+   "display": "setpoint errror",
+   "severity": "Fault (Med)",
+   "description": "A setpoint error hasoccurre d on the battery. Likely caused by bad setpoint initialization.",
+   "diagnosticNotes": "Try to default setpoints, update firmware and reset process or. If persistent RMA."
+  },
+  "0xE100": {
+   "type": "event",
+   "display": "EEPROM failure",
+   "severity": "Fault (Med)",
+   "description": "An EEPROM failure occurred on the battery.",
+   "diagnosticNotes": "Try to default setpoints, update firmware and reset process or. If persistent RMA."
+  },
+  "0xE500": {
+   "type": "event",
+   "display": "event pattern lockout",
+   "severity": "Normal",
+   "description": "Repetitive event or pattern of events detected, more events are happening, but they aren't being stored to memory.",
+   "diagnosticNotes": "Look at previous events and act accordingly"
+  },
+  "0xE601": {
+   "type": "event",
+   "display": "bad reset error",
+   "severity": "Fault (Med)",
+   "description": "BMU could not access the EEPROM on boot up.",
+   "diagnosticNotes": "Try to default setpoints, update firmware and reset process or. If persistent RMA."
+  },
+  "0xE602": {
+   "type": "event",
+   "display": "bad reset error",
+   "severity": "Fault (Med)",
+   "description": "BMU got an illegal value from the EEPROM on boot up.",
+   "diagnosticNotes": "Try to default setpoints, update firmware and reset process or. If persistent RMA."
+  },
+  "0xE604": {
+   "type": "event",
+   "display": "bad reset error",
+   "severity": "Fault (Med)",
+   "description": "BMU had to reset multiple times due to boot up failures.",
+   "diagnosticNotes": "Try to default setpoints, update firmware and reset process or. If persistent RMA."
+  },
+  "0xF000": {
+   "type": "event",
+   "display": "default trap",
+   "severity": "Fault (Med)",
+   "description": "Generic interrupt trap.",
+   "diagnosticNotes": "Try to default setpoints, update firmware and reset process or. If persistent RMA."
+  },
+  "0xF010": {
+   "type": "event",
+   "display": "address error trap",
+   "severity": "Fault (Med)",
+   "description": "Program hit an invalid address and is now stuck in trap.",
+   "diagnosticNotes": "Try to default setpoints, update firmware and reset process or. If persistent RMA."
+  },
+  "0xF020": {
+   "type": "event",
+   "display": "stack error trap",
+   "severity": "Fault (Med)",
+   "description": "Stack pointer was invalid and program is now stuck in trap.",
+   "diagnosticNotes": "Try to default setpoints, update firmware and reset process or. If persistent RMA."
+  },
+  "0xF030": {
+   "type": "event",
+   "display": "osc. fail trap",
+   "severity": "Fault (Med)",
+   "description": "Internal process or oscillator frequency detected to be abnormal.",
+   "diagnosticNotes": "Try to default setpoints, update firmware and reset process or. If persistent RMA."
+  },
+  "0xF040": {
+   "type": "event",
+   "display": "math error trap",
+   "severity": "Fault (Med)",
+   "description": "Program hit a math error (divide by zero for example) and is now stuck in trap.",
+   "diagnosticNotes": "Try to default setpoints, update firmware and reset process or. If persistent RMA."
+  },
+  "0xF050": {
+   "type": "event",
+   "display": "dmac error trap",
+   "severity": "Fault (Med)",
+   "description": "Direct memory access hit an error and is e and reset process or. If persistent RMA.",
+   "diagnosticNotes": "Try to default setpoints, update firmwar"
+  }
+ },
+ "inverter": {
+  "0x0001": {
+   "type": "state",
+   "display": "device offline",
+   "severity": "Fault (Med)",
+   "description": "Invalid state",
+   "diagnosticNotes": "Contact Product Engineering. Should never happen in the field."
+  },
+  "0x0010": {
+   "type": "state",
+   "display": "disabled",
+   "severity": "Normal",
+   "description": "Inverter is not generating REbus, it could still be powered on from AC or REbus source, but converter is not active",
+   "diagnosticNotes": "If disabled and REbus is present, BMU must be holding up the bus."
+  },
+  "0x0020": {
+   "type": "state",
+   "display": "e-stop active",
+   "severity": "Normal",
+   "description": "External e-stop circuit is open.",
+   "diagnosticNotes": "If no external switch wired in, check E- stop jumper on URC boards is present and tightened into terminal block."
+  },
+  "0x0100": {
+   "type": "state",
+   "display": "initializing",
+   "severity": "Normal",
+   "description": "This text may also display when the ICM is not communicating with the Power Core",
+   "diagnosticNotes": "If stuck here, try full AC power cycle."
+  },
+  "0x0110": {
+   "type": "state",
+   "display": "powering up",
+   "severity": "Normal",
+   "description": "Internal power supply is booting up",
+   "diagnosticNotes": "If stuck here, try full AC power cycle."
+  },
+  "0x0120": {
+   "type": "state",
+   "display": "connecting to REbus",
+   "severity": "Normal",
+   "description": "Inverter is waiting on internal and external bus voltages to equalize before closing REbus relays.",
+   "diagnosticNotes": "If stuck here, try full AC power cycle and check for REbus faults."
+  },
+  "0x0121": {
+   "type": "state",
+   "display": "connecting to REbus",
+   "severity": "Normal",
+   "description": "Inverter is in current mode (Grid connected).",
+   "diagnosticNotes": "If stuck here, try full AC power cycle and check for REbus faults."
+  },
+  "0x0122": {
+   "type": "state",
+   "display": "connecting to REbus",
+   "severity": "Normal",
+   "description": "Inverter is in voltage mode (islanding).",
+   "diagnosticNotes": "If stuck here, try full AC power cycle and check for REbus faults."
+  },
+  "0x0123": {
+   "type": "state",
+   "display": "connecting to REbus",
+   "severity": "Normal",
+   "description": "Inverter is proving grid voltages good before connecting",
+   "diagnosticNotes": "If stuck here, try full AC power cycle and check for REbus faults."
+  },
+  "0x0124": {
+   "type": "state",
+   "display": "connecting to REbus",
+   "severity": "Normal",
+   "description": "Inverter is waiting on REbus DC Precharge checks",
+   "diagnosticNotes": "If stuck here, try full AC power cycle and check for REbus faults."
+  },
+  "0x0125": {
+   "type": "state",
+   "display": "connecting to REbus",
+   "severity": "Normal",
+   "description": "Inverter is in current mode (Generator connected)",
+   "diagnosticNotes": "If stuck here, try full AC power cycle and check for REbus faults."
+  },
+  "0x0141": {
+   "type": "state",
+   "display": "testing REbus…",
+   "severity": "Fault (Med)",
+   "description": "The inverter failed to precharge from the grid and is investigating the issue.",
+   "diagnosticNotes": "If stuck here, try full AC power cycle and check for REbus faults."
+  },
+  "0x0142": {
+   "type": "state",
+   "display": "testing REbus…",
+   "severity": "Fault (Med)",
+   "description": "The inverter failed to precharge from REbus and is investigating the issue.",
+   "diagnosticNotes": "If stuck here, try full AC power cycle and check for REbus faults."
+  },
+  "0x0143": {
+   "type": "state",
+   "display": "testing REbus…",
+   "severity": "Fault (Med)",
+   "description": "The inverter failed to precharge from generator and is investigating the issue.",
+   "diagnosticNotes": "If stuck here, try full AC power cycle and check for REbus faults."
+  },
+  "0x0200": {
+   "type": "state",
+   "display": "low REbus voltage",
+   "severity": "Fault (Low)",
+   "description": "Now called \"Waiting.\"",
+   "diagnosticNotes": "Update Firmware. Confirm AC voltage and frequency. Confirm ATS setting is correct."
+  },
+  "0x0301": {
+   "type": "state",
+   "display": "standby",
+   "severity": "Normal",
+   "description": "Grid parameters are good enough to pass through loads, but it is still outside of SRDprofile.",
+   "diagnosticNotes": "See Low REbus Voltage/Standby/W aiting"
+  },
+  "0x0302": {
+   "type": "state",
+   "display": "standby",
+   "severity": "Normal",
+   "description": "Grid or Generator outside of inverter interconnection range, but can still pass through power to loads.",
+   "diagnosticNotes": "See Low REbus Voltage/Standby/W aiting"
+  },
+  "0x0303": {
+   "type": "state",
+   "display": "standby",
+   "severity": "Normal",
+   "description": "Grid or Generator outside of inverter interconnection range, but can still pass through power to loads.",
+   "diagnosticNotes": "See Low REbus Voltage/Standby/W aiting"
+  },
+  "0x0304": {
+   "type": "state",
+   "display": "standby",
+   "severity": "Normal",
+   "description": "Generator outside of inverter interconnection range, but can still pass through power to loads.",
+   "diagnosticNotes": "See Low REbus Voltage/Standby/W aiting"
+  },
+  "0x0305": {
+   "type": "state",
+   "display": "standby",
+   "severity": "Normal",
+   "description": "Hot transitioned to grid. Grid parameters are good enough to pass through loads, but it is still outside of SRDprofile.",
+   "diagnosticNotes": "See Low REbus Voltage/Standby/W aiting"
+  },
+  "0x0306": {
+   "type": "state",
+   "display": "standby",
+   "severity": "Normal",
+   "description": "Transitioned to grid with an ATS (not a hot transition). Grid parameters are good enough to pass through loads, but it is still outside of interconnection range for SRDprofile.",
+   "diagnosticNotes": "See Low REbus Voltage/Standby/W aiting"
+  },
+  "0x0310": {
+   "type": "state",
+   "display": "waiting",
+   "severity": "Normal",
+   "description": "Inverter is waiting for precharge resistors to return to a safe operating temperature",
+   "diagnosticNotes": "Check for REbus faults. If stuck here, perform AC power cycle and try again."
+  },
+  "0x0311": {
+   "type": "state",
+   "display": "waiting",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": "See Low REbus Voltage/Standby/W aiting"
+  },
+  "0x0312": {
+   "type": "state",
+   "display": "waiting",
+   "severity": "Normal",
+   "description": "This state could indicate a heartbeat or power supply issue, check events.",
+   "diagnosticNotes": "See Low REbus Voltage/Standby/W aiting"
+  },
+  "0x0313": {
+   "type": "state",
+   "display": "waiting",
+   "severity": "Normal",
+   "description": "This state occurs on power up if inverter is enabled.",
+   "diagnosticNotes": "See Low REbus Voltage/Standby/W aiting"
+  },
+  "0x0314": {
+   "type": "state",
+   "display": "waiting",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": "See Low REbus Voltage/Standby/W aiting"
+  },
+  "0x0315": {
+   "type": "state",
+   "display": "waiting",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": "See Low REbus Voltage/Standby/W aiting"
+  },
+  "0x0316": {
+   "type": "state",
+   "display": "waiting",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": "See Low REbus Voltage/Standby/W aiting"
+  },
+  "0x0317": {
+   "type": "state",
+   "display": "waiting",
+   "severity": "Normal",
+   "description": "Failed to balance internal bus. Check for Events",
+   "diagnosticNotes": "See Low REbus Voltage/Standby/W aiting"
+  },
+  "0x0318": {
+   "type": "state",
+   "display": "waiting",
+   "severity": "Normal",
+   "description": "DC pre- charge failed. Check for Events",
+   "diagnosticNotes": "See Low REbus Voltage/Standby/W aiting"
+  },
+  "0x0319": {
+   "type": "state",
+   "display": "waiting",
+   "severity": "Normal",
+   "description": "REbus is down and the grid parameters are out of spec. If stuck here, unable to island (check EnaIsland ing setpoint)",
+   "diagnosticNotes": "See Low REbus Voltage/Standby/W aiting"
+  },
+  "0x031A": {
+   "type": "state",
+   "display": "waiting",
+   "severity": "Normal",
+   "description": "Timed out from testing the bus. Check for Events",
+   "diagnosticNotes": "See Low REbus Voltage/Standby/W aiting"
+  },
+  "0x031B": {
+   "type": "state",
+   "display": "waiting",
+   "severity": "Normal",
+   "description": "Lost AC voltage while testing bus. Check AC wiring.",
+   "diagnosticNotes": "See Low REbus Voltage/Standby/W aiting"
+  },
+  "0x031C": {
+   "type": "state",
+   "display": "waiting",
+   "severity": "Normal",
+   "description": "REbus is down and the grid parameters are out of spec. If stuck here, unable to island (check EnaIsland ing setpoint)",
+   "diagnosticNotes": "See Low REbus Voltage/Standby/W aiting"
+  },
+  "0x031D": {
+   "type": "state",
+   "display": "waiting",
+   "severity": "Normal",
+   "description": "REbus is down and the grid parameters are out of spec. If stuck here, unable to island (check EnaIsland ing setpoint)",
+   "diagnosticNotes": "See Low REbus Voltage/Standby/W aiting"
+  },
+  "0x031E": {
+   "type": "state",
+   "display": "waiting",
+   "severity": "Normal",
+   "description": "It took too long to disconne ct the grid",
+   "diagnosticNotes": "See Low REbus Voltage/Standby/W aiting"
+  },
+  "0x031F": {
+   "type": "state",
+   "display": "waiting",
+   "severity": "Normal",
+   "description": "It took too long to disconne ct the generator",
+   "diagnosticNotes": "See Low REbus Voltage/Standby/W aiting"
+  },
+  "0x0330": {
+   "type": "state",
+   "display": "heartbeat lost",
+   "severity": "Fault (High)",
+   "description": "The ICM should provide Heartbeat signal to all devices.",
+   "diagnosticNotes": "Default ICM setpoints, update ICM firmware, check inverter wiring harness integrity"
+  },
+  "0x0801": {
+   "type": "state",
+   "display": "connecting grid",
+   "severity": "Normal",
+   "description": "Grid came into spec while waiting in standby",
+   "diagnosticNotes": "If stuck here, try full AC power cycle and check for REbus faults."
+  },
+  "0x0802": {
+   "type": "state",
+   "display": "connecting grid",
+   "severity": "Normal",
+   "description": "Grid parameters are within SRDprofile",
+   "diagnosticNotes": "If stuck here, try full AC power cycle and check for REbus faults."
+  },
+  "0x0804": {
+   "type": "state",
+   "display": "connecting grid",
+   "severity": "Normal",
+   "description": "Hot transitioned to grid",
+   "diagnosticNotes": "If stuck here, try full AC power cycle and check for REbus faults."
+  },
+  "0x0805": {
+   "type": "state",
+   "display": "connecting grid",
+   "severity": "Normal",
+   "description": "Transitioned to grid with an ATS (not a hot transition)",
+   "diagnosticNotes": "If stuck here, try full AC power cycle and check for REbus faults."
+  },
+  "0x0811": {
+   "type": "state",
+   "display": "disconnecting grid",
+   "severity": "Normal",
+   "description": "Inverter hasconnecte d REbus from Standby and is now disconnecting grid on a path to Islanding",
+   "diagnosticNotes": "If stuck here, try full AC power cycle and check for REbus faults."
+  },
+  "0x0812": {
+   "type": "state",
+   "display": "disconnecting grid",
+   "severity": "Normal",
+   "description": "Inverter hasconnecte d REbus and is now disconnecting grid on a path to Islanding",
+   "diagnosticNotes": "If stuck here, try full AC power cycle and check for REbus faults."
+  },
+  "0x0813": {
+   "type": "state",
+   "display": "disconnecting grid",
+   "severity": "Normal",
+   "description": "Grid or generator has gone out of spec, disconnecting grid on a path to Islanding",
+   "diagnosticNotes": "If stuck here, try full AC power cycle and check for REbus faults."
+  },
+  "0x0814": {
+   "type": "state",
+   "display": "disconnecting grid",
+   "severity": "Normal",
+   "description": "Grid went out of spec, with REbus connected the Inverter will now attempt to disconne ct on the path to Islanded",
+   "diagnosticNotes": "If stuck here, try full AC power cycle and check for REbus faults."
+  },
+  "0x0815": {
+   "type": "state",
+   "display": "disconnecting grid",
+   "severity": "Normal",
+   "description": "Grid has gone out of spec during a hot transition to grid.",
+   "diagnosticNotes": "If stuck here, try full AC power cycle and check for REbus faults."
+  },
+  "0x0820": {
+   "type": "state",
+   "display": "grid connected",
+   "severity": "Normal",
+   "description": "This is where you want to be!",
+   "diagnosticNotes": ""
+  },
+  "0x0830": {
+   "type": "state",
+   "display": "islanded",
+   "severity": "Normal",
+   "description": "The inverter is Islanded, and came from Disabled or Grid Connected.",
+   "diagnosticNotes": ""
+  },
+  "0x0831": {
+   "type": "state",
+   "display": "islanded",
+   "severity": "Normal",
+   "description": "Inverter is Islanded, and came from generator connected state (hot transition)",
+   "diagnosticNotes": ""
+  },
+  "0x0832": {
+   "type": "state",
+   "display": "islanded",
+   "severity": "Normal",
+   "description": "Inverter is Islanded, and came from generator connected state, but was not previously running in voltage mode (cold transition)",
+   "diagnosticNotes": ""
+  },
+  "0x0841": {
+   "type": "state",
+   "display": "connecting generator",
+   "severity": "Normal",
+   "description": "Connecting the Generator from Standby. Identical to connecting grid but allows slightly more noise in the power lines. This applies to both AC and DC generators.",
+   "diagnosticNotes": ""
+  },
+  "0x0842": {
+   "type": "state",
+   "display": "connecting generator",
+   "severity": "Normal",
+   "description": "Connecting the Generator after Connecting Bus. Identical to connecting grid but allows slightly more noise in the power lines. This applies to both AC and DC generators.",
+   "diagnosticNotes": ""
+  },
+  "0x0843": {
+   "type": "state",
+   "display": "connecting generator",
+   "severity": "Normal",
+   "description": "Completed a hot transition out of islanded towards generator connected. This applies to both AC and DC generators.",
+   "diagnosticNotes": ""
+  },
+  "0x0850": {
+   "type": "state",
+   "display": "generator connected",
+   "severity": "Normal",
+   "description": "Inverter is in current mode, using a generator on its AC terminals to produce the AC voltage waveforms. This applies to AC generators only.",
+   "diagnosticNotes": ""
+  },
+  "0x0861": {
+   "type": "state",
+   "display": "disconnecting generator",
+   "severity": "Normal",
+   "description": "Generator has gone out of spec, with REbus connected the Inverter will now attempt to disconne ct on the path to Islanded. This applies to both AC and DC generators.",
+   "diagnosticNotes": ""
+  },
+  "0x0862": {
+   "type": "state",
+   "display": "disconnecting generator",
+   "severity": "Normal",
+   "description": "After a failed Hot transition to generator, loads are still connected to the generator. This applies to both AC and DC generators.",
+   "diagnosticNotes": ""
+  },
+  "0x0870": {
+   "type": "state",
+   "display": "island overload",
+   "severity": "Fault (Med)",
+   "description": "The inverter is successfully islanded, but there is not enough power available to support REbus and the protected loads.",
+   "diagnosticNotes": "Try Islanding with all loads turned off, and slowly add loads back in to isolate the issue."
+  },
+  "0x0880": {
+   "type": "state",
+   "display": "Islanded: AC PV on",
+   "severity": "Normal",
+   "description": "This is a normal state unless the site does not have AC coupled PV.",
+   "diagnosticNotes": "If the site does not have AC coupled PV, set inverter setpoint 0.12 ACPVPower|kW to 0."
+  },
+  "0x0890": {
+   "type": "state",
+   "display": "Islanded: AC PV off",
+   "severity": "Normal",
+   "description": "This is a normal state unless the site does not have AC coupled PV.",
+   "diagnosticNotes": "Ensure inverter setpoint 0.12 ACPVPower|kW is set correctly for the site."
+  },
+  "0x4200": {
+   "type": "state",
+   "display": "REbus over voltage",
+   "severity": "Fault (Low)",
+   "description": "Got here from Waiting state",
+   "diagnosticNotes": "Likely caused by a REbus wiring issue or by improper grounding. Try re- enabling with all DC breakers off and slowly add variables back in."
+  },
+  "0x4201": {
+   "type": "state",
+   "display": "REbus over voltage",
+   "severity": "Fault (Low)",
+   "description": "Got here after another fault",
+   "diagnosticNotes": "Likely caused by a REbus wiring issue or by improper grounding. Try re- enabling with all DC breakers off and slowly add variables back in."
+  },
+  "0x7000": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "Inverter Error Word has been set",
+   "diagnosticNotes": "Check inverter ErrorWor d in OtherDat a oG and ErrorWor d2 in OtherDat a oC. ErrorWor d: 0x0001 BadSPTbitsCombo 0x0002 Internal DC Precharge Fail 0x0004 Protected Loads Fuse Blown 0x0010 ATS Configured But Not Detected 0x0020 ATS Detected But Not Configured 0x0040 Bad Thermistor 0x0080 REbus Precharge Fail 0x0100 Bad Reset 0x0200 Flash Failure 0x0400 EEProm Failure 0x0800 AINV Structure Invalid 0x1000 BadInstallerSetpoints 0x2000 BadCalibrationSetpoints 0x4000 Interrupt Fault 0x8000 Hardware Version Mismatch ErrorWor d2: 0x0001 MuxStuc k 0x0002 Oscillator Failure 0x0004 TransferRelayStuck 0x0008 Program CRCFailur e 0x0010 PWMintTimingFailu re 0x0020 oneHundredHzTimingFailure 0x0040 FailedToIsland 0x0080 PLM Fault 0x0100 Temperature High 0x0200 SPT Invalid 0x0400 ATSWiringErrorNto L 0x0800 ATSWiringErrorEto L 0x1000 FailedToIsland 0x2000 FailedToIsland 0x4000 FailedToIsland 0x8000 ATS Cable Disconnected"
+  },
+  "0x7001": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "Possible bad thermistor.",
+   "diagnosticNotes": "Check for over temp events which will be more descriptive. We typically get here after an event between 0xA106 - 0xA10A."
+  },
+  "0x7002": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "Firmware or memory issue",
+   "diagnosticNotes": "Defaultsetpoin ts and resetprocessor Update firmware Full AC power cycle"
+  },
+  "0x7003": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "Firmware or memory issue",
+   "diagnosticNotes": "Defaultsetpoin ts and resetprocessor Update firmware Full AC power cycle"
+  },
+  "0x7004": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "Deprecated state. Previously meant advanced inverter controls were bad. These are no longer used.",
+   "diagnosticNotes": "Update Firmware. Default setpoints, reset processor, AC power cycle"
+  },
+  "0x7005": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "This happens if SPT or SPT 6.7 is <100",
+   "diagnosticNotes": "Default setpoints, especially Table 6, then reset processor. If issue persists, try a full AC power cycle."
+  },
+  "0x7006": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "Interrupt process in firmware failed or timed out. Check for Events",
+   "diagnosticNotes": "Contact Product Engineering"
+  },
+  "0x7007": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "The multiplex or measures both AC and DC voltage. This error means it is stuck reading the same signal.",
+   "diagnosticNotes": "Check URCconnectio ns including Grid Sense, ATS, CTs, etc. '- Default setpoints and reset processor Update firmware Full AC power cycle"
+  },
+  "0x7008": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "Inverter's internal oscillator is running at an unexpected frequency.",
+   "diagnosticNotes": "Defaultsetpoin ts and resetprocessor Update firmware Full AC power cycle"
+  },
+  "0x7009": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "Possible relay fault. Confirm wiring and configuration before concluding there is a hardware failure.",
+   "diagnosticNotes": "Perform basic islanding test"
+  },
+  "0x700A": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "Cyclical redundancy check failed on device's firmware hex file",
+   "diagnosticNotes": "Update firmware Defaultsetpoin ts and resetprocessor Full AC power cycle"
+  },
+  "0x700B": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "Switching of IGBTsisn't occuring at the proper speed.",
+   "diagnosticNotes": "Update firmware Defaultsetpoin ts and resetprocessor Full AC power cycle"
+  },
+  "0x700C": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "100Hz firmware processes are being interrupted.",
+   "diagnosticNotes": "Update firmware Defaultsetpoin ts and resetprocessor Full AC power cycle"
+  },
+  "0x700D": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "A temperature sensor reported a value outside of operating range.",
+   "diagnosticNotes": "Check for over temp events which will be more descriptive. We typically get here after an event between 0xA101 - 0xA105."
+  },
+  "0x700E": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "Cyclical redundancy check failed on device's setpoint tables",
+   "diagnosticNotes": "Update firmware Defausetpoi ts and resetprocesor Full A power cycle"
+  },
+  "0x700F": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "Inverter could not island. Either it could not form initial AC voltage, DC bus voltage is too low, or relay checks failed.",
+   "diagnosticNotes": "Check event history for more specific advice. Perform basic islanding test"
+  },
+  "0x7510": {
+   "type": "state",
+   "display": "error: REbus fault",
+   "severity": "Error",
+   "description": "Check for Events which will be more descriptive.",
+   "diagnosticNotes": "See Inverter Troubles ooting - Error: REbus Fault (0x7510) and Pre- charge Fail (0xB021 0xB02A)"
+  },
+  "0x7511": {
+   "type": "state",
+   "display": "error: REbus fault",
+   "severity": "Error",
+   "description": "Check for Events which will be more descriptive. This state specifically means while \"testing REbus,\" the inverter's internal DC bus voltage was detected to be greater than REbus voltage.",
+   "diagnosticNotes": "See Inverter Trouble ooting - Error: REbus Fault (0x7510 and Precharge Fail (0xB02 0xB02A"
+  },
+  "0x7512": {
+   "type": "state",
+   "display": "error: REbus fault",
+   "severity": "Error",
+   "description": "Check for Events which will be more descriptive. This state specifically means while \"testing REbus,\" the DC voltage was detected to be imbalanced between positive and negative. This typically indicates a fault on one leg of REbus.",
+   "diagnosticNotes": "See Inverter Trouble ooting - Error: REbus Fault (0x7510 and Precharge Fail (0xB02 0xB02A"
+  },
+  "0x7513": {
+   "type": "state",
+   "display": "error: REbus fault",
+   "severity": "Error",
+   "description": "After another precharge fail when we are in the REBus testing state. If our output relays are connected and DC bus voltages are good, that implies the fault occured on REBus.",
+   "diagnosticNotes": "See Inverter Troubles ooting - Error: REbus Fault (0x7510 and Precharge Fail (0xB021 0xB02A"
+  },
+  "0x7520": {
+   "type": "state",
+   "display": "error: int DC fault",
+   "severity": "Error",
+   "description": "Check for Events which will be more descriptive.",
+   "diagnosticNotes": "See Inverter Troubles ooting - Error: REbus Fault (0x7510) and Pre- charge Fail (0xB021 0xB02A)"
+  },
+  "0x7700": {
+   "type": "state",
+   "display": "config error: 0",
+   "severity": "Error",
+   "description": "Hardware version 1010 or greater is required for AC coupling. Should never get here until new firmware is released for older hardware.",
+   "diagnosticNotes": "Dealer would need to upgrade Power Core to use AC coupling."
+  },
+  "0x7701": {
+   "type": "state",
+   "display": "config error: 1",
+   "severity": "Error",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x7702": {
+   "type": "state",
+   "display": "config error: 2",
+   "severity": "Error",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x7703": {
+   "type": "state",
+   "display": "config error: 3",
+   "severity": "Error",
+   "description": "Hardware version 1010 or greater is required for AC generator integration. Should never get here until new firmware is released for older hardware.",
+   "diagnosticNotes": "If this is HW 1002, SPT 0.13 ACGenPower needs to be set to 0. This setpoint cannot be accessed through PWRtools or the ICM, and must be modified using REx (or console)."
+  },
+  "0x7704": {
+   "type": "state",
+   "display": "config error: 4",
+   "severity": "Error",
+   "description": "",
+   "diagnosticNotes": "You need to either set ACGenPower to 0 or enable Islanding in inverter Table 0 setpoints."
+  },
+  "0x7705": {
+   "type": "state",
+   "display": "config error: 5",
+   "severity": "Error",
+   "description": "",
+   "diagnosticNotes": "You need to either set ACGenPower to 0 or set NumTranSwtchs in inverter Table 0 setpoints."
+  },
+  "0x7706": {
+   "type": "state",
+   "display": "config error: 6",
+   "severity": "Error",
+   "description": "",
+   "diagnosticNotes": "You need to either configure ACGenPower or set NumTranSwtchs < 2 in inverter Table 0 setpoints."
+  },
+  "0x7707": {
+   "type": "state",
+   "display": "config error: 7",
+   "severity": "Error",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x7708": {
+   "type": "state",
+   "display": "config error: 8",
+   "severity": "Error",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x7709": {
+   "type": "state",
+   "display": "config error: 9",
+   "severity": "Error",
+   "description": "",
+   "diagnosticNotes": "You need to either set ACGenPower to 0 or set ACPVPower to 0 in inverter Table 0 setpoints."
+  },
+  "0x770A": {
+   "type": "state",
+   "display": "config error: A",
+   "severity": "Error",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x770B": {
+   "type": "state",
+   "display": "config error: B",
+   "severity": "Error",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x770C": {
+   "type": "state",
+   "display": "config error: C",
+   "severity": "Error",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x770D": {
+   "type": "state",
+   "display": "config error: D",
+   "severity": "Error",
+   "description": "Islanding phase angle was detected to be 120 degrees or less. The inverter goes into this error state due to an incorrect GridBits setpoint 1.1. \"Island12 0Phase\" is set to 1, and the grid type is set to 1 (split- phase). These are incompatible.",
+   "diagnosticNotes": "Default setpoints and reset processor"
+  },
+  "0x770E": {
+   "type": "state",
+   "display": "config error: E",
+   "severity": "Error",
+   "description": "",
+   "diagnosticNotes": "Zero Import is part of GridBits setpoint 1.1."
+  },
+  "0x770F": {
+   "type": "state",
+   "display": "config error: F",
+   "severity": "Error",
+   "description": "Table 7 setpoint does not match firmware hardware version",
+   "diagnosticNotes": "Verify the actual hardware version of the Power Core with photos. Update the Table 7 setpoint and/or bootload the correct firmware version as needed."
+  },
+  "0x7710": {
+   "type": "state",
+   "display": "bad reset error",
+   "severity": "Error",
+   "description": "Updating inverter firmware should help mitigate this issue.",
+   "diagnosticNotes": "To clear this error, set Setpoint 7.11 ClearBadResetErrorFlag to 1."
+  },
+  "0x7720": {
+   "type": "state",
+   "display": "wiring error: 0",
+   "severity": "Error",
+   "description": "Means we are not detecting AC grid sense voltage over the ATS Control Cat 5. With Gen Integration the generator ATS cat five is not passing the 12volt signal from the generator battery to the inverter. If the generator battery signal is present check the signal from the inverter ATS control board in other data. One signal or possibly both are missing.",
+   "diagnosticNotes": "Confirm the generator battery is connected and charged. Check for 12 VDC across terminals 0Gnd and 94 on the generator ATS control. Use a breakout adapter and confirm 12 VDC across the screw terminals marked \"NA\" on the breakout adapter. This is the 12 volt signal from the generator battery on the Brn/BrnW ht pair of conductors. If the Inverter ATS signal needs to be checked follow the instructions in the knowlege article."
+  },
+  "0x7721": {
+   "type": "state",
+   "display": "wiring error: 1",
+   "severity": "Error",
+   "description": "This means inverter is reading CTs Grid C voltage but NumTranSwtchs is set to 0.",
+   "diagnosticNotes": "This might happen if daisy- chaining CTs to a secondary inverter. In this case, either disconne ct CTs from the second inverter, or use the CT breakout adapter block instead of the ATS control board. Alternatively, the installer can choose not to terminate the #7 and #8 conductors on the Cat 5 jumper between the two inverters (typically this is the white/brown & brown pair)"
+  },
+  "0x7722": {
+   "type": "state",
+   "display": "wiring error: 2",
+   "severity": "Error",
+   "description": "",
+   "diagnosticNotes": "See Inverter Troubleshooting - AC Generator Integration"
+  },
+  "0x7723": {
+   "type": "state",
+   "display": "wiring error: 3",
+   "severity": "Error",
+   "description": "Inverter was trying to check for Wiring Error 2 but timed out.",
+   "diagnosticNotes": "Reset processor, default setpoints, AC power cycle"
+  },
+  "0x7724": {
+   "type": "state",
+   "display": "wiring error: 4",
+   "severity": "Error",
+   "description": "There is a voltage difference between ATS Grid Sense voltage and AC voltage at the inverter terminals (E to L). Ensure Protected Loads Breaker is ON. Could be reversed AC phasing at the inverter, or a problem with the ATS Control Cat 5.",
+   "diagnosticNotes": "See Inverter Troubleshooting - AC Generator Integration"
+  },
+  "0x7725": {
+   "type": "state",
+   "display": "wiring error: 5",
+   "severity": "Error",
+   "description": "Inverter was trying to check for Wiring Error 4 but timed out.",
+   "diagnosticNotes": "Reset processor, default setpoints, AC power cycle"
+  },
+  "0x7726": {
+   "type": "state",
+   "display": "wiring error: 6",
+   "severity": "Error",
+   "description": "",
+   "diagnosticNotes": "See Inverter Troubleshooting - AC Generator Integration"
+  },
+  "0x7727": {
+   "type": "state",
+   "display": "wiring error: 7",
+   "severity": "Error",
+   "description": "",
+   "diagnosticNotes": "See Inverter Troubleshooting - AC Generator Integration"
+  },
+  "0x7728": {
+   "type": "state",
+   "display": "wiring error: 8",
+   "severity": "Error",
+   "description": "Means we are not detecting AC grid sense voltage over the ATS Control Cat 5.",
+   "diagnosticNotes": "See Inverter Troubles ooting: ATS Will Not Return to Utility After an Outage / Wiring Error 8 DebugSttus = 2 allows you to see this Grid Sense voltage i OtherDa a o13 / o14"
+  },
+  "0x7729": {
+   "type": "state",
+   "display": "wiring error: 9",
+   "severity": "Error",
+   "description": "This means inverter is reading ATS Grid Sense voltage but NumTranSwtchs is set to 0.",
+   "diagnosticNotes": "This might happen i daisy- chaining CTs to a seconda y inverte In this case, either disconne ct CTs from the second inverter, or use the CT breakout adapter block instead of the ATS control board. Alternatively, the installer can choose not to terminate the #7 and #8 conductors on the Cat 5 jumper between the two inverters (typically this is the white/brown & brown pair)"
+  },
+  "0x7730": {
+   "type": "state",
+   "display": "fuse blown error",
+   "severity": "Error",
+   "description": "REbus, Output, or Grid Relays are in the wrong possition",
+   "diagnosticNotes": "Update firmware Full AC power cycle"
+  },
+  "0x8003": {
+   "type": "event",
+   "display": "generic event",
+   "severity": "Fault (Low)",
+   "description": "Islanded but Relays are not in the correct positions, either output or rebus relays are wrong.",
+   "diagnosticNotes": "Defaultsetpoin ts and resetprocessor Update firmware Full AC power cycle"
+  },
+  "0x8004": {
+   "type": "event",
+   "display": "generic event",
+   "severity": "Fault (Low)",
+   "description": "Hot transition out of Islanding but inverter is not in voltage mode.",
+   "diagnosticNotes": "Defaultsetpoin ts and resetprocessor Update firmware Full AC power cycle"
+  },
+  "0x8005": {
+   "type": "event",
+   "display": "generic event",
+   "severity": "Fault (Low)",
+   "description": "Received battery status packet with invalid size",
+   "diagnosticNotes": "If the BMU is running FW 12977 or older, it needs a firmware update. If there is not a BMU running FW 12977 or older onsite, contact Product Engineering."
+  },
+  "0x8006": {
+   "type": "event",
+   "display": "generic event",
+   "severity": "Fault (Low)",
+   "description": "Received battery status packet with invalid data",
+   "diagnosticNotes": "If the BMU is running FW 12977 or older, it needs a firmware update. If there is not a BMU running FW 12977 or older onsite, contact Product Engineering."
+  },
+  "0x8007": {
+   "type": "event",
+   "display": "generic event",
+   "severity": "Normal",
+   "description": "Inverter's internal transfer relays transferred from islanded positions to standby positions. Protected Loads are now connected to the AC grid instead of the inverter's output.",
+   "diagnosticNotes": "Normal and expected event after islanding."
+  },
+  "0x800B": {
+   "type": "event",
+   "display": "generic event",
+   "severity": "Fault (Low)",
+   "description": "Inverter is in both voltage mode and current mode at the same time.",
+   "diagnosticNotes": "Notify firmware team because this should never happen"
+  },
+  "0x8010": {
+   "type": "event",
+   "display": "power up",
+   "severity": "Normal",
+   "description": "Not an issue unless happening repeatedly",
+   "diagnosticNotes": "If happening repeatedly, see 0x8021 Supply UnderVoltage below."
+  },
+  "0x8021": {
+   "type": "event",
+   "display": "supply undervoltage",
+   "severity": "Fault (Med)",
+   "description": "Internal 12V power supply fell below 10.5V.",
+   "diagnosticNotes": "Defaultsetpoin ts and resetprocessor Update firmware Full AC power cycle"
+  },
+  "0x8030": {
+   "type": "event",
+   "display": "daily event",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x8040": {
+   "type": "event",
+   "display": "firmware received",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x8061": {
+   "type": "event",
+   "display": "ct cal = 1",
+   "severity": "Fault (Low)",
+   "description": "",
+   "diagnosticNotes": "See Troubleshooting CT Issues"
+  },
+  "0x8062": {
+   "type": "event",
+   "display": "ct cal = 2",
+   "severity": "Fault (Low)",
+   "description": "",
+   "diagnosticNotes": "See Troubleshooting CT Issues"
+  },
+  "0x8063": {
+   "type": "event",
+   "display": "ct cal = 3",
+   "severity": "Fault (Low)",
+   "description": "",
+   "diagnosticNotes": "See Troubleshooting CT Issues"
+  },
+  "0x8064": {
+   "type": "event",
+   "display": "ct cal = 4",
+   "severity": "Fault (Low)",
+   "description": "",
+   "diagnosticNotes": "See Troubleshooting CT Issues"
+  },
+  "0x8065": {
+   "type": "event",
+   "display": "ct cal = 5",
+   "severity": "Fault (Low)",
+   "description": "",
+   "diagnosticNotes": "See Troubleshooting CT Issues"
+  },
+  "0x8066": {
+   "type": "event",
+   "display": "ct cal = 6",
+   "severity": "Fault (Low)",
+   "description": "",
+   "diagnosticNotes": "See Troubleshooting CT Issues"
+  },
+  "0x8067": {
+   "type": "event",
+   "display": "ct cal = 7",
+   "severity": "Fault (Low)",
+   "description": "",
+   "diagnosticNotes": "See Troubleshooting CT Issues"
+  },
+  "0x8069": {
+   "type": "event",
+   "display": "ct cal = 9",
+   "severity": "Fault (Low)",
+   "description": "",
+   "diagnosticNotes": "See Troubleshooting CT Issues"
+  },
+  "0x806A": {
+   "type": "event",
+   "display": "ct cal = A",
+   "severity": "Fault (Low)",
+   "description": "",
+   "diagnosticNotes": "See Troubleshooting CT Issues"
+  },
+  "0x806B": {
+   "type": "event",
+   "display": "ct cal = B",
+   "severity": "Fault (Low)",
+   "description": "",
+   "diagnosticNotes": "See Troubleshooting CT Issues"
+  },
+  "0x806C": {
+   "type": "event",
+   "display": "ct cal = C",
+   "severity": "Fault (Low)",
+   "description": "",
+   "diagnosticNotes": "See Troubleshooting CT Issues"
+  },
+  "0x806D": {
+   "type": "event",
+   "display": "ct cal = D",
+   "severity": "Fault (Low)",
+   "description": "",
+   "diagnosticNotes": "See Troubleshooting CT Issues"
+  },
+  "0x806E": {
+   "type": "event",
+   "display": "ct cal = E",
+   "severity": "Fault (Low)",
+   "description": "",
+   "diagnosticNotes": "See Troubleshooting CT Issues"
+  },
+  "0x806F": {
+   "type": "event",
+   "display": "ct cal = F",
+   "severity": "Fault (Low)",
+   "description": "",
+   "diagnosticNotes": "See Troubleshooting CT Issues"
+  },
+  "0x8070": {
+   "type": "event",
+   "display": "ct cal success",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x8080": {
+   "type": "event",
+   "display": "ct cal fault",
+   "severity": "Fault (Low)",
+   "description": "This means that the CTs were calibrated successfully, then we lost their signal during normal operation (rather than when attempting to calibrate)",
+   "diagnosticNotes": "Ensure CTs Cat 5 passes on a data tester. Ensure all pins are making good contact within RJ45 connectors and connectors are fully seated on both ends. Ensure all CT wiring is landed securely in CT breakout adapter (or ATS board). Ensure CTs are fully closed around conductors."
+  },
+  "0x8100": {
+   "type": "event",
+   "display": "enable",
+   "severity": "Normal",
+   "description": "Inverter was Enabled from a Disabled state",
+   "diagnosticNotes": ""
+  },
+  "0x8102": {
+   "type": "event",
+   "display": "enable",
+   "severity": "Normal",
+   "description": "Inverter received enable command",
+   "diagnosticNotes": ""
+  },
+  "0x8201": {
+   "type": "event",
+   "display": "disable",
+   "severity": "Normal",
+   "description": "Inverter received disable command through Sunspec",
+   "diagnosticNotes": ""
+  },
+  "0x8202": {
+   "type": "event",
+   "display": "disable",
+   "severity": "Normal",
+   "description": "Inverter received disable command through RCP",
+   "diagnosticNotes": ""
+  },
+  "0x8221": {
+   "type": "event",
+   "display": "external estop",
+   "severity": "Normal",
+   "description": "ESTOP was activated and system shut down",
+   "diagnosticNotes": ""
+  },
+  "0x8222": {
+   "type": "event",
+   "display": "external estop",
+   "severity": "Normal",
+   "description": "ESTOP was activated and system shut down",
+   "diagnosticNotes": ""
+  },
+  "0x8230": {
+   "type": "event",
+   "display": "entering Islanded",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x8300": {
+   "type": "event",
+   "display": "sysmode change",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x8301": {
+   "type": "event",
+   "display": "sysmode change",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x8302": {
+   "type": "event",
+   "display": "sysmode change",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x8303": {
+   "type": "event",
+   "display": "sysmode change",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x8304": {
+   "type": "event",
+   "display": "sysmode change",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x8305": {
+   "type": "event",
+   "display": "sysmode change",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x8306": {
+   "type": "event",
+   "display": "sysmode change",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x830F": {
+   "type": "event",
+   "display": "sysmode change",
+   "severity": "Error",
+   "description": "Inverter could not island. Either it could not form initial AC voltage, DC bus voltage is too low, or relay checks failed.",
+   "diagnosticNotes": "Check event history for more specific advice. Perform basic islanding test"
+  },
+  "0x8401": {
+   "type": "event",
+   "display": "unauthori zed sysmode",
+   "severity": "Fault (Low)",
+   "description": "The inverter was asked to change to a non existent sysmode. Inverter received a request to change to a sysmode outside of the range 0 - 16.",
+   "diagnosticNotes": "If you see this in the field, check with #beacon- support team and contact Product Engineering."
+  },
+  "0x8402": {
+   "type": "event",
+   "display": "unauthori zed sysmode",
+   "severity": "Fault (Low)",
+   "description": "Inverter current sysmode is invalid. Firmware issue.",
+   "diagnosticNotes": "Try default / reset. If issue persists contact Product Engineering."
+  },
+  "0x8403": {
+   "type": "event",
+   "display": "unauthori zed sysmode",
+   "severity": "Fault (Low)",
+   "description": "Device was asked to change to a system operating mode that may have been disabled via Installer Tool.",
+   "diagnosticNotes": "Ensure Beacon SPT 2.1, Inverter SPT 2.1, and ICM SPT 4.1 all match."
+  },
+  "0x8FF0": {
+   "type": "event",
+   "display": "hardware version mismatch",
+   "severity": "Error",
+   "description": "",
+   "diagnosticNotes": "Verify the actual hardware version with a photo. If the setpoint in Table 7 does not match the correct version, update it. If the setpoint is correct, the system will need to be bootloaded with the correct firmware file with REx, reach out to the Helpdesk for assistance."
+  },
+  "0x9001": {
+   "type": "event",
+   "display": "interrupt fault",
+   "severity": "Fault (High)",
+   "description": "PWMint() interrupt did not update the first group of average measurements since the last inverter AC voltage cycle.",
+   "diagnosticNotes": "Defaultsetpoin ts and resetprocessor Update firmware Full AC power cycle"
+  },
+  "0x9002": {
+   "type": "event",
+   "display": "interrupt fault",
+   "severity": "Fault (High)",
+   "description": "PWMint() interrupt did not update the second group of average measurements since the last inverter AC voltage cycle.",
+   "diagnosticNotes": "Defaultsetpoin ts and resetprocessor Update firmware Full AC power cycle"
+  },
+  "0x9003": {
+   "type": "event",
+   "display": "interrupt fault",
+   "severity": "Fault (High)",
+   "description": "PWMint() interrupt did not update the first group of average measurements since the last grid voltage cycle.",
+   "diagnosticNotes": "Defaultsetpoin ts and resetprocessor Update firmware Full AC power cycle"
+  },
+  "0x9004": {
+   "type": "event",
+   "display": "interrupt fault",
+   "severity": "Fault (High)",
+   "description": "PWMint() interrupt did not update the second group of average measurements since the last grid voltage cycle.",
+   "diagnosticNotes": "Defaultsetpoin ts and resetprocessor Update firmware Full AC power cycle"
+  },
+  "0x900A": {
+   "type": "event",
+   "display": "interrupt fault",
+   "severity": "Fault (High)",
+   "description": "USB transmit interrupt (U2) overrun error.",
+   "diagnosticNotes": "Defaultsetpoin ts and resetprocessor Update firmware Full AC power cycle"
+  },
+  "0x900B": {
+   "type": "event",
+   "display": "interrupt fault",
+   "severity": "Fault (High)",
+   "description": "MODbus/ CANbus transmit interrupt (U1) overrun error.",
+   "diagnosticNotes": "Defaultsetpoin ts and resetprocessor Update firmware Full AC power cycle"
+  },
+  "0x9201": {
+   "type": "event",
+   "display": "int. timer fault",
+   "severity": "Fault (High)",
+   "description": "PWMint() interrupt did not run at the appropriate frequency.",
+   "diagnosticNotes": "Defaultsetpoin ts and resetprocessor Update firmware Full AC power cycle"
+  },
+  "0x9202": {
+   "type": "event",
+   "display": "int. timer fault",
+   "severity": "Fault (High)",
+   "description": "100Hz interrupt did not run at the appropriate frequency.",
+   "diagnosticNotes": "Defaultsetpoin ts and resetprocessor Update firmware Full AC power cycle"
+  },
+  "0x9203": {
+   "type": "event",
+   "display": "int. timer fault",
+   "severity": "Fault (High)",
+   "description": "8Hz interrupt did not run at the appropriate frequency.",
+   "diagnosticNotes": "Defaultsetpoin ts and resetprocessor Update firmware Full AC power cycle"
+  },
+  "0x9300": {
+   "type": "event",
+   "display": "mux stuck",
+   "severity": "Error",
+   "description": "The multiplex or measures both AC and DC voltage. This error means it is stuck reading the same signal.",
+   "diagnosticNotes": "Check URCconnectio ns including Grid Sense, ATS, CTs, etc. '- Default setpoints and reset processor Update firmware Full AC power cycle"
+  },
+  "0x9301": {
+   "type": "event",
+   "display": "mux stuck",
+   "severity": "Error",
+   "description": "The multiplex or measures both AC and DC voltage. This error means it is stuck reading the same signal.",
+   "diagnosticNotes": "Check URCconnectio ns including Grid Sense, ATS, CTs, etc. '- Default setpoints and reset processor Update firmware Full AC power cycle"
+  },
+  "0x9320": {
+   "type": "event",
+   "display": "relay fault",
+   "severity": "Fault (High)",
+   "description": "Inverter relay number [as added] did not manage to operate as order within an appropriate time window. This is likely the consequence of a software related issue. Relay related hardware failure should be caught by the below codes 932A and 932B.",
+   "diagnosticNotes": "Possible relay fault. Confirm wiring and configuration before concluding there is a hardware failure. Perform basic islanding test"
+  },
+  "0x932A": {
+   "type": "event",
+   "display": "relay fault",
+   "severity": "Fault (High)",
+   "description": "Inverter detected the same AC voltage on L1 interconnection and L1 Protected. The hardware could be damaged, or the configuration of the system is wrong (has a transfer switch but not configured for one).",
+   "diagnosticNotes": ""
+  },
+  "0x932B": {
+   "type": "event",
+   "display": "relay fault",
+   "severity": "Fault (High)",
+   "description": "Inverter detected the same AC voltage on L2 interconnection and L2 Protected. The hardware could be damaged, or the configuration of the system is wrong (has a transfer switch but not configured for one).",
+   "diagnosticNotes": ""
+  },
+  "0x932C": {
+   "type": "event",
+   "display": "relay fault",
+   "severity": "Fault (Low)",
+   "description": "The grid frequency went out of spec while the inverter was trying to drive the relays inactive, this can happen with grid outages.",
+   "diagnosticNotes": "Perform basic islanding test"
+  },
+  "0x932D": {
+   "type": "event",
+   "display": "relay fault",
+   "severity": "Fault (Low)",
+   "description": "The grid frequency went out of spec while the inverter was trying to drive the relays active, this can happen with grid outages.",
+   "diagnosticNotes": "Perform basic islanding test"
+  },
+  "0x932E": {
+   "type": "event",
+   "display": "relay fault",
+   "severity": "Fault (Med)",
+   "description": "The inverter detected a voltage imbalance when trying to connect its output. This can happen if the bus cannot pre- charge correctly or if the bus is too far off from the peak grid voltage.",
+   "diagnosticNotes": ""
+  },
+  "0x932F": {
+   "type": "event",
+   "display": "relay fault",
+   "severity": "Fault (Med)",
+   "description": "The inverter detected a voltage imbalance when trying to connect its output. This can happen if either REbus or the internal bus cannot pre- charge correctly.",
+   "diagnosticNotes": ""
+  },
+  "0xA101": {
+   "type": "event",
+   "display": "over temp shutdown",
+   "severity": "Error",
+   "description": "Heatsink Intake exceeded allowed temperature (87.6°C)",
+   "diagnosticNotes": "Obtain site photos, ensure system is installed with proper clearances and sufficient ventilation. Confirm there are no physical obstructo ns on fans. If unable to resolve, default setpoints, reset processor, and perform full AC power cycle. If issue persists, escalate case."
+  },
+  "0xA102": {
+   "type": "event",
+   "display": "over temp shutdown",
+   "severity": "Error",
+   "description": "URS board exceeded allowed temperature (96.3°C)",
+   "diagnosticNotes": "Obtain site photos, ensure system is installed with proper clearances and sufficient ventilation. Confirm there are no physical obstructo ns on fans. If unable to resolve, default setpoints, reset processor, and perform full AC power cycle. If issue persists, escalate case."
+  },
+  "0xA103": {
+   "type": "event",
+   "display": "over temp shutdown",
+   "severity": "Error",
+   "description": "Heatsink outlet exceeded allowed temperature (87.6°C)",
+   "diagnosticNotes": "Obtain site photos, ensure system is installed with proper clearances and sufficient ventilation. Confirm there are no physical obstructo ns on fans. If unable to resolve, default setpoints, reset processor, and perform full AC power cycle. If issue persists, escalate case."
+  },
+  "0xA104": {
+   "type": "event",
+   "display": "over temp shutdown",
+   "severity": "Error",
+   "description": "URC board exceeded allowed temperature (90.0°C)",
+   "diagnosticNotes": "Obtain site photos, ensure system is installed with proper clearances and sufficient ventilation. Confirm there are no physical obstructo ns on fans. If unable to resolve, default setpoints, reset processor, and perform full AC power cycle. If issue persists, escalate case."
+  },
+  "0xA105": {
+   "type": "event",
+   "display": "over temp shutdown",
+   "severity": "Error",
+   "description": "URD capacitor board exceeded allowed temperature (90.0°C)",
+   "diagnosticNotes": "Obtain site photos, ensure system is installed with proper clearances and sufficient ventilation. Confirm there are no physical obstructo ns on fans. If unable to resolve, default setpoints, reset processor, and perform full AC power cycle. If issue persists, escalate case."
+  },
+  "0xA106": {
+   "type": "event",
+   "display": "over temp shutdown",
+   "severity": "Error",
+   "description": "Undertemperature heatsink in thermistor (Less than -40°C). Sensor could have failed open.",
+   "diagnosticNotes": "Ensure system is not operating in Arctic conditions Update firmware Defaultsetpoin ts and resetprocessor Full AC power cycle If issue persists, RMA."
+  },
+  "0xA107": {
+   "type": "event",
+   "display": "over temp shutdown",
+   "severity": "Error",
+   "description": "Undertemperature URSthermisto r (Less than -40°C). Sensor could have failed open.",
+   "diagnosticNotes": "Ensure system is not operating in Arctic conditions Update firmware Defaultsetpoin ts and resetprocessor Full AC power cycle If issue persists, RMA."
+  },
+  "0xA108": {
+   "type": "event",
+   "display": "over temp shutdown",
+   "severity": "Error",
+   "description": "Undertemperature heatsink out thermistor (Less than -40°C). Sensor could have failed open.",
+   "diagnosticNotes": "Ensure system is not operating in Arctic conditions Update firmware Defaultsetpoin ts and resetprocessor Full AC power cycle If issue persists, RMA."
+  },
+  "0xA109": {
+   "type": "event",
+   "display": "over temp shutdown",
+   "severity": "Error",
+   "description": "Undertemperature URCthermisto r (Less than -40°C). Sensor could have failed open.",
+   "diagnosticNotes": "Ensure system is not operating in Arctic conditions Update firmware Defaultsetpoin ts and resetprocessor Full AC power cycle If issue persists, RMA."
+  },
+  "0xA10A": {
+   "type": "event",
+   "display": "over temp shutdown",
+   "severity": "Error",
+   "description": "Undertemperatuer URD (capacitor) board thermistor (Less than -40°C). Sensor could have failed open.",
+   "diagnosticNotes": "Ensure system is not operating in Arctic conditions Update firmware Defaultsetpoin ts and resetprocessor Full AC power cycle If issue persists, RMA."
+  },
+  "0xA120": {
+   "type": "event",
+   "display": "fuse blown",
+   "severity": "Fault (Med)",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0xA200": {
+   "type": "event",
+   "display": "miswiring",
+   "severity": "Error",
+   "description": "Means we are not detecting AC grid sense voltage over the ATS Control Cat 5.",
+   "diagnosticNotes": "This occurs when SPT.ACGeneratorPower > 0 and no ATS has been found. This can also indicate that the generator breaker is off or that no12v rail is present on the generator ATS"
+  },
+  "0xA201": {
+   "type": "event",
+   "display": "miswiring",
+   "severity": "Error",
+   "description": "This means inverter is reading CTs Grid C voltage but NumTranSwtchs is set to 0.",
+   "diagnosticNotes": "This might happen if daisy- chaining CTs to a secondary inverter. In this case, either disconne ct CTs from the second inverter, or use the CT breakout adapter block instead of the ATS control board. Alternatively, the installer can choose not to terminate the #7 and #8 conductors on the Cat 5 jumper between the two inverters (typically this is the white/brown & brown pair)"
+  },
+  "0xA202": {
+   "type": "event",
+   "display": "miswiring",
+   "severity": "Error",
+   "description": "This occurs when SPT.NumberOfTransferSwit ches = 2 and the wiring is found to be reversed N-to-L.",
+   "diagnosticNotes": ""
+  },
+  "0xA203": {
+   "type": "event",
+   "display": "miswiring",
+   "severity": "Error",
+   "description": "Inverter was trying to check for Wiring Error 2 but timed out. This occurs when a miswiring was previously detected N-to-L, but the latest check timed out.",
+   "diagnosticNotes": ""
+  },
+  "0xA204": {
+   "type": "event",
+   "display": "miswiring",
+   "severity": "Error",
+   "description": "There is a voltage difference between ATS Grid Sense voltage and AC voltage at the inverter terminals (E to L). Ensure Protected Loads Breaker is ON. Could be reversed AC phasing at the inverter, or a problem with the ATS Control Cat 5.",
+   "diagnosticNotes": ""
+  },
+  "0xA205": {
+   "type": "event",
+   "display": "miswiring",
+   "severity": "Error",
+   "description": "Inverter was trying to check for Wiring Error 4 but timed out. This occurs when a miswiring was previously detected E-to-L, but the latest check timed out.",
+   "diagnosticNotes": ""
+  },
+  "0xA206": {
+   "type": "event",
+   "display": "miswiring",
+   "severity": "Error",
+   "description": "This occurs when the ATS did not successfully return from islanded mode. This can also indicate an improper ATS version (potentially due to a FW bug)",
+   "diagnosticNotes": ""
+  },
+  "0xA207": {
+   "type": "event",
+   "display": "miswiring",
+   "severity": "Error",
+   "description": "This occurs when the ATS did not successfully island. We have also found that this could be caused by a blown FTC fuse. However the more likely issue is the inverter is being fed from a lineside tap instead of a backfeed breaker in the MDP.",
+   "diagnosticNotes": ""
+  },
+  "0xA208": {
+   "type": "event",
+   "display": "miswiring",
+   "severity": "Error",
+   "description": "Means we are not detecting AC grid sense voltage over the ATS Control Cat 5. This occurs when the inverter measures that AC voltage at its AC terminals is at least 120V away from the AC voltage on the Inverter ATS Control circuit.",
+   "diagnosticNotes": "See Inverter Troubleshooting: ATS Will Not Return to Utility After an Outage // Wiring Error 8"
+  },
+  "0xA209": {
+   "type": "event",
+   "display": "miswiring",
+   "severity": "Error",
+   "description": "This means inverter is reading ATS Grid Sense voltage but NumTranSwtchs is set to 0.",
+   "diagnosticNotes": "This might happen if daisy- chaining CTs to a secondary inverter. In this case, either disconne ct CTs from the second inverter, or use the CT breakout adapter block instead of the ATS control board. Alternatively, the installer can choose not to terminate the #7 and #8 conductors on the Cat 5 jumper between the two inverters (typically this is the white/brown & brown pair)"
+  },
+  "0xB001": {
+   "type": "event",
+   "display": "REbus fault",
+   "severity": "Error",
+   "description": "The DC precharge (from REbus) failed, REbus voltage is lower than internal bus, check REbus shorts.",
+   "diagnosticNotes": "See Inverter Troubleshooting - Error: REbus Fault (0x7510 and Precharge Fail (0xB02 0xB02A"
+  },
+  "0xB002": {
+   "type": "event",
+   "display": "REbus fault",
+   "severity": "Error",
+   "description": "The AC precharge (from the grid) failed, REbus voltage is lower than internal bus, check REbus shorts.",
+   "diagnosticNotes": "See Inverter Trouble ooting - Error: REbus Fault (0x7510 and Precharge Fail (0xB02 0xB02A"
+  },
+  "0xB003": {
+   "type": "event",
+   "display": "REbus fault",
+   "severity": "Error",
+   "description": "REbus voltage is assymetri cal, check ground faults on each REbus leg.",
+   "diagnosticNotes": "See Inverter Trouble ooting - Error: REbus Fault (0x7510 and Precharge Fail (0xB02 0xB02A"
+  },
+  "0xB021": {
+   "type": "event",
+   "display": "precharge fail",
+   "severity": "Error",
+   "description": "Pre- charge from REbus failed due to calculated pre- charge resistor overtemp.",
+   "diagnosticNotes": "See Inverter Trouble ooting - Error: REbus Fault (0x7510 and Precharge Fail (0xB02 0xB02A"
+  },
+  "0xB022": {
+   "type": "event",
+   "display": "precharge fail",
+   "severity": "Error",
+   "description": "Pre- charge from REbus timed out.",
+   "diagnosticNotes": "See Inverter Trouble ooting - Error: REbus Fault (0x7510 and Precharge Fail (0xB021 0xB02A"
+  },
+  "0xB023": {
+   "type": "event",
+   "display": "precharge fail",
+   "severity": "Error",
+   "description": "Pre- charge from the grid failed due to calculated pre- charge resistor overtemp.",
+   "diagnosticNotes": "See Inverter Trouble ooting - Error: REbus Fault (0x7510 and Precharge Fail (0xB021 0xB02A"
+  },
+  "0xB024": {
+   "type": "event",
+   "display": "precharge fail",
+   "severity": "Error",
+   "description": "Pre- charge from the grid was to slow to bring the internal DC bus up. The negative leg of the bus was too slow to climb.",
+   "diagnosticNotes": "See Inverter Trouble ooting - Error: REbus Fault (0x7510 and Precharge Fail (0xB021 0xB02A"
+  },
+  "0xB025": {
+   "type": "event",
+   "display": "precharge fail",
+   "severity": "Error",
+   "description": "Pre- charge from the grid was to slow to bring the internal DC bus up. The positive leg of the bus was too slow to climb.",
+   "diagnosticNotes": "See Inverter Trouble ooting - Error: REbus Fault (0x7510 and Precharge Fail (0xB021 0xB02A"
+  },
+  "0xB026": {
+   "type": "event",
+   "display": "precharge fail",
+   "severity": "Error",
+   "description": "Pre- charge from Rebus failed, and the internal voltage of the inverter is lower.",
+   "diagnosticNotes": "See Inverter Trouble ooting - Error: REbus Fault (0x7510 and Precharge Fail (0xB021 0xB02A"
+  },
+  "0xB027": {
+   "type": "event",
+   "display": "precharge fail",
+   "severity": "Error",
+   "description": "Precharge from the grid was too slow or explicitely failed.",
+   "diagnosticNotes": "See Inverter Trouble ooting - Error: REbus Fault (0x7510 and Precharge Fail (0xB02 0xB02A"
+  },
+  "0xB028": {
+   "type": "event",
+   "display": "precharge fail",
+   "severity": "Error",
+   "description": "Pre- Charge from DC failed due to internal bus fault.",
+   "diagnosticNotes": "See Inverter Trouble ooting - Error: REbus Fault (0x7510 and Precharge Fail (0xB02 0xB02A"
+  },
+  "0xB029": {
+   "type": "event",
+   "display": "precharge fail",
+   "severity": "Error",
+   "description": "Pre- charge from REbus was to slow to bring the internal DC bus up.",
+   "diagnosticNotes": "See Inverter Trouble ooting - Error: REbus Fault (0x7510 and Precharge Fail (0xB021 0xB02A"
+  },
+  "0xB02A": {
+   "type": "event",
+   "display": "precharge fail",
+   "severity": "Error",
+   "description": "Pre- Charge from AC failed due to internal bus fault.",
+   "diagnosticNotes": "See Inverter Trouble ooting - Error: REbus Fault (0x7510 and Precharge Fail (0xB021 0xB02A"
+  },
+  "0xB101": {
+   "type": "event",
+   "display": "REbus over voltage",
+   "severity": "Fault (Med)",
+   "description": "REbus voltage got too high (positive to negative).",
+   "diagnosticNotes": "Possible wiring issue, check REbus connect ns and wiring (positive negative and ground)."
+  },
+  "0xB102": {
+   "type": "event",
+   "display": "REbus over voltage",
+   "severity": "Fault (Med)",
+   "description": "REbus positive voltage got too high (positive voltage in reference to ground).",
+   "diagnosticNotes": "Possible wiring issue, check REbus connections and wiring (positive, negative, and ground)."
+  },
+  "0xB103": {
+   "type": "event",
+   "display": "REbus over voltage",
+   "severity": "Fault (Med)",
+   "description": "REbus negative voltage got too low (negative voltage in reference to ground).",
+   "diagnosticNotes": "Possible wiring issue, check REbus connections and wiring (positive, negative, and ground)."
+  },
+  "0xB111": {
+   "type": "event",
+   "display": "REbus undervoltage",
+   "severity": "Fault (Low)",
+   "description": "REbus voltage fell below 300V while islanded.",
+   "diagnosticNotes": "Likely due to an island overload. If this is happening with a reasonable amount of load, check for wiring issues."
+  },
+  "0xB112": {
+   "type": "event",
+   "display": "REbus undervoltage",
+   "severity": "Fault (Low)",
+   "description": "REbus voltage fell below 260V while the inverter was enabled.",
+   "diagnosticNotes": "This likely indicates there is some sort of high impedance fault on REbus. Check for loose connections. Use process of elimination to isolate devices."
+  },
+  "0xB113": {
+   "type": "event",
+   "display": "REbus undervoltage",
+   "severity": "Normal",
+   "description": "This event occurs when the inverter would have previously entered a 0x0200 \"Low REbus Voltage\" state.",
+   "diagnosticNotes": "This usually does not indicate an actual issue. The event just exists to let you know which flavor of \"Low REbus Voltage\" state that the inverter would have gone to on previous versions."
+  },
+  "0xB114": {
+   "type": "event",
+   "display": "REbus undervoltage",
+   "severity": "Normal",
+   "description": "This event occurs when the inverter would have previously entered a 0x0201 \"Low REbus Voltage\" state.",
+   "diagnosticNotes": "This usually does not indicate an actual issue. The event just exists to let you know which flavor of \"Low REbus Voltage\" state that the inverter would have gone to on previous versions."
+  },
+  "0xB115": {
+   "type": "event",
+   "display": "REbus undervoltage",
+   "severity": "Fault (Low)",
+   "description": "This event occurs when the inverter would have previously entered a 0x0202 \"Low REbus Voltage\" state.",
+   "diagnosticNotes": ""
+  },
+  "0xC003": {
+   "type": "event",
+   "display": "ground fault",
+   "severity": "Error",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0xC004": {
+   "type": "event",
+   "display": "ground fault",
+   "severity": "Error",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0xD001": {
+   "type": "event",
+   "display": "grid fault",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0xD002": {
+   "type": "event",
+   "display": "grid fault",
+   "severity": "N/A",
+   "description": "Generator ATS Transitioned unexpectedly",
+   "diagnosticNotes": ""
+  },
+  "0xD003": {
+   "type": "event",
+   "display": "grid fault",
+   "severity": "Fault (Low)",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0xD004": {
+   "type": "event",
+   "display": "grid fault",
+   "severity": "N/A",
+   "description": "The Inverter Believes it is Generator Connected but noticed the Generator ATS is not generator connected.",
+   "diagnosticNotes": "May indicate wrong ATS type, noise on the Gridc line or an unexpected transition."
+  },
+  "0xD005": {
+   "type": "event",
+   "display": "grid fault",
+   "severity": "N/A",
+   "description": "The Generator ATS is neither Gen- connected nor Grid- Connected. May be unpluged or stuck between states.",
+   "diagnosticNotes": ""
+  },
+  "0xD006": {
+   "type": "event",
+   "display": "grid fault",
+   "severity": "N/A",
+   "description": "The inverter is configured to use an ATS but 3 Phase power was detected",
+   "diagnosticNotes": ""
+  },
+  "0xD007": {
+   "type": "event",
+   "display": "grid fault",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0xD008": {
+   "type": "event",
+   "display": "grid fault",
+   "severity": "Fault (Low)",
+   "description": "Deprecated event. Previously meant advanced inverter controls were bad. These are no longer used.",
+   "diagnosticNotes": "Update Firmware. Default setpoints, reset processor, AC power cycle"
+  },
+  "0xD009": {
+   "type": "event",
+   "display": "grid fault",
+   "severity": "N/A",
+   "description": "Inverter Power Supply Voltage is low",
+   "diagnosticNotes": "Can also occur in Developer mode."
+  },
+  "0xD00A": {
+   "type": "event",
+   "display": "grid fault",
+   "severity": "Fault (Low)",
+   "description": "Inverter lost its lock onto the grid frequency. (Duplicate of 0xD00D)",
+   "diagnosticNotes": "LineStatu s.Unlock was set. This can either be because the grid drifted in phase or because the inverter was unable to lock onto the zero crossings. Check grid for voltage and frequency."
+  },
+  "0xD00B": {
+   "type": "event",
+   "display": "grid fault",
+   "severity": "Fault (Low)",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0xD00C": {
+   "type": "event",
+   "display": "grid fault",
+   "severity": "Fault (Low)",
+   "description": "Inverter was unable to find the zero crossing on the grid.",
+   "diagnosticNotes": "LineStatu s.NoZCro ss was set. This can either be because the grid is in overvoltage or because we failed to lock onto itsfrequenc y. Check line 1 for voltage and frequency."
+  },
+  "0xD00D": {
+   "type": "event",
+   "display": "grid fault",
+   "severity": "Fault (Low)",
+   "description": "Inverter lost its lock onto the grid frequency. (Duplicate of 0xD00A)",
+   "diagnosticNotes": "LineStatu s.Unlock was set. This can either be because the grid drifted in phase or because the inverter was unable to lock onto the zero crossings. Check grid for voltage and frequency."
+  },
+  "0xD00E": {
+   "type": "event",
+   "display": "grid fault",
+   "severity": "Fault (Low)",
+   "description": "LineStatu s.GridTyp e was \"unknown.\"",
+   "diagnosticNotes": "Inverter is unable to determine grid type. If persistent check AC wiring including Neutral and Ground."
+  },
+  "0xD00F": {
+   "type": "event",
+   "display": "grid fault",
+   "severity": "Fault (Low)",
+   "description": "The grid type has changed when it wasnt supposed to.",
+   "diagnosticNotes": "Make sure the user didnt change the grid type for no reason. If not, URC program might be corrupt."
+  },
+  "0xD011": {
+   "type": "event",
+   "display": "grid over voltage",
+   "severity": "Fault (Low)",
+   "description": "Inverter disconnected from AC power due to overvoltage on Line 1.",
+   "diagnosticNotes": ""
+  },
+  "0xD012": {
+   "type": "event",
+   "display": "grid over voltage",
+   "severity": "Fault (Low)",
+   "description": "Inverter disconnected from AC power due to overvoltage on Line 2.",
+   "diagnosticNotes": ""
+  },
+  "0xD013": {
+   "type": "event",
+   "display": "grid over voltage",
+   "severity": "Fault (Low)",
+   "description": "Inverter disconnected from AC power due to overvoltage on Line 3.",
+   "diagnosticNotes": ""
+  },
+  "0xD01D": {
+   "type": "event",
+   "display": "grid over voltage",
+   "severity": "Fault (Low)",
+   "description": "Inverter was \"Generator Connected,\" and disconnected from AC power due to overvoltage on Line 1.",
+   "diagnosticNotes": "Overvoltage is declared if generator went over 132V for more than 10 cycles (~167ms)"
+  },
+  "0xD01E": {
+   "type": "event",
+   "display": "grid over voltage",
+   "severity": "Fault (Low)",
+   "description": "Inverter was \"Generator Connected,\" and disconnected from AC power due to overvoltage on Line 2.",
+   "diagnosticNotes": "Overvoltage is declared if generator went over 132V for more than 10 cycles (~167ms)"
+  },
+  "0xD01F": {
+   "type": "event",
+   "display": "grid over voltage",
+   "severity": "Fault (Low)",
+   "description": "Inverter was \"Generator Connected,\" and disconnected from AC power due to overvoltage on Line 3.",
+   "diagnosticNotes": "Overvoltage is declared if generator went over 132V for more than 10 cycles (~167ms)"
+  },
+  "0xD021": {
+   "type": "event",
+   "display": "grid over current",
+   "severity": "Fault (Med)",
+   "description": "Over current is declared above 71.6A (peak). Possible internal relay weld.",
+   "diagnosticNotes": ""
+  },
+  "0xD022": {
+   "type": "event",
+   "display": "grid over current",
+   "severity": "Fault (Med)",
+   "description": "Over current is declared above 71.6A (peak). Possible internal relay weld.",
+   "diagnosticNotes": ""
+  },
+  "0xD023": {
+   "type": "event",
+   "display": "grid over current",
+   "severity": "Fault (Med)",
+   "description": "Over current is declared above 71.6A (peak). Possible internal relay weld.",
+   "diagnosticNotes": ""
+  },
+  "0xD030": {
+   "type": "event",
+   "display": "grid over frequency",
+   "severity": "Fault (Low)",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0xD03F": {
+   "type": "event",
+   "display": "grid over frequency",
+   "severity": "Fault (Low)",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0xD041": {
+   "type": "event",
+   "display": "grid undervoltage",
+   "severity": "Fault (Low)",
+   "description": "Inverter disconnected from AC power due to undervoltage on Line 1.",
+   "diagnosticNotes": ""
+  },
+  "0xD042": {
+   "type": "event",
+   "display": "grid undervoltage",
+   "severity": "Fault (Low)",
+   "description": "Inverter disconnected from AC power due to undervoltage on Line 2.",
+   "diagnosticNotes": ""
+  },
+  "0xD043": {
+   "type": "event",
+   "display": "grid undervoltage",
+   "severity": "Fault (Low)",
+   "description": "Inverter disconnected from AC power due to undervoltage on Line 3.",
+   "diagnosticNotes": ""
+  },
+  "0xD04D": {
+   "type": "event",
+   "display": "grid undervoltage",
+   "severity": "Fault (Low)",
+   "description": "Inverter was \"Generator Connected,\" and disconnected from AC power due to undervoltage on Line 1.",
+   "diagnosticNotes": ""
+  },
+  "0xD04E": {
+   "type": "event",
+   "display": "grid undervoltage",
+   "severity": "Fault (Low)",
+   "description": "Inverter was \"Generator Connected,\" and disconnected from AC power due to undervoltage on Line 2.",
+   "diagnosticNotes": ""
+  },
+  "0xD04F": {
+   "type": "event",
+   "display": "grid undervoltage",
+   "severity": "Fault (Low)",
+   "description": "Inverter was \"Generator Connected,\" and disconnected from AC power due to undervoltage on Line 3.",
+   "diagnosticNotes": ""
+  },
+  "0xD050": {
+   "type": "event",
+   "display": "grid underfrequenc y",
+   "severity": "Fault (Low)",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0xD05F": {
+   "type": "event",
+   "display": "grid underfrequenc y",
+   "severity": "Fault (Low)",
+   "description": "This should only happen when \"generator connected\" on a gen integration site. Generator might have been overloaded, or there might be an issue with the generator or AC wiring.",
+   "diagnosticNotes": ""
+  },
+  "0xD061": {
+   "type": "event",
+   "display": "grid overvoltage fast",
+   "severity": "Fault (Low)",
+   "description": "Inverter disconnected from AC power due to high overvoltage on Line 1.",
+   "diagnosticNotes": ""
+  },
+  "0xD062": {
+   "type": "event",
+   "display": "grid overvoltage fast",
+   "severity": "Fault (Low)",
+   "description": "Inverter disconnected from AC power due to high overvoltage on Line 2.",
+   "diagnosticNotes": ""
+  },
+  "0xD063": {
+   "type": "event",
+   "display": "grid overvoltage fast",
+   "severity": "Fault (Low)",
+   "description": "Inverter disconnected from AC power due to high overvoltage on Line 3.",
+   "diagnosticNotes": ""
+  },
+  "0xD064": {
+   "type": "event",
+   "display": "grid overvoltage fast",
+   "severity": "Fault (Low)",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0xD065": {
+   "type": "event",
+   "display": "grid overvoltage fast",
+   "severity": "Fault (Low)",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0xD066": {
+   "type": "event",
+   "display": "grid overvoltage fast",
+   "severity": "Fault (Low)",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0xD07A": {
+   "type": "event",
+   "display": "grid high impedance",
+   "severity": "Fault (Low)",
+   "description": "",
+   "diagnosticNotes": "Check all AC connections from inverter interconnection all the way to utility meter. Could be caused by corrosion or loose connection on AC wiring."
+  },
+  "0xD07B": {
+   "type": "event",
+   "display": "grid high impedance",
+   "severity": "Fault (Low)",
+   "description": "",
+   "diagnosticNotes": "Check all AC connections from inverter interconnection all the way to utility meter. Could be caused by corrosion or loose connection on AC wiring."
+  },
+  "0xD111": {
+   "type": "event",
+   "display": "island overload",
+   "severity": "Fault (Med)",
+   "description": "",
+   "diagnosticNotes": "If occurring when loads are within system capacity, verify battery temperature, verify REbus wiring, and verify AC protected loads wiring."
+  },
+  "0xD112": {
+   "type": "event",
+   "display": "island overload",
+   "severity": "Fault (Med)",
+   "description": "",
+   "diagnosticNotes": "If occurring when loads are within system capacity, verify battery temperature, verify REbus wiring, and verify AC protected loads wiring."
+  },
+  "0xD113": {
+   "type": "event",
+   "display": "island overload",
+   "severity": "Fault (Med)",
+   "description": "",
+   "diagnosticNotes": "If occurring when loads are within system capacity, verify battery temperature, verify REbus wiring, and verify AC protected loads wiring."
+  },
+  "0xD114": {
+   "type": "event",
+   "display": "island overload",
+   "severity": "Fault (Med)",
+   "description": "Line 1 or 2 Relay likely welded to the grid.",
+   "diagnosticNotes": "Check Relays for a weld"
+  },
+  "0xD115": {
+   "type": "event",
+   "display": "island overload",
+   "severity": "Fault (Low)",
+   "description": "Line 1 experienced an overload in current (>35A) for more than 6s. If installed, the inverter will trigger SMMs to shed loads. Otherwise, loads should be shed manually.",
+   "diagnosticNotes": ""
+  },
+  "0xD116": {
+   "type": "event",
+   "display": "island overload",
+   "severity": "Fault (Low)",
+   "description": "Line 2 experienced an overload in current (>35A) for more than 6s. If installed, the inverter will trigger SMMs/P WRmana ger to shed loads. Otherwise, loads should be shed manually.",
+   "diagnosticNotes": ""
+  },
+  "0xD117": {
+   "type": "event",
+   "display": "island overload",
+   "severity": "Fault (Low)",
+   "description": "Line 1 and line 2 experienced an overload in current (>35A) for more than 6s. If installed, the inverter will trigger SMMs to shed loads. Otherwise, loads should be shed manually.",
+   "diagnosticNotes": ""
+  },
+  "0xD118": {
+   "type": "event",
+   "display": "island overload",
+   "severity": "Fault (Med)",
+   "description": "The inverter timed out attempting to validate hardware and exited islanding.",
+   "diagnosticNotes": ""
+  },
+  "0xD119": {
+   "type": "event",
+   "display": "island overload",
+   "severity": "Fault (Med)",
+   "description": "The inverter timed out attempting to validate hardware due to low bus voltage and exited islanding.",
+   "diagnosticNotes": ""
+  },
+  "0xD11A": {
+   "type": "event",
+   "display": "island overload",
+   "severity": "Fault (Med)",
+   "description": "The inverter was unable to determine whether the connection to line 1 was open or closed.",
+   "diagnosticNotes": ""
+  },
+  "0xD11B": {
+   "type": "event",
+   "display": "island overload",
+   "severity": "Fault (Med)",
+   "description": "The inverter was unable to determine whether the connection on line 2 was open or closed.",
+   "diagnosticNotes": ""
+  },
+  "0xE100": {
+   "type": "event",
+   "display": "EEPROM failure",
+   "severity": "Error",
+   "description": "EEPROM failure on startup.",
+   "diagnosticNotes": "Default setpoints, reset processor, power cycle inverter. If error persists, consult engineering team. Most likely RMA."
+  },
+  "0xE101": {
+   "type": "event",
+   "display": "EEPROM failure",
+   "severity": "Error",
+   "description": "EEPROM write collision.",
+   "diagnosticNotes": "Default setpoints, reset processor, power cycle inverter. If error persists, consult engineering team. Most likely RMA."
+  },
+  "0xE102": {
+   "type": "event",
+   "display": "EEPROM failure",
+   "severity": "Error",
+   "description": "Unable to read EEPROM",
+   "diagnosticNotes": "Default setpoints, reset processor, power cycle inverter. If error persists, consult engineering team. Most likely RMA."
+  },
+  "0xE108": {
+   "type": "event",
+   "display": "EEPROM failure",
+   "severity": "Error",
+   "description": "EEPROM write collision.",
+   "diagnosticNotes": "Default setpoints, reset processor, power cycle inverter. If error persists, consult engineering team. Most likely RMA."
+  },
+  "0xE109": {
+   "type": "event",
+   "display": "EEPROM failure",
+   "severity": "Error",
+   "description": "Unable to read EEPROM",
+   "diagnosticNotes": "Default setpoints, reset processor, power cycle inverter. If error persists, consult engineering team. Most likely RMA."
+  },
+  "0xE10E": {
+   "type": "event",
+   "display": "EEPROM failure",
+   "severity": "Error",
+   "description": "EEPROM write or master bus collision.",
+   "diagnosticNotes": "Default setpoints, reset processor, power cycle inverter. If error persists, consult engineering team. Most likely RMA."
+  },
+  "0xE10F": {
+   "type": "event",
+   "display": "EEPROM failure",
+   "severity": "Error",
+   "description": "EEPROM receive overflow.",
+   "diagnosticNotes": "Default setpoints, reset processor, power cycle inverter. If error persists, consult engineering team. Most likely RMA."
+  },
+  "0xE201": {
+   "type": "event",
+   "display": "FLASH fault",
+   "severity": "Error",
+   "description": "Flash memory failed to be loaded.",
+   "diagnosticNotes": "Default setpoints, reset processor, power cycle inverter. If error persists, consult engineering team. Most likely RMA."
+  },
+  "0xE202": {
+   "type": "event",
+   "display": "FLASH fault",
+   "severity": "Error",
+   "description": "Flash memory failed the cyclic redudant check (CRC).",
+   "diagnosticNotes": "Default setpoints, reset processor, power cycle inverter. If error persists, consult engineering team. Most likely RMA."
+  },
+  "0xE203": {
+   "type": "event",
+   "display": "FLASH fault",
+   "severity": "Error",
+   "description": "Sunspec write fault. Sunspec writes have exceeded maximum number of writes per day",
+   "diagnosticNotes": "Ensure Beacon firmware is up-to- date. Power cycle inverter. Systems running SDP TOU schedules may require setpoint modification (SPT 4.41 = 24 and SPT 4.42 = 3600, then reset processor.) If error persists, consult engineering team."
+  },
+  "0xE204": {
+   "type": "event",
+   "display": "FLASH fault",
+   "severity": "Error",
+   "description": "Sunspec CRC failed for model.",
+   "diagnosticNotes": "Ensure Beacon firmware is up-to- date. Power cycle inverter. If error persists, consult engineering team."
+  },
+  "0xE205": {
+   "type": "event",
+   "display": "FLASH fault",
+   "severity": "Error",
+   "description": "Sunspec CRC failed for single register.",
+   "diagnosticNotes": "Ensure Beacon firmware is up-to- date. Power cycle inverter. If error persists, consult engineering team."
+  },
+  "0xE500": {
+   "type": "event",
+   "display": "event pattern lockout",
+   "severity": "Normal",
+   "description": "Repetitive event or pattern of events detected, more events are happening, but they aren't being stored to memory.",
+   "diagnosticNotes": "Look at previous events and act accordingly"
+  },
+  "0xE601": {
+   "type": "event",
+   "display": "bad reset error",
+   "severity": "Error",
+   "description": "Inverter could not access the EEPROM on boot up.",
+   "diagnosticNotes": "Defaultsetpoin ts and resetprocessor Update firmware Full AC power cycle"
+  },
+  "0xE602": {
+   "type": "event",
+   "display": "bad reset error",
+   "severity": "Error",
+   "description": "Inverter got an invalid value from the EEPROM on boot up.",
+   "diagnosticNotes": "Defaultsetpoin ts and resetprocessor Update firmware Full AC power cycle"
+  },
+  "0xE604": {
+   "type": "event",
+   "display": "bad reset error",
+   "severity": "Error",
+   "description": "Inverter had to reset multiple times due to boot up failures.",
+   "diagnosticNotes": "Defaultsetpoin ts and resetprocessor Update firmware Full AC power cycle"
+  },
+  "0xE608": {
+   "type": "event",
+   "display": "bad reset error",
+   "severity": "Error",
+   "description": "Microprocessor chip error (TRAPR, IOPUWR, or WDTO)",
+   "diagnosticNotes": "Defaultsetpoin ts and resetprocessor Update firmware Full AC power cycle"
+  },
+  "0xE701": {
+   "type": "event",
+   "display": "PLM fault",
+   "severity": "Fault (High)",
+   "description": "The inverter's internal PLM board has reported \"not ready\" for too many cycles.",
+   "diagnosticNotes": "Defaultsetpoin ts and resetprocessor Update firmware Full AC power cycle"
+  },
+  "0xE702": {
+   "type": "event",
+   "display": "PLM fault",
+   "severity": "Fault (High)",
+   "description": "Communication with the internal PLM board has been unsuccessful for too many packets.",
+   "diagnosticNotes": "Defaultsetpoin ts and resetprocessor Update firmware Full AC power cycle"
+  },
+  "0xF000": {
+   "type": "event",
+   "display": "default trap",
+   "severity": "Fault (High)",
+   "description": "Generic interrupt trap.",
+   "diagnosticNotes": ""
+  },
+  "0xF010": {
+   "type": "event",
+   "display": "address error trap",
+   "severity": "Fault (High)",
+   "description": "Program hit an invalid adress and is now stuck in trap.",
+   "diagnosticNotes": "Defaultsetpoin ts and resetprocessor Update firmware Full AC power cycle"
+  },
+  "0xF020": {
+   "type": "event",
+   "display": "stack error trap",
+   "severity": "Fault (High)",
+   "description": "Stack pointer was invalid and program is now stuck in trap.",
+   "diagnosticNotes": "Defaultsetpoin ts and resetprocessor Update firmware Full AC power cycle"
+  },
+  "0xF030": {
+   "type": "event",
+   "display": "osc. fail trap",
+   "severity": "Error",
+   "description": "Internal oscillator frequency went out of range. Internally, the inverter uses the PLM board as a reference clock. This specific event is caused by a last resort catch in firmware.",
+   "diagnosticNotes": "Defaultsetpoin ts and resetprocessor Update firmware Full AC power cycle"
+  },
+  "0xF031": {
+   "type": "event",
+   "display": "osc. fail trap",
+   "severity": "Error",
+   "description": "Internal oscillator frequency went out of range. Internally, the inverter uses the PLM board as a reference clock. This specific event is caused by an 8Hz check in firmware.",
+   "diagnosticNotes": "Defaultsetpoin ts and resetprocessor Update firmware Full AC power cycle"
+  },
+  "0xF040": {
+   "type": "event",
+   "display": "math error trap",
+   "severity": "Fault (High)",
+   "description": "Firmware hit a math error (i.e. divide by zero) Full AC power cycle",
+   "diagnosticNotes": "Defaultsetpoin ts and resetprocessor Update firmware"
+  }
+ },
+ "pv": {
+  "0x0010": {
+   "type": "state",
+   "display": "disabled",
+   "severity": "Normal",
+   "description": "Device is disabled but still powered on from REbus.",
+   "diagnosticNotes": "Will not make power in this state."
+  },
+  "0x0110": {
+   "type": "state",
+   "display": "powering up",
+   "severity": "Normal",
+   "description": "Internal power supply is booting up",
+   "diagnosticNotes": "If device is stuck in this mode, there is likley a power supply related issue and RMA is probably necessary."
+  },
+  "0x0120": {
+   "type": "state",
+   "display": "connecting to REbus",
+   "severity": "Normal",
+   "description": "Should only get stuck here if REbus voltage is bouncing around.",
+   "diagnosticNotes": "Check REbus voltage. Check event log."
+  },
+  "0x0200": {
+   "type": "state",
+   "display": "low REbus voltage",
+   "severity": "Fault (Med)",
+   "description": "REbus is below 280V",
+   "diagnosticNotes": "Indicates low REbus coming from power supply or inverter. Confirm REbus measurement is low, if it is not low, it indicates there could be a measurement hardware failure on PVLink."
+  },
+  "0x0310": {
+   "type": "state",
+   "display": "waiting",
+   "severity": "Fault (Low)",
+   "description": "PV Link Inhibit bits are set.",
+   "diagnosticNotes": "Try to determine Inhibit bits state. Can be found in O10 when Otherda ta16 = 6137 or set controlbits.debugdisplay to 3 and then look at O14."
+  },
+  "0x1010": {
+   "type": "state",
+   "display": "testing input",
+   "severity": "Normal",
+   "description": "Checking PVinput voltage, this includes checking that SnapRS turn on, that the input is balanced (no ground fault) and that the input voltage is appropriate",
+   "diagnosticNotes": "May not make it out of this state if SnapRS aren't being turned on, if PV Voltage present on input is too low (Check input voltage settings), or if there is an imbalanced input (ground fault)"
+  },
+  "0x1100": {
+   "type": "state",
+   "display": "connecting input",
+   "severity": "Normal",
+   "description": "Safety checks complete, connecting to PVinput. Will recheck for valid bus voltage and PV voltage then attempt to connect converter. Should be followed by Connect ing to REbus state (0x120)",
+   "diagnosticNotes": "Check REbus voltage. Check PV wiring. Check event log."
+  },
+  "0x1230": {
+   "type": "state",
+   "display": "burning in",
+   "severity": "Error",
+   "description": "This state is for the production test burn in",
+   "diagnosticNotes": "Should never happen at a customer site without consolecomman d being entered. Possibly indicates some sort of corrupt command being sent to device. Disable device then reset process or to resolve. Inform Product Engineering."
+  },
+  "0x1240": {
+   "type": "state",
+   "display": "burning in done",
+   "severity": "Error",
+   "description": "This state is for the production test burn in",
+   "diagnosticNotes": "Should never happen at a customer site without consolecomman d being entered. Possibly indicates some sort of corrupt command being sent to device. Disable device then reset process or to resolve. Inform Product Engineering."
+  },
+  "0x2010": {
+   "type": "state",
+   "display": "making power",
+   "severity": "Normal",
+   "description": "Converter is running and making power.",
+   "diagnosticNotes": "This is where you want to be! If stuck in making power state but at 0W, try power cycling, check PV wiring, default setpoints, reset process or."
+  },
+  "0x2020": {
+   "type": "state",
+   "display": "limiting power",
+   "severity": "Fault (Low)",
+   "description": "Converter is running but internal temp is above 95C, device will limit power to prevent overheating",
+   "diagnosticNotes": "Should not happen unless there is a very high ambient temp. Try defaultin g setpoints, resetting process or, power cycling. If persistent with reasonable ambient temperature, likely indicates an internal issue with the PV Link requiring RMA."
+  },
+  "0x3101": {
+   "type": "state",
+   "display": "low sun",
+   "severity": "Normal",
+   "description": "PV Link detected input voltage was below SPT 0.2 \"Vin Startup\" during testing PVRSS state.",
+   "diagnosticNotes": ""
+  },
+  "0x3102": {
+   "type": "state",
+   "display": "low sun",
+   "severity": "Normal",
+   "description": "PV Link detected input voltage was below SPT 0.2 \"Vin Startup\" during testing input state.",
+   "diagnosticNotes": ""
+  },
+  "0x3103": {
+   "type": "state",
+   "display": "low sun",
+   "severity": "Normal",
+   "description": "PV Link didn't see a voltage above Vin Startup during connecting input state. Should be rare, this means we passed all startup tests (input, PVRSS, GFD, AFD) to get to Testing Input, then PVLink detected input voltage was below SPT 0.2 \"Vin Startup.\" Likely indicates instability on the PVsubstrin g, check PV wiring and connections.",
+   "diagnosticNotes": ""
+  },
+  "0x3104": {
+   "type": "state",
+   "display": "low sun",
+   "severity": "Normal",
+   "description": "PV Link didn't see a voltage above Vin Startup during connecting input state. Should be rare, this means we passed all startup tests (input, PVRSS, GFD, AFD) and connected itsinput, then PVLink detected input voltage was below SPT 0.2 \"Vin Startup.\" Likely indicates instability on the PVsubstrin g, check PV wiring and connections.",
+   "diagnosticNotes": ""
+  },
+  "0x3105": {
+   "type": "state",
+   "display": "low sun",
+   "severity": "Normal",
+   "description": "PV Link voltage dropped 25V below Vin Startup when making power. Expected state after sunset.",
+   "diagnosticNotes": ""
+  },
+  "0x4000": {
+   "type": "state",
+   "display": "ground fault",
+   "severity": "Fault (Low)",
+   "description": "Ground fault indicates a dynamic (during operation) change in current between PV+ and PV- lines. Will try to recoverautomati cally after a single fault, but 4 faults in a day will result in Ground fault lockout 0x4020 state for 24 hours.",
+   "diagnosticNotes": "Likely a PV wiring issue. If no PV issues are found, swap with a known good P Link an RMA if the issue follows the PVLink."
+  },
+  "0x4010": {
+   "type": "state",
+   "display": "insulation fault",
+   "severity": "Fault (Med)",
+   "description": "Insulation fault indicates an input voltage imbalance (at startup) between the PV+ and PV- relative to ground.",
+   "diagnosticNotes": "Likely a PV wiring issue. If no PV issues are found, swap with a known good PVLink and RMA if the issue follows the PVLink."
+  },
+  "0x4020": {
+   "type": "state",
+   "display": "ground fault lockout",
+   "severity": "Fault (High)",
+   "description": "4 ground faults detected in 1 day. Lockout for the next 24 hours.",
+   "diagnosticNotes": "Likely a PV wiring issue. If no PV issues are found, swap with a known good PVLink and RMA if the issue follows the PVLink."
+  },
+  "0x4100": {
+   "type": "state",
+   "display": "arc fault",
+   "severity": "Fault (Low)",
+   "description": "Single arc fault has been detected. PVLink should go back into making power after a 5 minute timeout If 5 arc fault events detected in a 24 hour period then device will go to 0x7300 arc fault lockout state.",
+   "diagnosticNotes": "False- positive arc fault event can happen due to sensitivities with detection algorithm. Repeating/persistent events indicate a real arc fault situation. If no PV issues are found, swap with a known good PVLink and RMA if the issue follows the PVLink."
+  },
+  "0x5000": {
+   "type": "state",
+   "display": "test success",
+   "severity": "Normal",
+   "description": "Indicates GFD, AFD or PVRSS self test was successful. Should be a transient state.",
+   "diagnosticNotes": "N/A"
+  },
+  "0x5010": {
+   "type": "state",
+   "display": "test failure",
+   "severity": "Fault (Med)",
+   "description": "Indicates GFD, AFD or PVRSS self test was not successful. Should be a transient state.",
+   "diagnosticNotes": "Check surrounding events for more information on type of failure."
+  },
+  "0x5020": {
+   "type": "state",
+   "display": "testing AFD",
+   "severity": "Normal",
+   "description": "PV Link is performing its self-test for arc fault detection functionality",
+   "diagnosticNotes": "Should only happen on an enable or when triggered manually"
+  },
+  "0x5030": {
+   "type": "state",
+   "display": "testing PVRSS",
+   "severity": "Normal",
+   "description": "PV Link is performing its self-test for PVRSS functionality.",
+   "diagnosticNotes": "Should only happen on an enable or when triggered manually"
+  },
+  "0x5040": {
+   "type": "state",
+   "display": "testing GFD",
+   "severity": "Normal",
+   "description": "PV Link is performing its self-test for ground fault detection functionality.",
+   "diagnosticNotes": "Should only happen on an enable or when triggered manually"
+  },
+  "0x5110": {
+   "type": "state",
+   "display": "PVRSS selftest failed",
+   "severity": "Fault (Med)",
+   "description": "Essentially an event indicating PVRSS test failure, provided as a state to give installer visibility on the ICM. Should be preceed ed by B41E orB41F event indicating timeout of SnapRS count either during manual test or daily check.",
+   "diagnosticNotes": "Check for events which will be more descriptive."
+  },
+  "0x5120": {
+   "type": "state",
+   "display": "PVRSS fail: low input",
+   "severity": "Fault (Med)",
+   "description": "Essentially an event indicating PVRSS test failure, provided as a state to give installer visibility on the ICM. Indicates low voltage on the input, either low VOC (when SnapRS should be on) which should be preceded by a 0xB410 or low Vlow (when SnapRS should be off) which should be followed by 0x3101 low sun state",
+   "diagnosticNotes": "Check for events which will be more descriptive."
+  },
+  "0x5130": {
+   "type": "state",
+   "display": "PVRSS count mismatch",
+   "severity": "Fault (Med)",
+   "description": "Essentially an event indicating PVRSS test failure, provided as a state to give installer visibility on the ICM. Indicates the SnapRS Detected count doesn't match the SnapRS Installd count. Should be followed by a 0xB412 count mismatch event or a 0xB415 count out of range event.",
+   "diagnosticNotes": "Check for events which will be more descriptive."
+  },
+  "0x5140": {
+   "type": "state",
+   "display": "PVRSS fail: hi input",
+   "severity": "Fault (Med)",
+   "description": "Essentially an event indicating PVRSS test failure, provided as a state to give installer visibility on the ICM. Indicates the PVLink is measuring higher than expected voltage when the SnapRS should be open. Should be followed by a 0xB411 event.",
+   "diagnosticNotes": ""
+  },
+  "0x5150": {
+   "type": "state",
+   "display": "PVRSS fail: timeout",
+   "severity": "Fault (Med)",
+   "description": "SnapRS detection check timed out. Possible firmware issue?",
+   "diagnosticNotes": "Contact Product Engineering"
+  },
+  "0x5160": {
+   "type": "state",
+   "display": "AFD selftest failed",
+   "severity": "Fault (Med)",
+   "description": "Essentially an event indicating AFD test failure, provided as a state to give installer visibility on the ICM. Should be preceded by 0xC61E (normal check) or 0xC61F (manual self test) arc fault events",
+   "diagnosticNotes": "Check for events which will be more descriptive."
+  },
+  "0x5172": {
+   "type": "state",
+   "display": "GFD selftest failed",
+   "severity": "Fault (Med)",
+   "description": "Essentially an event indicating GFD test failure, provided as a state to give installer visibility on the ICM. Should be preceded by 0xC00E (normal check) or 0xC00F (manual self test) ground fault events",
+   "diagnosticNotes": "Check for events which will be more descriptive."
+  },
+  "0x5180": {
+   "type": "state",
+   "display": "PVRSS not configured",
+   "severity": "Fault (Med)",
+   "description": "Configure SPT 0.4 \"Enable PVRSS\" and SPT 0.5 \"SnapRSInstall d\"",
+   "diagnosticNotes": ""
+  },
+  "0x7000": {
+   "type": "state",
+   "display": "error",
+   "severity": "Error",
+   "description": "PV Link in error state, need to check ErrorWo rd",
+   "diagnosticNotes": "Set control bits DebugDi splay to 3, then check OtherDa ta O15. ErrorWo rd decoder: 0x0001 - PVRSS lockout (should go to 0x7310) 0x0002 - AFD lockout ( should go to 0x7300) 0x0004 - Current Fault lockout (Should go to 0x7320) 0x0008 - N/A 0x0010 - N/A 0x0020 - GFD startup fail 0x0040 - inputimpedan ce too low 0x0080 - AFC self test fail 0x0100 - N/A 0x0200 - Flash Failure 0x0400 - eprom failure 0x0800 - setpoint failure 0x1000 - over temperature 0x2000 - input reversed 0x4000 - FET failure 0x8000 - hardware version mismatch"
+  },
+  "0x7010": {
+   "type": "state",
+   "display": "input over voltage",
+   "severity": "Error",
+   "description": "PV input voltage of greater than 430V detected",
+   "diagnosticNotes": "If repeating/persis tent it is almost definitely indicates an oversized or miswire d PVsubstrin g. Use PV Link Sizing Tool from Generac CE Installer Resourc es page."
+  },
+  "0x7300": {
+   "type": "state",
+   "display": "arc fault lockout",
+   "severity": "Error",
+   "description": "PV Link has gotten 5 arc fault e events in the l last 24 hours and is in a locked- out state.",
+   "diagnosticNotes": "Likely a PV wiring issue. If no PV issues are found, swap with a known good PVLink and RMA if the issue follows the PVLink."
+  },
+  "0x7310": {
+   "type": "state",
+   "display": "PVRSS lockout",
+   "severity": "Error",
+   "description": "Snaprs counting failed 15 times (default). The PVLink E will no longer attempt to enable. Check for events which will be more descriptive. Table 7.7 setpoint needed to be set to 1 to clear error.",
+   "diagnosticNotes": "See Clearing PVRSS Lockout Error, Firmware 13700 (And Later)"
+  },
+  "0x7320": {
+   "type": "state",
+   "display": "PV current fault lockout",
+   "severity": "Error",
+   "description": "The input side of PV Link is moving current even when disabled. Indicates an internally shorted PV Link. If coupled with failed SnapRS, can present as a significant safety risk.",
+   "diagnosticNotes": "Urgent issue. Contact Product Engineering. If real, Installer needs to go to site and disconnect PVLink as soon as possible. They should replace all SnapRS on the sub- string as well. Note that if they replace during the day, there is a chance of arcing when the PVLink is disconnected so PPE should be worn."
+  },
+  "0x7400": {
+   "type": "state",
+   "display": "input reversed",
+   "severity": "Error",
+   "description": "PV-side input voltage reversed.",
+   "diagnosticNotes": "False positives are possible. Re- enabling should clear."
+  },
+  "0x7E00": {
+   "type": "state",
+   "display": "calibration mode",
+   "severity": "Error",
+   "description": "Developer/Calibration Mode Engineering. Disable device then process or reset should resolve.",
+   "diagnosticNotes": "Should never happen at a customer site without consolecomman d being entered. Possibly indicates some sort of corrupt command being sent to device, inform Product"
+  },
+  "0x8022": {
+   "type": "event",
+   "display": "supply undervoltage",
+   "severity": "Fault (low)",
+   "description": "Internal low voltage supply reading low",
+   "diagnosticNotes": ""
+  },
+  "0x8027": {
+   "type": "event",
+   "display": "supply undervoltage",
+   "severity": "Fault (low)",
+   "description": "5V supply rail undervoltage.",
+   "diagnosticNotes": "These can often be a result of REbus waivering and dropping. Otherwise, potentially implies equipment failure"
+  },
+  "0x8028": {
+   "type": "event",
+   "display": "supply undervoltage",
+   "severity": "Fault (low)",
+   "description": "3V supply rail undervoltage.",
+   "diagnosticNotes": ""
+  },
+  "0x8030": {
+   "type": "event",
+   "display": "daily event",
+   "severity": "Normal",
+   "description": "Daily event code (daily check- in)",
+   "diagnosticNotes": ""
+  },
+  "0x8041": {
+   "type": "event",
+   "display": "firmware received",
+   "severity": "Normal",
+   "description": "Firmware update was received",
+   "diagnosticNotes": "During a bootload process, the PVLink must initially download the entire new firmware release. This event is the indication that a complete firmware update file was received, and is ready to be installed. Installation will occur automatically once the PVLink is disabled (the PVLink will reset and write the received firmware to memory)"
+  },
+  "0x8057": {
+   "type": "event",
+   "display": "supply over voltage",
+   "severity": "Fault (low)",
+   "description": "5V supply rail overvoltage",
+   "diagnosticNotes": "These can result from a REbus overvoltage"
+  },
+  "0x8058": {
+   "type": "event",
+   "display": "supply over voltage",
+   "severity": "Fault (low)",
+   "description": "3V supply rail overvoltage.",
+   "diagnosticNotes": ""
+  },
+  "0x8102": {
+   "type": "event",
+   "display": "enable",
+   "severity": "Normal",
+   "description": "PV Link received enable command",
+   "diagnosticNotes": ""
+  },
+  "0x8103": {
+   "type": "event",
+   "display": "enable",
+   "severity": "Normal",
+   "description": "PV Link enabled with Auto Configure PVRSS through Installer tool",
+   "diagnosticNotes": ""
+  },
+  "0x8104": {
+   "type": "event",
+   "display": "enable",
+   "severity": "Normal",
+   "description": "PV Link enabled from sunspec without PVRSS",
+   "diagnosticNotes": ""
+  },
+  "0x8105": {
+   "type": "event",
+   "display": "enable",
+   "severity": "Normal",
+   "description": "PV Link enabled with Auto Configure PVRSS through ICM",
+   "diagnosticNotes": ""
+  },
+  "0x8202": {
+   "type": "event",
+   "display": "disable",
+   "severity": "Normal",
+   "description": "PV Link received disable command through RCP",
+   "diagnosticNotes": ""
+  },
+  "0x8300": {
+   "type": "event",
+   "display": "sysmode change",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x8301": {
+   "type": "event",
+   "display": "sysmode change",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x8302": {
+   "type": "event",
+   "display": "sysmode change",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x8303": {
+   "type": "event",
+   "display": "sysmode change",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x8304": {
+   "type": "event",
+   "display": "sysmode change",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x8305": {
+   "type": "event",
+   "display": "sysmode change",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x8306": {
+   "type": "event",
+   "display": "sysmode change",
+   "severity": "Normal",
+   "description": "",
+   "diagnosticNotes": ""
+  },
+  "0x8400": {
+   "type": "event",
+   "display": "unauthorizedsysmod e",
+   "severity": "Fault (Low)",
+   "description": "Could happen if target system mode has been disabled through Installer Tool",
+   "diagnosticNotes": ""
+  },
+  "0x840*": {
+   "type": "event",
+   "display": "unauthorizedsysmod e",
+   "severity": "Fault (Low)",
+   "description": "Could happen if target system mode has been disabled through Installer Tool",
+   "diagnosticNotes": ""
+  },
+  "0x870*": {
+   "type": "event",
+   "display": "PVRSS count changed",
+   "severity": "Normal",
+   "description": "Indicates the snaprs installed count is changed. The last nibble indicates the number which SnapRS Installd was set to.",
+   "diagnosticNotes": ""
+  },
+  "0x8711": {
+   "type": "event",
+   "display": "PVRSS lockout cleared",
+   "severity": "Normal",
+   "description": "PVRSS Lockout Cleared through installer tool",
+   "diagnosticNotes": ""
+  },
+  "0x8712": {
+   "type": "event",
+   "display": "PVRSS lockout cleared",
+   "severity": "Normal",
+   "description": "PVRSS lockout was manually cleared by setting SPT 7.7 \"PVRSS LckoutE rr\" to 1",
+   "diagnosticNotes": ""
+  },
+  "0x8721": {
+   "type": "event",
+   "display": "PVRSS lockout set",
+   "severity": "Error",
+   "description": "Indicates when the PVRSS lockout is set. Occurs after enough (15) consecutive failed Snaprs counts.",
+   "diagnosticNotes": "Check for other events which will be more descriptive."
+  },
+  "0x8722": {
+   "type": "event",
+   "display": "PVRSS lockout set",
+   "severity": "Error",
+   "description": "PVRSS lockout was manually set by setting SPT 7.7 \"PVRSS LckoutE rr\" to 1",
+   "diagnosticNotes": "Check for other events which will be more descriptive."
+  },
+  "0x8801": {
+   "type": "event",
+   "display": "Manual selftest success",
+   "severity": "Normal",
+   "description": "A manual GFD test was started either through the ICM or by setting the SPT 3.39 (Trigger Selftests) to \"1\"",
+   "diagnosticNotes": ""
+  },
+  "0x8802": {
+   "type": "event",
+   "display": "Manual selftest success",
+   "severity": "Normal",
+   "description": "A manual PVRSS test was started either through the ICM or by setting the SPT 3.39 (Trigger Selftests) to \"2\"",
+   "diagnosticNotes": ""
+  },
+  "0x8803": {
+   "type": "event",
+   "display": "Manual selftest success",
+   "severity": "Normal",
+   "description": "A manual AFD test was started either through the ICM or by setting the SPT 3.39 (Trigger Selftests) to \"3\"",
+   "diagnosticNotes": ""
+  },
+  "0x8804": {
+   "type": "event",
+   "display": "Manual selftest success",
+   "severity": "Normal",
+   "description": "A manual Balanced Input test was started by setting the SPT 3.39 (Trigger Selftests) to \"4\"",
+   "diagnosticNotes": ""
+  },
+  "0x8810": {
+   "type": "event",
+   "display": "Manual selftest incomplete",
+   "severity": "Fault (Low)",
+   "description": "A manual selftest was started either through the ICM or through SPT 3.39 (Trigger Selftests), but the bus voltage was too low to complete the test.",
+   "diagnosticNotes": ""
+  },
+  "0x8811": {
+   "type": "event",
+   "display": "Manual selftest incomplete",
+   "severity": "Fault (Low)",
+   "description": "A manual selftest was started either through the ICM or through SPT 3.39 (Trigger Selftests), but the input voltage was too low to complete the test.",
+   "diagnosticNotes": ""
+  },
+  "0x8FF1": {
+   "type": "event",
+   "display": "hardware version mismatch",
+   "severity": "Error",
+   "description": "The hardware version entered in the setpoint table 7 does not match with the PV Link hardware version of the installed firmware",
+   "diagnosticNotes": "Should only happen if trying to bootload with an incorrect file or if table 7 setpoints were changed/corrupted. Confirm valid hardware version in table 7 and check last firmware update."
+  },
+  "0x900A": {
+   "type": "event",
+   "display": "interrupt fault",
+   "severity": "Fault (High)",
+   "description": "Possible firmware issue",
+   "diagnosticNotes": "Defau lt setpoints and resetprocessorUpdat e firmware Power cycle"
+  },
+  "0x9900": {
+   "type": "event",
+   "display": "transistor failure",
+   "severity": "Error",
+   "description": "Possible firmware issue",
+   "diagnosticNotes": "Defau lt setpoints and resetprocessorUpdat e firmware Power cycle"
+  },
+  "0xA101": {
+   "type": "event",
+   "display": "over temp shutdown",
+   "severity": "Fault (Med)",
+   "description": "FETs are overtemp.",
+   "diagnosticNotes": "Obtain site photos, ensure system is installed with proper clearances and sufficient ventilation. Confirm there are no physical obstruct ons on fins. If unable to resolve, default setpoints, reset process or, and perform full AC power cycle. If issue persists, escalate case."
+  },
+  "0xA102": {
+   "type": "event",
+   "display": "over temp shutdown",
+   "severity": "Fault (Med)",
+   "description": "PCB is overtemp.",
+   "diagnosticNotes": "Obtain site photos, ensure system is installed with proper clearances and sufficient ventilation. Confirm there are no physical obstruct ons on fins. If unable to resolve, default setpoints, reset process or, and perform full AC power cycle. If issue persists, escalate case."
+  },
+  "0xB001": {
+   "type": "event",
+   "display": "REbus fault",
+   "severity": "Fault (Low)",
+   "description": "REbus voltage measurement was detected low out of range.",
+   "diagnosticNotes": ""
+  },
+  "0xB011": {
+   "type": "event",
+   "display": "REbus no load",
+   "severity": "Fault (Med)",
+   "description": "PV Link has nowhere to send power, will result in a Waiting loop",
+   "diagnosticNotes": ""
+  },
+  "0xB101": {
+   "type": "event",
+   "display": "REbus over voltage",
+   "severity": "Fault (Med)",
+   "description": "REbus voltage measurement was detected high out of range (positive to negative)",
+   "diagnosticNotes": "Likely wiring issue, check REbus connections and wiring (positive, negative, and ground)."
+  },
+  "0xB201": {
+   "type": "event",
+   "display": "REbus over current",
+   "severity": "Fault (Med)",
+   "description": "REbus current measurement was detected high out of range",
+   "diagnosticNotes": ""
+  },
+  "0xB410": {
+   "type": "event",
+   "display": "PVRSS selftest failed",
+   "severity": "Fault (Low)",
+   "description": "Voltage too low when SnapRS should be closed. This event leads to false positive PVRSS lockouts on 13700 FW, but no longer does in 13777 and newer firmware. Will no longer contribute to any type of lockout",
+   "diagnosticNotes": "See Troubles hooting RSS Fault Events"
+  },
+  "0xB411": {
+   "type": "event",
+   "display": "PVRSS selftest failed",
+   "severity": "Fault (Med)",
+   "description": "High input voltage when SnapRS should be open. Either a miswirin g on the PVsubstrin g, SunSigcrosstal k, or a failed short SnapRS.",
+   "diagnosticNotes": "See PVLink SunSigCrosstal k, PVRSS Miscounts and Hi Input"
+  },
+  "0xB412": {
+   "type": "event",
+   "display": "PVRSS selftest failed",
+   "severity": "Fault (Med)",
+   "description": "Count doesn't match installed count from table 0 SPT 0.5 - SnapRS Installed Cnt",
+   "diagnosticNotes": "See Troubles hooting RSS Fault Events"
+  },
+  "0xB414": {
+   "type": "event",
+   "display": "PVRSS selftest failed",
+   "severity": "Fault (Med)",
+   "description": "SPT 0.5 \"SnapRSInstall ed\" = 0. Either input a SnapRS count or disable PVRSS.",
+   "diagnosticNotes": "See Troubles hooting RSS Fault Events"
+  },
+  "0xB415": {
+   "type": "event",
+   "display": "PVRSS selftest failed",
+   "severity": "Fault (Med)",
+   "description": "Measurement calculation gives result of more than 12 SnapRS. This can indicate a misconfi guration where the string count is 2, but should be 1.",
+   "diagnosticNotes": "See Troubles hooting RSS Fault Events"
+  },
+  "0xB41E": {
+   "type": "event",
+   "display": "PVRSS selftest failed",
+   "severity": "Fault (Low)",
+   "description": "Timeout without getting a stable count. Does not contribute to PVRSS Lockout",
+   "diagnosticNotes": "See Troubles hooting RSS Fault Events"
+  },
+  "0xB41F": {
+   "type": "event",
+   "display": "PVRSS selftest failed",
+   "severity": "Fault (Low)",
+   "description": "Timeout without getting a stable count from manual selftest.",
+   "diagnosticNotes": "See Troubles hooting RSS Fault Events"
+  },
+  "0xC001": {
+   "type": "event",
+   "display": "ground fault",
+   "severity": "Fault (Med)",
+   "description": "PV current stepped up or down drastically and suddenly",
+   "diagnosticNotes": "PV Link Troubles hooting - Ground Fault"
+  },
+  "0xC002": {
+   "type": "event",
+   "display": "ground fault",
+   "severity": "Fault (Med)",
+   "description": "While moving power, there was a sudden step in current on one leg of PV that made us trip on a ground fault. It could be bare wire suddenly coming in contact with a path to ground, or something of the sort",
+   "diagnosticNotes": ""
+  },
+  "0xC00E": {
+   "type": "event",
+   "display": "ground fault",
+   "severity": "Fault (Med)",
+   "description": "Automatic self test fail",
+   "diagnosticNotes": ""
+  },
+  "0xC00F": {
+   "type": "event",
+   "display": "ground fault",
+   "severity": "Fault (Med)",
+   "description": "Manual self test fail",
+   "diagnosticNotes": ""
+  },
+  "0xC011": {
+   "type": "event",
+   "display": "ground fault lockout",
+   "severity": "Fault (High)",
+   "description": "4 faults in one day → lockout Timeout is 24 hrs",
+   "diagnosticNotes": ""
+  },
+  "0xC021": {
+   "type": "event",
+   "display": "insulation fault",
+   "severity": "Fault (Med)",
+   "description": "Could result from Ground faults. Check for cuts in the wire",
+   "diagnosticNotes": "PV Link Troubles hooting - Insulation Fault"
+  },
+  "0xC022": {
+   "type": "event",
+   "display": "insulation fault",
+   "severity": "Fault (Med)",
+   "description": "Could result from Ground faults. Check for cuts in the wire",
+   "diagnosticNotes": "Insulation fault checks that PV+ and PV- are roughly centered around GND. This check is only done at startup."
+  },
+  "0xC301": {
+   "type": "event",
+   "display": "input over current",
+   "severity": "Fault (High)",
+   "description": "Over current measured on PVInput",
+   "diagnosticNotes": "Check for strange PV wiring configurations. If persistent, could indicate a failed PV Link"
+  },
+  "0xC302": {
+   "type": "event",
+   "display": "input over current",
+   "severity": "Fault (High)",
+   "description": "Over current measured on PVInput",
+   "diagnosticNotes": "Check for strange PV wiring configurations. If persistent, could indicate a failed PV Link"
+  },
+  "0xC601": {
+   "type": "event",
+   "display": "arc fault",
+   "severity": "Fault (Med)",
+   "description": "large arc detected - most likely real arc",
+   "diagnosticNotes": "PV Link Troubles hooting - Arc Fault"
+  },
+  "0xC602": {
+   "type": "event",
+   "display": "arc fault",
+   "severity": "Fault (Med)",
+   "description": "small arc detected, can't pull current after cessation",
+   "diagnosticNotes": ""
+  },
+  "0xC603": {
+   "type": "event",
+   "display": "arc fault",
+   "severity": "Fault (Med)",
+   "description": "half string arc fault (fault on one of two parallel strings)",
+   "diagnosticNotes": ""
+  },
+  "0xC608": {
+   "type": "event",
+   "display": "arc fault",
+   "severity": "Fault (Med)",
+   "description": "railed adc should be impossible to generate in real life",
+   "diagnosticNotes": "Contact Product Engineering"
+  },
+  "0xC60E": {
+   "type": "event",
+   "display": "arc fault",
+   "severity": "Fault (Med)",
+   "description": "Automatic self test fail",
+   "diagnosticNotes": ""
+  },
+  "0xC60F": {
+   "type": "event",
+   "display": "arc fault",
+   "severity": "Fault (Med)",
+   "description": "Manual self test fail",
+   "diagnosticNotes": ""
+  },
+  "0xC611": {
+   "type": "event",
+   "display": "arc fault lockout",
+   "severity": "Error",
+   "description": "PV Link detected 5 arc fault events on the PVsubstrin g within 24 hours.",
+   "diagnosticNotes": ""
+  },
+  "0xC901": {
+   "type": "event",
+   "display": "Input over voltage",
+   "severity": "Fault (High)",
+   "description": "PVInputovervolt age, voltage measurement is sampled fast. Unit will disconnect from PV input and timeout for 1 minute before trying again.",
+   "diagnosticNotes": ""
+  },
+  "0xCA00": {
+   "type": "event",
+   "display": "PV current fault lckout set",
+   "severity": "Error",
+   "description": "PVLdetecte d current fault measuring 1+A of current consistently for SPT 4.32 seconds. Setting PV Current Fault Lockout.",
+   "diagnosticNotes": "ESCALATE TO ENGINEERING IMMEDIATELY. These events signal that the PVLink is damaged severely and needs to be RMA'd. This PVLink will be valuable to engineering to study."
+  },
+  "0xCA01": {
+   "type": "event",
+   "display": "PV current fault lckout set",
+   "severity": "Error",
+   "description": "PVLdetecte d current fault measuring 10+A of current. Setting PV Current Fault Lockout.",
+   "diagnosticNotes": "ESCALATE TO ENGINEERING IMMEDIATELY. These events signal that the PVLink is damaged severely and needs to be RMA'd. This PVLink will be valuable to engineering to study."
+  },
+  "0xCA02": {
+   "type": "event",
+   "display": "PV current fault lckout set",
+   "severity": "Error",
+   "description": "PVLdetecte d current fault measuring 1+A of current inconsis tently for SPT 4.34 seconds. Setting PV Current Fault Lockout.",
+   "diagnosticNotes": "ESCALATE TO ENGINEERING IMMEDIATELY. These events signal that the PVLink is damaged severely and needs to be RMA'd. This PVLink will be valuable to engineering to study."
+  },
+  "0xCA03": {
+   "type": "event",
+   "display": "PV current fault lckout set",
+   "severity": "Error",
+   "description": "PVL locked out from SPT table. Set by setting SPT 7.9 to 2",
+   "diagnosticNotes": "This should not happen in the field unless the user is ABSOLUTELY CERTAIN that the PVL is not damaged."
+  },
+  "0xCA10": {
+   "type": "event",
+   "display": "PV current fault lckoutclred",
+   "severity": "Error",
+   "description": "PV Current Fault lockout cleared by setting SPT 7.9 to 1.",
+   "diagnosticNotes": ""
+  },
+  "0xE000": {
+   "type": "event",
+   "display": "bad sptcrc",
+   "severity": "Error",
+   "description": "CRC failure, corrupt EEPROM",
+   "diagnosticNotes": ""
+  },
+  "0xE10*": {
+   "type": "event",
+   "display": "EEPROM failure",
+   "severity": "Error",
+   "description": "EEPROM failure on startup.",
+   "diagnosticNotes": "Default setpoints, reset process or, power cycle inverter. If error persists, consult product engineering team. Most likely RMA."
+  },
+  "0xE10E": {
+   "type": "event",
+   "display": "EEPROM failure",
+   "severity": "Error",
+   "description": "eeprom write collision",
+   "diagnosticNotes": "Default setpoints, reset process or, power cycle PVLink. If error persists, consult product engineering team. Most likely RMA."
+  },
+  "0xE10F": {
+   "type": "event",
+   "display": "EEPROM fault",
+   "severity": "Error",
+   "description": "eeprom receive overflow",
+   "diagnosticNotes": ""
+  },
+  "0xE202": {
+   "type": "event",
+   "display": "FLASH fault",
+   "severity": "Error",
+   "description": "Flash memory error found on startup/ poweru p On startup/ poweru p we initialize the flash chip and check the size of the flash chip, an error was found during this process. Could try power cycling the unit and seeing if the error persists.",
+   "diagnosticNotes": "Power cycle PVLink. If error persists, consult engineering team. Most likely RMA."
+  },
+  "0xE203": {
+   "type": "event",
+   "display": "FLASH fault",
+   "severity": "Error",
+   "description": "Flash memory error found in event log during daily check Once a day we check that the event log, which is stored in flash, looks good. We create this error if something didn't look right. This will happen right after a daily event occurs.",
+   "diagnosticNotes": ""
+  },
+  "0xF000": {
+   "type": "event",
+   "display": "default trap",
+   "severity": "Fault (High)",
+   "description": "Contact PWRcell Technical Supp ort",
+   "diagnosticNotes": "Generic interrupt trap."
+  },
+  "0xF010": {
+   "type": "event",
+   "display": "address error trap",
+   "severity": "Fault (High)",
+   "description": "Program hit an invalid adress and is now stuck in trap.",
+   "diagnosticNotes": "Defau lt setpoints and resetprocessorUpdat e firmware Power cycle"
+  },
+  "0xF020": {
+   "type": "event",
+   "display": "stack error trap",
+   "severity": "Fault (High)",
+   "description": "Stack pointer was invalid and program is now stuck in trap.",
+   "diagnosticNotes": "Defau lt setpoints and resetprocessorUpdat e firmware Power cycle"
+  },
+  "0xF030": {
+   "type": "event",
+   "display": "osc. fail trap",
+   "severity": "Fault (High)",
+   "description": "Internal oscillator frequency went out of range. Internally, the inverter uses the PLM board as a reference clock. This specific event is caused by a last resort catch in firmware.",
+   "diagnosticNotes": "Defau lt setpoints and resetprocessorUpdat e firmware Power cycle"
+  },
+  "0xF040": {
+   "type": "event",
+   "display": "math error trap",
+   "severity": "Fault (High)",
+   "description": "Firmware hit a math error (i.e. divide by zero) Power cycle",
+   "diagnosticNotes": "Defau lt setpoints and resetprocessorUpdat e firmware"
+  }
+ }
+}

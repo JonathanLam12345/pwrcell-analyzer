@@ -90,14 +90,18 @@ class CountBubble extends StatelessWidget {
     return Container(
       constraints: const BoxConstraints(minWidth: 22, minHeight: 22),
       padding: EdgeInsets.symmetric(horizontal: suffix == null ? 6 : 12, vertical: suffix == null ? 2 : 6),
-      alignment: Alignment.center,
       decoration: BoxDecoration(
         color: isError ? PwrColors.red : PwrColors.amber,
         borderRadius: BorderRadius.circular(999),
       ),
-      child: Text(
-        label,
-        style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: isError ? Colors.white : PwrColors.navy),
+      // Center with factors sizes to the text instead of filling the row.
+      child: Center(
+        widthFactor: 1,
+        heightFactor: 1,
+        child: Text(
+          label,
+          style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: isError ? Colors.white : PwrColors.navy),
+        ),
       ),
     );
   }

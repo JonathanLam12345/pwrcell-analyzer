@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/repository.dart';
 import '../models/models.dart';
 import '../theme.dart';
+import 'check_table.dart';
 import 'common.dart';
 import 'lens_logo.dart';
 
@@ -94,6 +95,7 @@ class TopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: double.infinity,
       color: PwrColors.navy,
       padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
       child: Row(
@@ -166,8 +168,9 @@ class TopBar extends StatelessWidget {
                         CountBubble(errors, isError: true, suffix: 'error'),
                       if (warnings > 0)
                         CountBubble(warnings, isError: false, suffix: 'warning'),
+                      _SerialChip(serial: current!.system.serial),
                       Text(
-                        '${current!.customer.fullName} · ${current!.system.name} · ${current!.system.serial} · Sample data',
+                        '${current!.customer.fullName} · ${current!.system.name} · Sample data',
                         style: const TextStyle(
                             color: Color(0xFFA9B6C6), fontSize: 13),
                       ),
@@ -346,6 +349,29 @@ class _EmailSearch extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+/// The system's serial number with a copy button, shown once a customer is open.
+class _SerialChip extends StatelessWidget {
+  final String serial;
+
+  const _SerialChip({required this.serial});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 4, 4, 4),
+      decoration: BoxDecoration(color: PwrColors.navy2, borderRadius: BorderRadius.circular(10)),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        const Text('Serial', style: TextStyle(color: Color(0xFFA9B6C6), fontSize: 12)),
+        const SizedBox(width: 8),
+        SelectableText(serial,
+            style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w800, letterSpacing: 0.3)),
+        const SizedBox(width: 8),
+        CopyButton(text: () => serial, tooltip: 'Copy serial number', onLight: false),
+      ]),
     );
   }
 }

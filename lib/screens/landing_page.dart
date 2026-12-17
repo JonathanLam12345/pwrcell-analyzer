@@ -268,7 +268,7 @@ class _LandingPageState extends State<LandingPage> {
 
   Widget _makers(bool wide) {
     final cards = [
-      _maker('J', 'Jonathan 0.6.0', 'Team Leader'),
+      _maker('J', 'Jonathan 0.9.0', 'Team Leader'),
       _maker('A', 'Anmol', 'Developer'),
       _maker('A', 'Ambuj', 'UI, logo & presentation', highlight: true),
     ];

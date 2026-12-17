@@ -1,7 +1,7 @@
 async function isWebAppAdminEnabled() {
   const tabs = await chrome.tabs.query({
     url: [
-      "https://ecobee-csv-analyzer.web.app/*",
+      "https://pwrlens.web.app/*",
       "http://localhost:*/*",
     ],
   });
@@ -954,7 +954,10 @@ function runScraperFourScrapeInverters(systemId) {
 // ORCHESTRATOR: Stage 1 -> Parallel Stage 2 & 4
 // ==========================================
 function handleOpenGeneracDashboard(request, sendResponse) {
-  if (request.action !== "openGeneracDashboard") {
+  if (
+    request.action !== "searchByEmail" &&
+    request.action !== "openGeneracDashboard"
+  ) {
     return false;
   }
 
@@ -969,11 +972,21 @@ function handleOpenGeneracDashboard(request, sendResponse) {
         return;
       }
 
-      const dashboardUrl =
-        "https://pwrtools.ces.generac.com/systems/dashboard?user=eppy5050@yahoo.com";
-      const targetEmail = "eppy5050@yahoo.com";
+const targetEmail = (request.email || "").trim();
+      if (!targetEmail) {
+        sendResponse({
+          success: false,
+          error: "Missing customer email in search request.",
+        });
+        return;
+      }
 
-      createHiddenPopup(dashboardUrl)
+
+   const dashboardUrl = `https://pwrtools.ces.generac.com/systems/dashboard?user=${encodeURIComponent(
+       targetEmail
+     )}`;
+
+            createHiddenPopup(dashboardUrl)
         .then(async ({ tabId: dashboardTabId, windowId: dashboardWindowId }) => {
           try {
            
@@ -996,17 +1009,25 @@ function handleOpenGeneracDashboard(request, sendResponse) {
               runScraperFourScrapeInverters(systemId),
             ]);
 
-            sendResponse({
+//            sendResponse({
+//              success: true,
+//              systemId,
+//              componentRcpns,
+//              contact: contactData.contact,
+//              contactFields: contactData.contactFields,
+//              headers: inverterData.headers,
+//              inverters: inverterData.inverters,
+//            });
+
+sendResponse({
               success: true,
-              systemId,
-              componentRcpns,
-              contact: contactData.contact,
-              contactFields: contactData.contactFields,
-              headers: inverterData.headers,
-              inverters: inverterData.inverters,
+              systemId: systemId || null,
+              componentRcpns: componentRcpns || null,
+              contact: contactData?.contact || null,
+              contactFields: contactData?.contactFields || [],
+              headers: inverterData?.headers || [],
+              inverters: inverterData?.inverters || [],
             });
-
-
 
 
 
@@ -1041,3 +1062,10 @@ function handleOpenGeneracDashboard(request, sendResponse) {
 
   return true;
 }
+
+chrome.runtime.onMessageExternal.addListener((request, sender, sendResponse) => {
+  if (!request) {
+    return false;
+  }
+  return handleOpenGeneracDashboard(request, sendResponse);
+});

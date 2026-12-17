@@ -2,6 +2,7 @@
   "manifest_version": 3,
   "name": "PWRlens",
   "version": "1.0.2",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwhJ/jVwHDxyCIAlcg9Y9uXvGoQ/o1L4tOR0EjH7jdbh+mvGK6k85D+r8TWOxrbNeStHcTSyQ0NSu8GFiVR9F2a5UXV37hxfTcdNAS1owd2+DrJUYodpycrt8m6MwZnotFfW6EiO1osawvec4jIv0p21efYdqUAy3Y+uS8P+NQLcx59X1C1eb3QRn4WiFN0g+QztJAzBoRRRQAL9NKzn5cIxXGQv9JsFnVXQbebPXztyIMebgpvyHhEVsskv45XQknjFzwSW41vsBHNP6GGAsgY6CMMjjnUxy6DZSlJHMOjtRJ2SJtSlLt9XKu9SLPTxTSnO0/nOnKHlQqKZ/a2lg5wIDAQAB",
   "permissions": [
     "scripting",
     "storage",
@@ -28,18 +29,16 @@
     "https://admin.ecobee.com/*",
     "https://ecobee.lightning.force.com/*",
     "https://pwrtools.ces.generac.com/*",
-    "https://ecobee-csv-analyzer.web.app/*",
     "http://localhost:*/*"
   ],
   "externally_connectable": {
     "matches": [
       "https://pwrlens.web.app/*",
-      "https://ecobee-csv-analyzer.web.app/*",
       "http://localhost:*/*"
     ]
   },
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "generac.js"
   },
 "content_scripts": [
     {

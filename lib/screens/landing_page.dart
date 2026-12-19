@@ -1,6 +1,7 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:web/web.dart' as web;
 import '../theme.dart';
 import '../widgets/lens_logo.dart';
 
@@ -23,13 +24,26 @@ class _LandingPageState extends State<LandingPage> {
   late final TapGestureRecognizer _extensionTap = TapGestureRecognizer()..onTap = _openExtension;
 
   Future<void> _openExtension() async {
-    final ok = await launchUrl(kChromeExtensionUrl, mode: LaunchMode.externalApplication);
-    if (!ok && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Couldn’t open the Chrome Web Store link.')),
-      );
+    try {
+      if (kIsWeb) {
+        web.window.open(
+          kChromeExtensionUrl.toString(),
+          '_blank',
+          'noopener,noreferrer',
+        );
+        return;
+      }
+      // Add non-web fallback only if you keep url_launcher in pubspec.yaml.
+    } catch (e) {
+      debugPrint('[DEBUG] Failed to open extension URL: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Couldn’t open link: $e')),
+        );
+      }
     }
   }
+
 
   @override
   void dispose() {
@@ -177,12 +191,12 @@ class _LandingPageState extends State<LandingPage> {
 
   Widget _howTo() => _panel('How to use it', [
         _stepSpans(1, [
-          const TextSpan(text: 'To add the Chrome Extension click '),
+          const TextSpan(text: 'Download the '),
           TextSpan(
-            text: 'here',
+            text: 'Chrome Extension.',
             recognizer: _extensionTap,
             mouseCursor: SystemMouseCursors.click,
-            semanticsLabel: 'here, opens the PWRlens Chrome extension in the Chrome Web Store',
+            semanticsLabel: 'Chrome Extension, opens the PWRlens Chrome extension in the Chrome Web Store',
             style: const TextStyle(
               color: PwrColors.orangeInk,
               fontWeight: FontWeight.w800,
@@ -194,7 +208,7 @@ class _LandingPageState extends State<LandingPage> {
         _step(2, 'Search the customer’s email', ' in the bar at the top.'),
         _step(3, 'Start on Overview.', ' Every error and warning is listed there, worst first.'),
         _step(4, 'Open a component', ' from the left menu. Red rows are errors; each one explains what to do.'),
-        _step(5, 'Copy what you need', ' into Salesforce with one click.'),
+        _step(5, 'Copy what you need', ' into your notes with one click.'),
       ]);
 
   Widget _news(String ver, bool isNew, String bold, String rest) => Padding(
@@ -268,9 +282,9 @@ class _LandingPageState extends State<LandingPage> {
 
   Widget _makers(bool wide) {
     final cards = [
-      _maker('J', 'Jonathan 0.9.0', 'Team Leader'),
-      _maker('A', 'Anmol', 'Developer'),
-      _maker('A', 'Ambuj', 'UI, logo & presentation', highlight: true),
+      _maker('J', 'Jonathan L.', 'Team Leader & Developer'),
+      _maker('A', 'Anmol N.', 'Developer'),
+      _maker('A', 'Ambuj C.', 'UI, Logo Designer & Presentation Organizer'),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

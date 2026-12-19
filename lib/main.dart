@@ -68,10 +68,13 @@ class _PwrlensShellState extends State<PwrlensShell> {
   final _search = TextEditingController();
   final _searchFocus = FocusNode();
 
-  /// Where customer data comes from after a search.
-  /// SCRAPER: change this to `ScraperCustomerSource()` once it's written
-  /// (see lib/data/customer_source.dart). Nothing else needs to change.
-  late final CustomerSource _source = DemoCustomerSource(_repo);
+  /// Where customer data comes from after a search: the demo customer's
+  /// email uses the bundled demo data, every other email asks the Chrome
+  /// extension to read PWRtools (see lib/data/customer_source.dart).
+  late final CustomerSource _source = RoutedCustomerSource(
+    demo: DemoCustomerSource(_repo),
+    live: ScraperCustomerSource(extensionId: () => _extensionId),
+  );
 
   bool _starting = true; // loading the demo file at launch
   String? _startError;
@@ -135,48 +138,30 @@ class _PwrlensShellState extends State<PwrlensShell> {
     }
   }
 
+
   String get _extensionId => _isAdmin
-      ? 'nlkdgjlljgneifmnfkikbkbmcalkegcb'
+      ? 'dojgbdnjdnigdmcjllnkihdaldjmoicd'
       : 'hfkpjnopighnlbaiglfjmhijbpapkjdg';
 
   Future<void> _searchViaExtension(String query) async {
-    final id = ++_lookupId;
     final String extensionId = _extensionId;
     debugPrint('[DEBUG] Sending search to extension ($extensionId): $query');
-
-    _searchFocus.unfocus();
-    setState(() {
-      _lookupEmail = query;
-      _lookupError = null;
-      _lookupMessage = 'Connecting to PWRtools extension…';
-      _current = null;
-      _pages = const [];
-    });
 
     try {
       final chrome = web.window.getProperty('chrome'.toJS);
       if (chrome.isUndefinedOrNull) {
         debugPrint('[DEBUG] Error: chrome object is undefined or null.');
-        if (mounted && id == _lookupId) {
-          setState(() => _lookupError = 'Chrome extension API is not available in this browser.');
-        }
         return;
       }
 
       final runtime = (chrome as JSObject).getProperty('runtime'.toJS);
       if (runtime.isUndefinedOrNull) {
         debugPrint('[DEBUG] Error: chrome.runtime is undefined or null.');
-        if (mounted && id == _lookupId) {
-          setState(() => _lookupError = 'Chrome runtime is not available.');
-        }
         return;
       }
 
-      if (mounted && id == _lookupId) {
-        setState(() => _lookupMessage = 'Searching PWRtools & scraping customer data…');
-      }
-
       final completer = Completer<dynamic>();
+
       final callback = ((JSAny? response) {
         try {
           final dynamic dartResp = response?.dartify();
@@ -200,74 +185,17 @@ class _PwrlensShellState extends State<PwrlensShell> {
       );
 
       final result = await completer.future.timeout(
-        const Duration(seconds: 65),
+        const Duration(seconds: 5),
         onTimeout: () {
-          debugPrint('[DEBUG] Extension search timed out after 65 seconds.');
+          debugPrint('[DEBUG] Extension search timed out after 5 seconds.');
           return null;
         },
       );
 
-
-      if (!mounted || id != _lookupId) return;
+      if (!mounted) return;
       debugPrint('[DEBUG] Final extension search result: $result');
-
-      if (result == null) {
-        setState(() {
-          _lookupError = 'No response or timed out while waiting for the PWRlens extension.';
-        });
-        return;
-      }
-      if (result is Map && result['success'] == false) {
-        setState(() {
-          _lookupError = (result['error'] ?? 'Could not find customer in PWRtools.').toString();
-        });
-        return;
-      }
-
-      if (result is Map && result['success'] == true) {
-        final Map<dynamic, dynamic> rawContact =
-            (result['contact'] as Map?) ?? const {};
-        final String email = (rawContact['email'] ?? query).toString().trim();
-        final String fullName = (rawContact['fullName'] ??
-            '${rawContact['firstName'] ?? ''} ${rawContact['lastName'] ?? ''}')
-            .toString()
-            .trim();
-        final String phone = (rawContact['phone'] ?? '').toString().trim();
-        final String address = (rawContact['address'] ?? '').toString().trim();
-
-        if (_repo.all.isEmpty) {
-          setState(() {
-            _lookupError = 'No base system record loaded to display scraped contact info.';
-          });
-          return;
-        }
-
-        final CustomerRecord base = _repo.all.first;
-        final CustomerInfo updatedCustomer = CustomerInfo.fromJson({
-          'fullName': fullName.isNotEmpty ? fullName : email,
-          'email': email,
-          'location': address.isNotEmpty ? address : base.customer.location,
-          'phone': phone.isNotEmpty ? phone : base.customer.phone,
-          'timeZone': base.customer.timeZone,
-          'timeZoneAbbrev': base.customer.timeZoneAbbrev,
-          'utcOffsetHours': base.customer.utcOffsetHours,
-          'demoLocalTime': base.customer.demoLocalTime,
-        });
-
-        final CustomerRecord rec = CustomerRecord(
-          customer: updatedCustomer,
-          system: base.system,
-        );
-
-        _showCustomer(rec);
-        return;
-      }
-
     } catch (e) {
       debugPrint('[DEBUG] Exception in _searchViaExtension: $e');
-      if (mounted && id == _lookupId) {
-        setState(() => _lookupError = 'Something went wrong while pulling the data: $e');
-      }
     }
   }
 
@@ -382,8 +310,9 @@ class _PwrlensShellState extends State<PwrlensShell> {
   /// "Try the demo customer": fill the search box so the result list opens.
   void _tryDemo() {
     if (_repo.all.isEmpty) return;
-    _searchFocus.unfocus();
-    _showCustomer(_repo.all.first);
+    final email = _repo.all.first.customer.email;
+    _searchFocus.requestFocus();
+    _search.value = TextEditingValue(text: email, selection: TextSelection.collapsed(offset: email.length));
   }
 
   @override
@@ -427,7 +356,7 @@ class _PwrlensShellState extends State<PwrlensShell> {
               onHome: _goHome,
               // Picking a result or pressing Search both go through the loading screen.
               onOpenCustomer: (rec) => _lookup(rec.customer.email),
-              onSearchEmail: _searchViaExtension,
+              onSearchEmail: _lookup,
               current: _current,
               errors: errors,
               warnings: warnings,

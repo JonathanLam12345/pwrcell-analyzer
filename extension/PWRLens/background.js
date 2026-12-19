@@ -1,4 +1,16 @@
-importScripts("generac.js");
+// PWRtools scrapers (one file each) and the pipeline that runs them.
+importScripts(
+  "scrapers/parse.js",
+  "scrapers/page_snapshot.js",
+  "scrapers/common.js",
+  "scrapers/scraper1_system.js",
+  "scrapers/scraper2_contact.js",
+  "scrapers/scraper3_beacon.js",
+  "scrapers/scraper4_inverter.js",
+  "scrapers/scraper5_battery.js",
+  "scrapers/scraper6_pvlinks.js",
+  "scrapers/pipeline.js"
+);
 
 const activeScrapes = {};
 
@@ -225,7 +237,7 @@ chrome.runtime.onMessageExternal.addListener((request, sender, sendResponse) => 
   }
 
   if (request.action === "getVersion") {
-    sendResponse({ version: "1.0.1" });
+    sendResponse({ version: chrome.runtime.getManifest().version });
     return false; 
   }
 
@@ -277,8 +289,9 @@ chrome.runtime.onMessageExternal.addListener((request, sender, sendResponse) => 
 
 
 
-if (request.action === "openGeneracDashboard") {
-    return handleOpenGeneracDashboard(request, sendResponse);
+// PWRlens search: run the six PWRtools scrapers (scrapers/pipeline.js)
+  if (request.action === "scrapeCustomer" || request.action === "openGeneracDashboard") {
+    return handleScrapeMessage(request, sendResponse);
   }
 
 
